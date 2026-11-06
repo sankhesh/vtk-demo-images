@@ -1,0 +1,755 @@
+{
+  "root_variable": "VTK_DEMO_DATA",
+  "default_root": "~/Data/SampleData/vtk-demos",
+  "datasets": [
+    {
+      "id": "vmr-0012_H_AO_H",
+      "demo": "blood-flow",
+      "title": "Vascular Model Repository case 0012_H_AO_H: healthy thoracic aorta, rigid-wall CFD",
+      "landing": "https://www.vascularmodel.com",
+      "license": "Vascular Model Repository terms: research and development use with the included copyright notice and acknowledgement (see LICENSE)",
+      "credit": "N.M. Wilson, A.K. Ortiz and A.B. Johnson, \"The Vascular Model Repository: A Public Resource of Medical Imaging Data and Blood Flow Simulation Results,\" J. Med. Devices 7(4), 040923 (2013), doi:10.1115/1.4025983",
+      "checksums": "SHA-256 computed locally on 2026-11-06; the repository publishes none",
+      "files": [
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/OSMSC0095-cm.vti",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Images/OSMSC0095-cm.vti",
+          "size": 24425979,
+          "sha256": "bc61b9397bda51a2b6fdb374419469e3f45eb99e703d142d179c9cb3d012b35e"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/0095_0001.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Models/0095_0001.vtp",
+          "size": 6510883,
+          "sha256": "a616dae5f71b378cc4cd24ba0e4353d856013406f0313640d2ec9e126734b9b8"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/walls_combined.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/walls_combined.vtp",
+          "size": 6340187,
+          "sha256": "ab1c0294068b06bb73c1fd5da9145a5d47b8cbcf56720f5eb7860bb4a79c5284"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/inflow.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/mesh-surfaces/inflow.vtp",
+          "size": 29055,
+          "sha256": "a6ada5d4943bd57ba33de5cb86598464d3fe9fda2e808a7519d945ccd67d5857"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/outflow.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/mesh-surfaces/outflow.vtp",
+          "size": 48587,
+          "sha256": "2ab93d2ea81fb02442edaffc0072880b4542416f4a970a7369cee905690ee701"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/btrunk.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/mesh-surfaces/btrunk.vtp",
+          "size": 48566,
+          "sha256": "959446e45d70c58a299a8b7c926f3cc86bd5f973e5b0144f5e69c1d6bc6960fa"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/carotid.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/mesh-surfaces/carotid.vtp",
+          "size": 35926,
+          "sha256": "bbfbc647c7f3ebcfff7d0d5c8a074c352253a96906788b8f40b7ed409991dcbc"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/subclavian.vtp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/mesh-complete/mesh-surfaces/subclavian.vtp",
+          "size": 41307,
+          "sha256": "c3e3554fe2fd45afda532fa9916a287290cada661b51443c5808a7e1400ffa15"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/inflow.flow",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/inflow.flow",
+          "size": 12675,
+          "sha256": "a421b75b2275e048318b7ec7c0a69ddde9476ed71576e2b4dc33655a14afe16f"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/solver.inp",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/Simulations/0095_0001/solver.inp",
+          "size": 1222,
+          "sha256": "3d3ddddfae8b5673f5a70b64943225fdc8a4aa44c424ccbaa46b1d0dea49e8fc"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/LICENSE",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/LICENSE",
+          "size": 1767,
+          "sha256": "cdee83acc36c86d5a07a40a7fdc056ecdd4c008b3d43dc5a9a5edc60b9fe538c"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/0012_H_AO_H.pdf",
+          "url": "https://www.vascularmodel.com/svprojects/0012_H_AO_H.zip",
+          "member": "0012_H_AO_H/0012_H_AO_H.pdf",
+          "size": 106620,
+          "sha256": "c5da2c3a4bf5af7120141d9778b24d1843a18ea7db647a90014ebb2b78ce3887"
+        },
+        {
+          "path": "blood-flow/vmr/0012_H_AO_H/0012_H_AO_H_3D_RIGID.vtu",
+          "url": "https://www.vascularmodel.com/svresults/0012_H_AO_H/0012_H_AO_H_3D_RIGID_VTU.zip",
+          "member": "0012_H_AO_H_3D_RIGID.vtu",
+          "size": 5550161812,
+          "sha256": "582877deefccb139c421355a2798b49ecc5c019a09b752ab72aacdf52278abac"
+        }
+      ]
+    },
+    {
+      "id": "zenodo-15468921",
+      "demo": "blood-flow",
+      "title": "Dataset for data assimilation of cerebral intra-aneurysmal flows (direct.zip)",
+      "landing": "https://doi.org/10.5281/zenodo.15468921",
+      "license": "CC BY 4.0",
+      "credit": "S. Ii, T. Ichimura, S. Yamada, Y. Watanabe and H. Kawano, Zenodo (2025), doi:10.5281/zenodo.15468921",
+      "checksums": "MD5 published by Zenodo; SHA-256 computed locally",
+      "files": [
+        {
+          "path": "blood-flow/zenodo-15468921/direct.zip",
+          "url": "https://zenodo.org/records/15468921/files/direct.zip?download=1",
+          "size": 174667703,
+          "md5": "41d9b69f1589df9cc0e2caaba93a2434",
+          "sha256": "e342c63af4950370c6e8377b0f8a09e3f4d56031e3875c6fb80662fa11992e27",
+          "extract": true
+        }
+      ]
+    },
+    {
+      "id": "open-scivis-boston_teapot",
+      "demo": "deep-framebuffer",
+      "title": "Open SciVis Datasets: boston_teapot (256x256x178, uint8)",
+      "landing": "https://klacansky.com/open-scivis-datasets/#boston_teapot",
+      "license": "See the Open SciVis Datasets page",
+      "credit": "volvis.org and Terarecon Inc, MERL, Brigham and Women's Hospital",
+      "checksums": "SHA-512 published by Open SciVis Datasets",
+      "files": [
+        {
+          "path": "deep-framebuffer/boston_teapot.raw",
+          "url": "https://klacansky.com/open-scivis-datasets/boston_teapot/boston_teapot_256x256x178_uint8.raw",
+          "size": 11665408,
+          "sha512": "b2bf7ba8ba7a7d5a8ea76ccd8fd2c0f5f043079a83cd6a3055e85f5e0a40c1c4d872b9bbc7aedf628989eb57bffd5729767c29fe8ae018c581406b196caa6359"
+        }
+      ]
+    },
+    {
+      "id": "open-scivis-bonsai",
+      "demo": "deep-framebuffer",
+      "title": "Open SciVis Datasets: bonsai (256x256x256, uint8)",
+      "landing": "https://klacansky.com/open-scivis-datasets/#bonsai",
+      "license": "See the Open SciVis Datasets page",
+      "credit": "volvis.org and S. Roettger, VIS, University of Stuttgart",
+      "checksums": "SHA-512 published by Open SciVis Datasets",
+      "files": [
+        {
+          "path": "deep-framebuffer/bonsai.raw",
+          "url": "https://klacansky.com/open-scivis-datasets/bonsai/bonsai_256x256x256_uint8.raw",
+          "size": 16777216,
+          "sha512": "b34156a0ffc80ffaf84d069f3d05a40fdd999a35f05492829a2b0c13403a3147e73712b1d10c2cc34da66a59540a1632dae6adc96f3ebf3efa5d4d6c10598997"
+        }
+      ]
+    },
+    {
+      "id": "open-scivis-engine",
+      "demo": "deep-framebuffer",
+      "title": "Open SciVis Datasets: engine (256x256x128, uint8)",
+      "landing": "https://klacansky.com/open-scivis-datasets/#engine",
+      "license": "See the Open SciVis Datasets page",
+      "credit": "volvis.org and General Electric",
+      "checksums": "SHA-512 published by Open SciVis Datasets",
+      "files": [
+        {
+          "path": "deep-framebuffer/engine.raw",
+          "url": "https://klacansky.com/open-scivis-datasets/engine/engine_256x256x128_uint8.raw",
+          "size": 8388608,
+          "sha512": "f17228483b1b5edb90146eac90ba979531629a2880d9e7a0493a98290da8af6ac2cf80f2c567a3d08695dc7dd854916c861dad8856b2d5721501954e913de13f"
+        }
+      ]
+    },
+    {
+      "id": "lanl-deep-water-impact-yA31",
+      "demo": "deep-framebuffer",
+      "title": "Deep Water Impact Ensemble, run yA31, cycle 22198 (12.00047 s), 300^3 four-scalar output",
+      "landing": "https://oceans11.lanl.gov/deepwaterimpact/data/DeepWaterImpactEnsembleDataSet.pdf",
+      "license": "Public release LA-UR-17-21595",
+      "credit": "John M. Patchett and Galen R. Gisler, Los Alamos National Laboratory, LA-UR-17-21595. Simulation data produced under the auspices of the U.S. Department of Energy.",
+      "checksums": "SHA-512 computed locally; LANL publishes none",
+      "files": [
+        {
+          "path": "deep-framebuffer/impact_yA31_22198.vti",
+          "url": "https://oceans11.lanl.gov/deepwaterimpact/data/yA31/300x300x300-FourScalars_resolution/pv_insitu_300x300x300_22198.vti",
+          "size": 161932227,
+          "sha512": "bc445170ca86b3ef529ecd273b78bdbdb4d00d1c7c737ccbdebc28a58b2872af651161202b44a4297d164f70896a346364327e72da0aeefdf92a6ad6ce696d7c"
+        }
+      ]
+    },
+    {
+      "id": "vtk-testing-data",
+      "demo": "pbr",
+      "title": "VTK testing data used by the PBR and medical renders",
+      "landing": "https://gitlab.kitware.com/vtk/vtk/-/tree/master/Testing/Data",
+      "license": "VTK testing data, distributed with VTK (BSD-3-Clause project)",
+      "credit": "VTK contributors; content links under VTK/Testing/Data",
+      "checksums": "SHA-512 from VTK's ExternalData content links",
+      "url_templates": [
+        "https://data.kitware.com/api/v1/file/hashsum/sha512/{sha512}/download",
+        "https://www.vtk.org/files/ExternalData/SHA512/{sha512}"
+      ],
+      "files": [
+        {
+          "path": "vtk-testing/Data/dragon.ply",
+          "size": 33831477,
+          "sha512": "87cb1200d6846cdff70e13e1b3683966f88000d35dd938ecb8c7d3cee818e3e7e99e79f2ec8f0769ea8d5222ba1ea19888e4017e82c6753d7ae9c20bb3a545cb"
+        },
+        {
+          "path": "vtk-testing/Data/headmr3blocks/headmr3blocks/headmr3blocks_1_0.vti",
+          "size": 8738899,
+          "sha512": "30e3a98eda3b81af19a642313615ee6cedfcd6fddd7b5a8ceeee7d1f874a82c19f30979a3b14a3513b0dffdee7a1825397418276d98cddc973984ce3123e819f"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.nhdr",
+          "size": 152,
+          "sha512": "62ac76ff71227984d5c48d72d08d5c9c35ff658be0fc27fffc5aebf4e2794c5e724f17e7ced5a36ef518084335668dcd8a64a64c17a92f15c0a6046db256e936"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.1",
+          "size": 8192,
+          "sha512": "22bf9f35d04a4dfb0707d3efe65424449e9e7475992e66ec367945b9da2f27f565869286aa232884a20163d7184510e149be5ba4c36c357ff5528ea91246ba63"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.2",
+          "size": 8192,
+          "sha512": "3f9f497f186cd693c2c1112b2ee5789d23316398db5c86155212feb945adc825c955e7241ca143916bb09b6bc08ec8bd93ef6966e376cbd1e9d297f3893ef453"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.3",
+          "size": 8192,
+          "sha512": "c54c8ec1567dfda3912fb3e0b954ab919263c3f8787e17ef4640ee82f87049c957b941059fa62302828185d56ca1ca4610ebfff33a7337143eb76fa4c58425a3"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.4",
+          "size": 8192,
+          "sha512": "808963dc6fe64049686f9eb928f95508f9560c94134c42f0720fcfdd998afe09aac5c95c7126a81185b3d4083d15d9a78eca4432ec5530f46d469a958c62a09e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.5",
+          "size": 8192,
+          "sha512": "43f293da9093faa19436c48d38df43755047a392b4f51e081bfb791188d4cab3c8150043b4dea4c4439dfecd29e00c1948f5726444fceefee192b8863264b2be"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.6",
+          "size": 8192,
+          "sha512": "81d7de68c5d30ef2ece8a15ebb561f8e4043903e75685a13941071eb469505e14cc1fec9d422b7670b5ab91ac7709bfbb0b0ac1e0f3ea5e072c010ee07cdbadb"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.7",
+          "size": 8192,
+          "sha512": "ba971f5f8071074db7193d23b23b9032c114620b5d93c3672a7ee759e54b0d025178ee0d4a6b3d325930cdd9b8fb79bf286adbcc7b19d57fdf7cf742975395ba"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.8",
+          "size": 8192,
+          "sha512": "9f18acd43f813561d587799d667e268102b3f3399df95d71950183f0141b7393fe21d4f9130456ed3b54c55ff75e165c32266df07db81715d839f5d66ef0e554"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.9",
+          "size": 8192,
+          "sha512": "538ca7fea3c748589de6ab9d5ae8faf05152b0928086c12e84e132274540e919d869c3356c59b314d2b32c4a2d1f438ea220bd43d6f8916ad64c95f26c6673c9"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.10",
+          "size": 8192,
+          "sha512": "8f2dd434d2abaa1f42404ea9ec73a48dcf31c6cb1bac832121192f0b3dfadbeb37218c03d2bcdd5fcf13327abe570c743ba062902153ae87e6eb1de26188bc69"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.11",
+          "size": 8192,
+          "sha512": "2c59ed145f6e5f9df96b4ff627bd145a5c3ced2a8ed619e11f6187aa1cd56d409856bbbf1b164ae97095c8a8f449821330243628ecf1413d2e1676df17b9fee5"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.12",
+          "size": 8192,
+          "sha512": "4fa21b76320e7bcf490a523a880b3df2f90473e743d61aa9f93f1a6d138ee1219ab03b7f7feb13930847e91e2ea59baeb06590e3772e8c2f73c3dc13c6e9b3f9"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.13",
+          "size": 8192,
+          "sha512": "f42126223025b31aded4ab6806f81eb80f5d2569820b607d209df9c4f6e8e819ebb10100a8fa300c2012d39bb796b7e8e1ad17394348093c372afae0632164af"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.14",
+          "size": 8192,
+          "sha512": "f3ce88f627814bbaffaf49bc471c1626b7c064f2d18814752fb471640ca0a27ee519b3635f1e2f190fff7f7437346d0a20bc80f096b25f0a206ea9fd26aab119"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.15",
+          "size": 8192,
+          "sha512": "f64e850180e2ceab91988e2009fb1fc8bd2705653f128ca006e6e7ce8affffe46e8529a37efc6a7f1d3f2709365b6fde473a480391aa2993af90d1493d51da07"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.16",
+          "size": 8192,
+          "sha512": "6f689d0ac053cbb96082d9cb1f2b8c3a39f7412c74c97625429f55d55f4cef75be0449b7ab644444e574d8f933fc800b1af1e5b6632993a5559aeea17e205a40"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.17",
+          "size": 8192,
+          "sha512": "f42ff6af28d47f8f0cb84786abf4f4cbc7a05db7883062c91a3a79d5a9355d2a7f858b9cebffd42085c33adba4856be6a5bb30ef294c077ffd9aa62f783249da"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.18",
+          "size": 8192,
+          "sha512": "71617b333dbfd16d6b152f3cc6f059102f4faa2cb096fdc20ecc524c7462601dc789b8b54676e00dc5eaf85d1c33357acc2cea4fb58c96311dd363dad3af6f33"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.19",
+          "size": 8192,
+          "sha512": "c0ac49486f3d3b7c960d8db9c7e4c3064281826f41df6199bc34b733b814aafb1acf703a1e47d5241459fee6ef523186370573d627d42e06ae59f4b6a18ac721"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.20",
+          "size": 8192,
+          "sha512": "35d29372a613e2bd305e5c6379ca3e3e75769f9ada7de853ff1d1d65bb9af816ba06c288d6cdf35ade1544316065f61a41f57e18f527ee23112f1ba52c24c36c"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.21",
+          "size": 8192,
+          "sha512": "78874fbf9594eff158566e34b4e08971e7e8d7a55d649a264d80ed05ac01a910d3ebea2ea9f9ba7966a5d5e6f8718462c7bfbbcead156cac1dc81f181137ed6a"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.22",
+          "size": 8192,
+          "sha512": "9d8c3200c17ac4e148f67e28fce44dbcbf196e472607f6d3a72a3f880915c4de732de787c5bc9bf12e557ff3246c083338c8f969757868c8c629969278b3e5ef"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.23",
+          "size": 8192,
+          "sha512": "7dffc28a54afaa506c8fc7f3c41d1b20a15e0985700934d439238a541f520ce294727b9b270182cee5d38f1b0ac2cd50fdd788768a0df564c1646d8abb207b6e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.24",
+          "size": 8192,
+          "sha512": "8ed09b02cda150158ff3f120818cd602d61591692d81d7dc9fc066bacac3f11d335b678169f851305c0bab290ba3a0d35b42b32383e7ec740b3815596685f46b"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.25",
+          "size": 8192,
+          "sha512": "72ca4b489727e8d2ce738551cdf64af46a443d4a72a93bd836a4a2c34dd1e3b370c6a483b129db507a8215fde7357facfad4938d33e524188b432f4db4cda4aa"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.26",
+          "size": 8192,
+          "sha512": "d0d831c6fd61d06e2864289c51fb8cbd5b74e6019f3d7f5022e917ccc2ecc04edb3cc762688db572813cfd61e176482af3f3a9d3e0a41c17c539695345829119"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.27",
+          "size": 8192,
+          "sha512": "1dd50463a0605622b7ee67cc0e7714075f9633d1e372ec5e38baffe08a8e1eefb5b1a699dc2554cb33eb69df8d3730e81a36780ccaef0a6a9d1b42801f5efc56"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.28",
+          "size": 8192,
+          "sha512": "239c1655f66fed01406cc5e46d2af224e97665bf03f1a7a865cd6f8781e43bcfd59dee2df87053372c377a9a344f4f0c117ba3b533d42b50ede098162c311b06"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.29",
+          "size": 8192,
+          "sha512": "1957742f91e8aa24720f30e8c1fb351cc2dffe102584010ad72f1ad1cbebc33704e2f68e3ba60528debb03c99b30fd9f33a3067ddb7db1d63833ade85a6618d3"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.30",
+          "size": 8192,
+          "sha512": "c6782d42497a3548309cd936b6923644ff4214af01c8fc3ec995b5551654e47e2e6dc7911a540d7fa037fd50dd727c10f38c7e8b9a3128c906dfafe180ba581d"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.31",
+          "size": 8192,
+          "sha512": "793c813dde675e47eadfc92f24e4d4e9a93f3c1960b6f51fe223f8bdbf9d78bd201aed96541af084d0ee15bd77bc5e60b74ef476c2b40c62936a67a18607cfd8"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.32",
+          "size": 8192,
+          "sha512": "c234a4ce53303427626704cad361182cfde3b0cd0b9df6b9f3f46b21b7bc3f511c0835cc014d5a63213d034f9b9423921c05e366c5ef9bc5cd94c138426593f5"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.33",
+          "size": 8192,
+          "sha512": "d3240d64cb57773834ee50cd2873072c4f6f041450b1aadc18196742817f287d7ac1b0928781e1dc2acb33909be61927c7217e46832145654a2e1a3a11a3086c"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.34",
+          "size": 8192,
+          "sha512": "db3ac7d2576e30bf1bf607d0194924c811caf2f250c14e659f988344fdeb7da191d2a4ddd99567366f6314999b821b8509b8f97f1c314f072a9837bc3b0461c2"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.35",
+          "size": 8192,
+          "sha512": "29432b5e2dcecdc4c5589575d6094546a326e8104261d2154a0bc85c5df77e06f2133c44aa494135ad9a65c170023761bd6cdf1e03b8e6b03b700d894716065d"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.36",
+          "size": 8192,
+          "sha512": "28706d1cfc101efa1323b3b0423c25d7613286e76eaa40c16312c089aabeca7fba04b3d79cc3bfc1061df22b755e6572f1c4af9faf52e505e847979c6b85b0e0"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.37",
+          "size": 8192,
+          "sha512": "8ec55b814f47981ff2058b3276aa3fe0e2b2819cfde42a6f9a2c394f460c69602bfb144fdc50d02f242af29bf90dc092983cd2b3bbfd033397672da24623780e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.38",
+          "size": 8192,
+          "sha512": "cf92f35723afd3701eff946ea70d4564b4de1fac9dff07b59ab066776bf26c83d5330c9c650a87c1edfe8e60b67e2800f95e3a29d68dcff0a9bd2066cff8a3e8"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.39",
+          "size": 8192,
+          "sha512": "9cb558c00309b41a2e559c888aba13bb948114c6fbf13435bce9db33f56689cc0095de17f651074f11100114e32400acc0096a84d454c21a84e738b5473eec67"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.40",
+          "size": 8192,
+          "sha512": "ace0e50a64d08d720c968ee50f0e927f6b4b2c2e98a9f7334a840a7cdb430865b34ea4f9e3742128e7296965135e654a92445c758875fdbc51393284237ea43e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.41",
+          "size": 8192,
+          "sha512": "f8d6f6cb708031329ab9658cfe00bfc686fa614dddddc5b01335782514095c4fd41d54af0ea1adaea59cb7db65d30f4a5e214c3b2d5b1b0cd6d56183e5d1ce0e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.42",
+          "size": 8192,
+          "sha512": "bbd3a2ba5d3196efac2fa9ba91b425573ea1168328213595a9ead2a0863cf171d6d69c1c3c599e8ff7b932974a189ddf40d628307359e0a6aada74850b53c442"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.43",
+          "size": 8192,
+          "sha512": "a784b77df31932ef66eb7f0c2059a6e9b9b9f241ca5dbfeb5bf4921ae5ad85c923597703b8a0fc7d1264f2315aed8818ef0dfe2ef49b7df5cc118a86b1808e06"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.44",
+          "size": 8192,
+          "sha512": "c5735539edfaf54a64f9f0672277a78b51c483eb04c28fe18f422a3fec0b2cb6b3801aa72e487e03b4ed62109da30755892535d51f0c4380c6b873e8299c3e25"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.45",
+          "size": 8192,
+          "sha512": "03b639d00a9cc6f849affe77f5744cfe89cd378b83662ee93c1191dc68ed0c0dff9e6cfeff12cf0db5a77a55ea76105d6efc59b4965625c942c827708fa08b75"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.46",
+          "size": 8192,
+          "sha512": "c9093a01823e0c07cdb7460c30c70841ee69d0b2aeb736fb8f461d37f4dfb22077474e65666303c44d441beed2a4f94b0fb273d86d6977accab40a02c0703f90"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.47",
+          "size": 8192,
+          "sha512": "30ab6c26b79974598877969dcff292070d80b591827df8b74a63d7fef1a70ee75fdc3256160cf39d9133f60a0fcb464b2bae9c277ecb2847739c20e33da2c020"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.48",
+          "size": 8192,
+          "sha512": "dc0d24793f666acbb1d30cac171d36f29061c3eee00d3ece8c55fd5ce2fa7fec3de029f9959bdf1337b3e0a4374e1655569164a0ae9b96e818bbe583d572db06"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.49",
+          "size": 8192,
+          "sha512": "7cfa0fb85cb4a8f19d1336743133a0c6d3552c1b274d9c6cad4143b87f90adc62f4e60743f18410407175001f872a977fdc319cc2beac14eaf5872d9a1b5ddaa"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.50",
+          "size": 8192,
+          "sha512": "f2552a20264adedc065f4276e7ead88074095b345178a18e75606074e8d6387f1ad8d6fd021d916b35bd1886039428e020916a1c9c9225890c29d4d2debc075f"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.51",
+          "size": 8192,
+          "sha512": "caed6e384b3e36424f7cb7056ebf82c9dd75eaa105af9f2d2bee2817f76d24aa14e783007e6b3ce0891141377c83bd119c2badc57e16f6c604fc0b67544c316a"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.52",
+          "size": 8192,
+          "sha512": "f4c2e6060c5b8d534afe4e1700ab06cf1f146b0e1cc45c600e089673f69903cbad3e7f5f66b1c9467cae8eccf7fdac74996109e7bed46507a584c62c300fdf4a"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.53",
+          "size": 8192,
+          "sha512": "c075589b4346e33a96e51f4177371d25b5862d93e1d74bec18a280f5b934e3c68ad21b287399c810a8a9fc26b3eba96a0e971ed3b51e7ce444012a1fb3e7540d"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.54",
+          "size": 8192,
+          "sha512": "2ba19fdaf0772b3ba301f84322ae32e932525a16779113ea6ebfe12e860d4b7c0447d5541a8a47da1b05bd2256e892216b95e1c43640356c89b72273b70fb769"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.55",
+          "size": 8192,
+          "sha512": "1fafa4c9c2bee5c38b97049b39dd473d6b4dee90c8fcb343becdc331c5fd730759891d8c96064546fc981d80cf1b6ffd6cc1adc82f85c2f4378d9601812a20e5"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.56",
+          "size": 8192,
+          "sha512": "2e75e2a39e9015bafdcc22988ddbca823411cf75edf7c8d534037c9e487ea7cd99aa5d80420c2ad9f64cc6a23b36a808cdbe8371003ae6d7a30f7a77be688524"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.57",
+          "size": 8192,
+          "sha512": "2401c4090882025345d8e03d9644098c342fc5cf8cec49d51387520234b741b6f5de88d591b536c2587f99ab4f8551db38b3694910f630b61fe2c6bf64b2f4e9"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.58",
+          "size": 8192,
+          "sha512": "44b56246507417ea336a6ca5a5b8843b33f04f84602ddea9e75ea16b5eb035a07218baca229c6b05cbcfcbd2710f1804f3c0bb9b4552a2dcba939b122449bd41"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.59",
+          "size": 8192,
+          "sha512": "76485b6588106ecd5186f53e6d69a20a765dc7420f478c564910f14fecf5bc3160822237666a70aa89ff67a23a678c9be6017b3214cd45cfaa3ebe2698034edd"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.60",
+          "size": 8192,
+          "sha512": "2e50e3bc4560abe84dbe9725b354c44b645610293168175d38125dca4ef64f3f49721923c21901b78c62e822a32c506475f66febc07acb507dcd89d0cbb1b2ce"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.61",
+          "size": 8192,
+          "sha512": "a5f1371b699344adc71279d85b89e2707c354c74d217ee1865fea35da210b599538e69857905aff178c30d9fb297c15323ec8ec3289a897a985883d5742fdc4c"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.62",
+          "size": 8192,
+          "sha512": "3a54632bc526ba625eeb44da956307b28292f7b1ab265e0ef8045ae2d190fddaad2e2910e4fb97c7f37a48fdec6db69bc3140ace302e4514b3271c0c859e9382"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.63",
+          "size": 8192,
+          "sha512": "545df0bded7a77fa23428a91cae436ceea967d41c2ce0756d8592f7c3e212a78db32378c93bd6d830594ca114f8ec5a9cf0c5d01b8e6b48eab7a63708d724b0a"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.64",
+          "size": 8192,
+          "sha512": "77af8d7db7728d65917724132ef58e88eba503158de3d35172195423cdc15321ac9babbd1dfd03188a2d8d3db1f050548a1312b9e6fb88413b09bcdeba2fc0e5"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.65",
+          "size": 8192,
+          "sha512": "ae2e145436035d627cc15b03ba2c81c835cd69b2614210706d503c3d58ab12dd3b55bfe0ddb3f3889375f30c79803090874a2064bcaba5c407d0bba73a9b79ac"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.66",
+          "size": 8192,
+          "sha512": "0838a676e7257243107ebaed14e9da95765b660426fce525978aeddf98d2bb3a331616dda93960b99352f66fbeceb9cd2fe1da91f0a0b08c2f07b587b3792316"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.67",
+          "size": 8192,
+          "sha512": "ae3465bc49ad858b9fa26ce79c9ece3c2f215bb94f7c66fb016f618f3e334fdd64ae3f49363ae237cee2f7cb16127c8f182fa3bc15a4b130627c8e972929411f"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.68",
+          "size": 8192,
+          "sha512": "1c6d932fed8c6834f2441af6b0388af26242d67e3a2aebff3cc4db725af52ff4df90afe6a4f3b9fe92256da7d449377bf7f21cec8c66576c91e5fe7af2170a3b"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.69",
+          "size": 8192,
+          "sha512": "7dffaf0e2d8f4b5b2c6b6408e6ff0a27d651896c24078a46f33477f7c01cdcfdf2caf39ac528093e7814759686aea7dfc9af22de891cda24c94cecb69696919a"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.70",
+          "size": 8192,
+          "sha512": "3119a63ebd0e8054dc7c83f646ee1785736f240a1b8c9bc0672ae657a94bd2c10b4e6477d85ff4e6da4b9534077351db8a539663a832a4cf93f745c26adc52c0"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.71",
+          "size": 8192,
+          "sha512": "d35eaae886a954390f43535af76498cd46dd8dc3afbd82955c7e42be54cf795d0aac825f4292f708b7abceef653918a3d0dcdaaeed7bd60ed46eaa08c4fea191"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.72",
+          "size": 8192,
+          "sha512": "231391b3d867ad90fe82f2c3bebc90a690365c65399945fad40159db6c8429dcb2d670f45849dd0f03cdecf44ffd9fb9de0aa00a029a7c6189ec4b7cbd40e010"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.73",
+          "size": 8192,
+          "sha512": "28e247d4da79de80aea61fb936fecb7fab026b26736a470f5c3514744e81db9d90ecb2d2ac1b01c8e47255fbe67a5303674819a451cc13937ec08e6f8a1dac5e"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.74",
+          "size": 8192,
+          "sha512": "b3fb9c2f3d046ab0baa8eaa87d905ad865d72434d8a7378993f5ca1817d7dda2bf588aaed7c7e9806b374b8ecea51b796894563bd9c75c36cdbf2fffc73a495c"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.75",
+          "size": 8192,
+          "sha512": "7a1e73e3d3144235c7dfd5b7229d14f5467339eb5957164845eb9603afbd011ce02f6826454c07bb3aa868696572df4e671824e25eeb6a5ebb9bd310e6a504c4"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.76",
+          "size": 8192,
+          "sha512": "3247b815303e03ebff53239889d61eaaba7154ffdb69138be7831b25183a665e1004496ec4098eebf6c5eebe056ce4821989e4033fd3d5a2feed55816bc337a9"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.77",
+          "size": 8192,
+          "sha512": "8c293968830ea8f3ce0e886d9cf91fbea8e1aa52bf381b3591889a74044707b9649d52ebe063e12bcb1fbba4d0783d491720632669c35b8f41424dbead6617b8"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.78",
+          "size": 8192,
+          "sha512": "cba64a1c013666a37de0d6bf320b0c577b70b4f40e5679c775b0d385303eb299f6f1191ec9be8fddc5b5584c4113cc2180c8dd41c0b84e685219d60140d96541"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.79",
+          "size": 8192,
+          "sha512": "854cfe29ab4dbbefa88546d0504893d38b4aeea365073bc60ca5b0c036cb891445a969a8aa40698037045b94119c10978d88d17f910487a3a6a2c6d846a42b27"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.80",
+          "size": 8192,
+          "sha512": "4443fac8c408ef4b0f9452a73f38c56287f26175a005c3e3b58075801086f7d142c9b8948e23d9d5d80f4ef3d7d77acf6db89d41b9cd8c295cb4f31e96ce2062"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.81",
+          "size": 8192,
+          "sha512": "8d1fa030437f2fc9db9f46f09c374ccadac04e99997b86f3089caca9417318f371e92456aee2bdbefa3f92c746194ea101ed5387884af04c9638639c6ccd0fb8"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.82",
+          "size": 8192,
+          "sha512": "25c3d4e2a51d888714f35f316fc51e4574ade9a2fd4baf0ad603e5846a13a2ea8d9d35bb1af8afea0a4e133fa6415edf4d3f3bb2aa31ba984978fdd5af02c19b"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.83",
+          "size": 8192,
+          "sha512": "bf422ae848c9961bc387424f31f2f5d408f9f116d6091ceba25b8d6368fe624ac6b10d7ef12676ba9dfb259ecc7e6130a18da51c3d285662c89a679e6f1b3ee0"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.84",
+          "size": 8192,
+          "sha512": "9486c3b85ab3fcfc40d616438b305431e4da17c76272aa55c1fc098bb1f3a42a1bb5f2c60b24febf9a8208c1f965fe221f072d27323dc3aebbeecb5d37e58680"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.85",
+          "size": 8192,
+          "sha512": "ad26a76dd09aa0efef14ae6b550bffcc16831806684e219f8a2c789f45f5a54858c0779780696ce36ccca07970dfd0502557f410b1aeac69235b39abb8538ea7"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.86",
+          "size": 8192,
+          "sha512": "410ec93b21854c14e9115dd84a659729d448a88ea78235d45f16f79df4db746640f6be37fc48326d12da48f2da9198c7fe33ed2b2f5ce06afef762811a73853f"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.87",
+          "size": 8192,
+          "sha512": "e2747123e3943ba92094d5733a5c643c6366d72801e10c85fd062eb814a5a5318255a2b32a2632a5c506098137b52df4aacf091f3aef6af38b300f19bcc68992"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.88",
+          "size": 8192,
+          "sha512": "58cc59927c09cc206ecd13520663e7533170c4f0cd66b2532b020d8488da224bad9a8e37ca1e9b1aa518bb663e3030bb903b210694e2d5bbbee1a1d8e430db1b"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.89",
+          "size": 8192,
+          "sha512": "74d092ebb4a6c6def15c2351c67648ed5e6f193f5eed7f581401e2d70c28ecf8bb70abc6339d8e6e47be6e3b86ed5b6d4a30c39f0fa4d62329a3c8ceedf05101"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.90",
+          "size": 8192,
+          "sha512": "e0dc77d1ee0acb787a57db051e8a736be092a62e2bc08df27b329c088f27c0336e3363effb6d6a297bc61669209d09cd3cf20090e9bfc894f75d4bde9431d797"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.91",
+          "size": 8192,
+          "sha512": "4406ff8cc817272d40e0a9231f740c7ef2bcba87840db911d5e3633ca63061d96cdc39c4e38e8c7305e967d43931080121c707f52b40627a59099e233b456c74"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.92",
+          "size": 8192,
+          "sha512": "e2f875abdce250b622bcc6b25877a0b1c02b3252c57e455cdc11127cbe17017dc758cd8fdd23aed8abe98916d70c40d5f4ec25f4df1c420d26c0e4e5188d97af"
+        },
+        {
+          "path": "vtk-testing/Data/headsq/quarter.93",
+          "size": 8192,
+          "sha512": "781d89caa80a155a233165816cd84a9c9d180b726ecc818d695649d674fc17dad57cca515010847613346854b5dc1eac4dbee7c489f5d2bccbdedec7107fae75"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/negx.jpg",
+          "size": 345180,
+          "sha512": "bd68775a78a7a2b2227faac29d7c0700867852eddc8fd29bc043669958892db25707a9af7520b2dc6eb86042979925de6ba0316b1b4fa812efaf21006b7b5293"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/negy.jpg",
+          "size": 376391,
+          "sha512": "1f6ca3bc2d4f41ba8c87d6ba65a4a310b6d8c8fe6c873cef10f5ea519d52e4f9f108c346e64c89eff04a43ef623dbdaf9f2e55b2bb59c1c507e1d9d89bc65509"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/negz.jpg",
+          "size": 377648,
+          "sha512": "5953ede5c7c8241c7d07845ec65258646976e38c95d9e55d7168e1e7daec1918d48d9e6c238aa2180732145d303e382684e169743ce557029b76c076e5ae39e9"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/posx.jpg",
+          "size": 326557,
+          "sha512": "5cc0109502fb18bd0a79e05ddf866c01a066b0b7da99d842d93e21b0de816d5733810b0ba933a903d4d21acef05d3261ec927f7be52c35935635f7bb547c07e1"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/posy.jpg",
+          "size": 105967,
+          "sha512": "5f9b81c8540e253ddf88516e63544548e017ef39b1fe21c669a857e6b127eca835323324419fba9b68c0d79640b43789439fbc531f0c856bcc087e785bbea9c9"
+        },
+        {
+          "path": "vtk-testing/Data/skybox/posz.jpg",
+          "size": 340977,
+          "sha512": "11ada1895edfc55921da96c17eb08879dc9c64e029e1cd9a900e43b1e164c8830b01751f7acd3acf933ccfc57dea4d67b10ab9165b8212cc945befc3c094106c"
+        },
+        {
+          "path": "vtk-testing/Data/spiaggia_di_mondello_1k.hdr",
+          "size": 1533242,
+          "sha512": "5e2a89cd30fdaa2f9a3a9ce389240e027a493be9b254c5c9af6b853a3f1a556bbb67c738699a28230efba73559c66f9378cc708318b2c81fceb47c74ba33a0ae"
+        },
+        {
+          "path": "vtk-testing/Data/tooth.nhdr",
+          "size": 533,
+          "sha512": "73bc86e3946779bf1fa17c2ad4795ea55fff01a35a3e84983de7e323fca41e3c0a66d176fecb86878a43fcbf5b7e3fdd55cb713f5b723ca670b0a5d1329216f7"
+        },
+        {
+          "path": "vtk-testing/Data/tooth.raw",
+          "size": 3117604,
+          "sha512": "ff06c38544e04906e6f4f71f507fdac2332c25ed42986ed8c66bfda96ee34caa1956be67758b6b9cf15342317376587186f2f7749780cd5dafab1b6cd572046c"
+        },
+        {
+          "path": "vtk-testing/Data/vtk_Anisotropy.png",
+          "size": 662548,
+          "sha512": "18cce1f08f522172d430912eb14502928aa4783bc45b593949a05b8a313cf5d051d32a5b49dc2a439b5a86597c3afce3bd6f0a64fac08494bc2aa6ef69d2c72b"
+        },
+        {
+          "path": "vtk-testing/Data/vtk_Base_Color.png",
+          "size": 1095033,
+          "sha512": "71f1b4a915fc532bbc82bd98941710c9bf2a33d8279f3e7ff32641fd2712269e881eac17901793f0ee1a63185c6c48c56c7f99488e9fad665b8ef41102cf9ae6"
+        },
+        {
+          "path": "vtk-testing/Data/vtk_Material.png",
+          "size": 1577681,
+          "sha512": "f0a3d6ada41e1c753b5910292dc8a1749abdaa928ab33e56d088223ba34d371d62cb041cf9be4f6649d8e488af0b08976e1658d36a590e5b4facb4ace2152826"
+        },
+        {
+          "path": "vtk-testing/Data/vtk_Normal.png",
+          "size": 1119648,
+          "sha512": "3ed24aee1d28d2dfa8b98fa5fa0a6bb6fefd2dc2667b24c4c108dcd6bee655ba55302c4268fd35ea5bf0caa492579ae07ff4e6a1ea2b8efbd221dba5d08b0a1a"
+        }
+      ]
+    }
+  ]
+}

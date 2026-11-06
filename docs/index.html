@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTK WebGPU renders</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>VTK WebGPU renders</h1>
+<p>These images come from small VTK programs that render offscreen with VTK&#x27;s WebGPU backend, running on Dawn and Metal on macOS. They exercise the parts of the backend that are newest: physically based materials with image based lighting, order-independent transparency through the deep framebuffer, and dense scientific geometry such as streamline and pathline tubes.</p>
+<p>Each section links to the program that produced its images, names the VTK revision it was built against and credits the data. The datasets are not stored in the repository; data/fetch.py downloads them from their original sources and verifies their checksums.</p>
+<nav><a href="#pbr-materials">Physically based materials</a> <a href="#pbr-medical">Medical surfaces with PBR</a> <a href="#deep-framebuffer">Deep framebuffer transparency</a> <a href="#blood-flow">Blood flow</a></nav>
+</header>
+<main>
+<section id="pbr-materials">
+<h2>Physically based materials</h2>
+<p class="summary">Reference scenes for the WebGPU port of VTK&#x27;s PBR shading model: metallic and roughness sweeps, clear coat, anisotropy, the full texture set and image based lighting from a cube map and from a high dynamic range capture.</p>
+<dl class="meta">
+<dt>Source</dt><dd><a href="https://github.com/sankhesh/vtk-demo-images/tree/main/demos/pbr/pbrshots.cxx">demos/pbr/pbrshots.cxx</a></dd>
+<dt>VTK</dt><dd>pbr-coat-base-attenuation branch at 73d35de849, Debug build</dd>
+<dt>Data</dt><dd><ul>
+<li><a href="https://gitlab.kitware.com/vtk/vtk/-/tree/master/Testing/Data">VTK testing data used by the PBR and medical renders</a>. VTK contributors; content links under VTK/Testing/Data. <span class="license">VTK testing data, distributed with VTK (BSD-3-Clause project)</span></li>
+<li>Stanford dragon: Stanford 3D Scanning Repository</li>
+</ul></dd>
+</dl>
+<div class="grid">
+<figure><a href="renders/pbr/pbr-material-grid.png"><img src="renders/pbr/thumbs/pbr-material-grid.jpg" loading="lazy" alt="Five metals and dielectrics, each across a roughness sweep."></a><figcaption><strong>Material grid</strong> Five metals and dielectrics, each across a roughness sweep.<span class="size">1920 × 1600 PNG, 2.1 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/pbr-clear-coat.png"><img src="renders/pbr/thumbs/pbr-clear-coat.jpg" loading="lazy" alt="A dielectric base under a varnish layer of increasing strength."></a><figcaption><strong>Clear coat</strong> A dielectric base under a varnish layer of increasing strength.<span class="size">1920 × 1240 PNG, 1.4 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/pbr-anisotropy.png"><img src="renders/pbr/thumbs/pbr-anisotropy.jpg" loading="lazy" alt="Brushed metal, with the grain direction rotated row by row."></a><figcaption><strong>Anisotropy</strong> Brushed metal, with the grain direction rotated row by row.<span class="size">1920 × 1220 PNG, 1.5 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/pbr-textured-material.png"><img src="renders/pbr/thumbs/pbr-textured-material.jpg" loading="lazy" alt="Base color, occlusion-roughness-metallic, normal and anisotropy textures on one cube."></a><figcaption><strong>Texture set</strong> Base color, occlusion-roughness-metallic, normal and anisotropy textures on one cube.<span class="size">1600 × 1600 PNG, 3.6 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/pbr-dragon-gold.png"><img src="renders/pbr/thumbs/pbr-dragon-gold.jpg" loading="lazy" alt="The Stanford dragon in polished gold under a captured sky."></a><figcaption><strong>Gold dragon</strong> The Stanford dragon in polished gold under a captured sky.<span class="size">1920 × 1200 PNG, 1.6 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/pbr-hdr-environment.png"><img src="renders/pbr/thumbs/pbr-hdr-environment.jpg" loading="lazy" alt="A roughness sweep lit by a high dynamic range environment."></a><figcaption><strong>HDR environment</strong> A roughness sweep lit by a high dynamic range environment.<span class="size">1920 × 820 PNG, 0.7 MB</span></figcaption></figure>
+</div>
+</section>
+<section id="pbr-medical">
+<h2>Medical surfaces with PBR</h2>
+<p class="summary">The same materials on isosurfaces of CT and micro-CT scans. The tooth images show the layering the clear coat is meant for, and the split tooth uses deep framebuffer transparency so the enamel inside the translucent body composites in depth order.</p>
+<dl class="meta">
+<dt>Source</dt><dd><a href="https://github.com/sankhesh/vtk-demo-images/tree/main/demos/pbr/medshots.cxx">demos/pbr/medshots.cxx</a></dd>
+<dt>VTK</dt><dd>pbr-coat-base-attenuation branch at 73d35de849, Debug build</dd>
+<dt>Data</dt><dd><ul>
+<li><a href="https://gitlab.kitware.com/vtk/vtk/-/tree/master/Testing/Data">VTK testing data used by the PBR and medical renders</a>. VTK contributors; content links under VTK/Testing/Data. <span class="license">VTK testing data, distributed with VTK (BSD-3-Clause project)</span></li>
+</ul></dd>
+</dl>
+<div class="grid">
+<figure><a href="renders/pbr/medical-ct-skull-ivory.png"><img src="renders/pbr/thumbs/medical-ct-skull-ivory.jpg" loading="lazy" alt="The CT head bone surface as a polished ivory cast, lit only by a studio environment."></a><figcaption><strong>Ivory skull</strong> The CT head bone surface as a polished ivory cast, lit only by a studio environment.<span class="size">1400 × 1500 PNG, 1.1 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-ct-skull-bronze.png"><img src="renders/pbr/thumbs/medical-ct-skull-bronze.jpg" loading="lazy" alt="The same skull in bronze, lit by a captured high dynamic range environment."></a><figcaption><strong>Bronze skull</strong> The same skull in bronze, lit by a captured high dynamic range environment.<span class="size">1400 × 1500 PNG, 1.5 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-ct-skull-materials.png"><img src="renders/pbr/thumbs/medical-ct-skull-materials.jpg" loading="lazy" alt="The roughness axis read on a real surface instead of a sphere."></a><figcaption><strong>One anatomy, six materials</strong> The roughness axis read on a real surface instead of a sphere.<span class="size">1800 × 1144 PNG, 1.7 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-ct-skin.png"><img src="renders/pbr/thumbs/medical-ct-skin.jpg" loading="lazy" alt="The CT skin surface as a dielectric with the faint sheen of a coated surface."></a><figcaption><strong>Skin</strong> The CT skin surface as a dielectric with the faint sheen of a coated surface.<span class="size">1400 × 1500 PNG, 1.0 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-ct-cutaway.png"><img src="renders/pbr/thumbs/medical-ct-cutaway.jpg" loading="lazy" alt="Skin opened on the near side so the bone shows through: a coated dielectric over a matte one."></a><figcaption><strong>Cutaway</strong> Skin opened on the near side so the bone shows through: a coated dielectric over a matte one.<span class="size">1400 × 1500 PNG, 0.9 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-tooth-enamel.png"><img src="renders/pbr/thumbs/medical-tooth-enamel.jpg" loading="lazy" alt="Dentine under enamel, with a clear coat on the enamel."></a><figcaption><strong>Tooth enamel</strong> Dentine under enamel, with a clear coat on the enamel.<span class="size">1000 × 1450 PNG, 0.8 MB</span></figcaption></figure>
+<figure><a href="renders/pbr/medical-tooth-split.png"><img src="renders/pbr/thumbs/medical-tooth-split.jpg" loading="lazy" alt="Cut and capped on the left. On the right, the same cut shown by making the body translucent over the enamel."></a><figcaption><strong>Split tooth</strong> Cut and capped on the left. On the right, the same cut shown by making the body translucent over the enamel.<span class="size">1800 × 1250 PNG, 1.2 MB</span></figcaption></figure>
+</div>
+</section>
+<section id="deep-framebuffer">
+<h2>Deep framebuffer transparency</h2>
+<p class="summary">The WebGPU renderer stores per-pixel fragment lists and resolves the nearest sixteen fragments in depth order, so translucent surfaces composite correctly regardless of draw order. These scenes compare it against OpenGL weighted average OIT and depth peeling on volumetric scans and the LANL Deep Water Impact simulation.</p>
+<dl class="meta">
+<dt>Source</dt><dd><a href="https://github.com/sankhesh/vtk-demo-images/tree/main/demos/deep-framebuffer">demos/deep-framebuffer</a></dd>
+<dt>VTK</dt><dd>webgpu-fix-squared-opacity branch at a26f0e4ec7, Release build</dd>
+<dt>Data</dt><dd><ul>
+<li><a href="https://klacansky.com/open-scivis-datasets/#boston_teapot">Open SciVis Datasets: boston_teapot (256x256x178, uint8)</a>. volvis.org and Terarecon Inc, MERL, Brigham and Women&#x27;s Hospital. <span class="license">See the Open SciVis Datasets page</span></li>
+<li><a href="https://klacansky.com/open-scivis-datasets/#bonsai">Open SciVis Datasets: bonsai (256x256x256, uint8)</a>. volvis.org and S. Roettger, VIS, University of Stuttgart. <span class="license">See the Open SciVis Datasets page</span></li>
+<li><a href="https://klacansky.com/open-scivis-datasets/#engine">Open SciVis Datasets: engine (256x256x128, uint8)</a>. volvis.org and General Electric. <span class="license">See the Open SciVis Datasets page</span></li>
+<li><a href="https://oceans11.lanl.gov/deepwaterimpact/data/DeepWaterImpactEnsembleDataSet.pdf">Deep Water Impact Ensemble, run yA31, cycle 22198 (12.00047 s), 300^3 four-scalar output</a>. John M. Patchett and Galen R. Gisler, Los Alamos National Laboratory, LA-UR-17-21595. Simulation data produced under the auspices of the U.S. Department of Energy.. <span class="license">Public release LA-UR-17-21595</span></li>
+</ul></dd>
+</dl>
+<div class="grid">
+<figure><a href="renders/deep-framebuffer/depth-order-comparison.png"><img src="renders/deep-framebuffer/thumbs/depth-order-comparison.jpg" loading="lazy" alt="Two translucent planes with their depths swapped. OpenGL weighted OIT produces the same color for both orders; the deep framebuffer matches depth peeling for each."></a><figcaption><strong>Depth order</strong> Two translucent planes with their depths swapped. OpenGL weighted OIT produces the same color for both orders; the deep framebuffer matches depth peeling for each.<span class="size">1832 × 1032 PNG, 0.0 MB</span></figcaption></figure>
+<figure><a href="renders/deep-framebuffer/impact-12-oit-comparison.png"><img src="renders/deep-framebuffer/thumbs/impact-12-oit-comparison.jpg" loading="lazy" alt="The impact at 12.00047 s with OpenGL weighted OIT, the WebGPU deep framebuffer and OpenGL depth peeling, left to right. 1,574,252 triangles in three translucent surfaces."></a><figcaption><strong>Deep Water Impact</strong> The impact at 12.00047 s with OpenGL weighted OIT, the WebGPU deep framebuffer and OpenGL depth peeling, left to right. 1,574,252 triangles in three translucent surfaces.<span class="size">4548 × 1408 PNG, 1.3 MB</span></figcaption></figure>
+<figure><a href="renders/deep-framebuffer/boston_teapot-deep-full.png"><img src="renders/deep-framebuffer/thumbs/boston_teapot-deep-full.jpg" loading="lazy" alt="CT scan of a teapot with a lobster inside, as translucent isosurfaces."></a><figcaption><strong>Boston Teapot</strong> CT scan of a teapot with a lobster inside, as translucent isosurfaces.<span class="size">1548 × 1240 PNG, 0.4 MB</span></figcaption></figure>
+<figure><a href="renders/deep-framebuffer/bonsai-deep-full.png"><img src="renders/deep-framebuffer/thumbs/bonsai-deep-full.jpg" loading="lazy" alt="Full-size bonsai CT scan."></a><figcaption><strong>Bonsai</strong> Full-size bonsai CT scan.<span class="size">2068 × 1654 PNG, 1.2 MB</span></figcaption></figure>
+<figure><a href="renders/deep-framebuffer/engine-deep-full.png"><img src="renders/deep-framebuffer/thumbs/engine-deep-full.jpg" loading="lazy" alt="Engine block CT scan in violet and pale green."></a><figcaption><strong>Engine</strong> Engine block CT scan in violet and pale green.<span class="size">2552 × 2042 PNG, 1.3 MB</span></figcaption></figure>
+</div>
+</section>
+<section id="blood-flow">
+<h2>Blood flow</h2>
+<p class="summary">Recreations of Figures 8 and 9 of Vilanova et al., &quot;Visual Exploration of Simulated and Measured Blood Flow&quot; (arXiv:1209.0999), with public CFD data in place of the paper&#x27;s unpublished datasets. Streamlines and pathlines are integrated on the CPU; the lens, LIC plane, halos, path surfaces and particles are all ordinary VTK geometry drawn by the WebGPU backend.</p>
+<dl class="meta">
+<dt>Source</dt><dd><a href="https://github.com/sankhesh/vtk-demo-images/tree/main/demos/blood-flow">demos/blood-flow</a></dd>
+<dt>VTK</dt><dd>pbr-coat-base-attenuation branch at 73d35de849, Debug build</dd>
+<dt>Data</dt><dd><ul>
+<li><a href="https://doi.org/10.5281/zenodo.15468921">Dataset for data assimilation of cerebral intra-aneurysmal flows (direct.zip)</a>. S. Ii, T. Ichimura, S. Yamada, Y. Watanabe and H. Kawano, Zenodo (2025), doi:10.5281/zenodo.15468921. <span class="license">CC BY 4.0</span></li>
+<li><a href="https://www.vascularmodel.com">Vascular Model Repository case 0012_H_AO_H: healthy thoracic aorta, rigid-wall CFD</a>. N.M. Wilson, A.K. Ortiz and A.B. Johnson, &quot;The Vascular Model Repository: A Public Resource of Medical Imaging Data and Blood Flow Simulation Results,&quot; J. Med. Devices 7(4), 040923 (2013), doi:10.1115/1.4025983. <span class="license">Vascular Model Repository terms: research and development use with the included copyright notice and acknowledgement (see LICENSE)</span></li>
+<li>Figures after A. Vilanova, B. Preim, R. van Pelt, R. Gasteiger, M. Neugebauer and T. Wischgoll, arXiv:1209.0999</li>
+</ul></dd>
+</dl>
+<div class="grid">
+<figure><a href="renders/blood-flow/aneurysm-flowlens-lic.png"><img src="renders/blood-flow/thumbs/aneurysm-flowlens-lic.jpg" loading="lazy" alt="A view-aligned lens over a cerebral aneurysm at peak flow. Inside, line integral convolution of the in-plane velocity, colored by vorticity; outside, outlined streamline tubes colored by speed."></a><figcaption><strong>FlowLens with LIC (Fig. 8a)</strong> A view-aligned lens over a cerebral aneurysm at peak flow. Inside, line integral convolution of the in-plane velocity, colored by vorticity; outside, outlined streamline tubes colored by speed.<span class="size">2560 × 1440 PNG, 3.0 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aneurysm-flowlens-pressure.png"><img src="renders/blood-flow/thumbs/aneurysm-flowlens-pressure.jpg" loading="lazy" alt="The lens on the outflow vessel, with nested translucent pressure isosurfaces and faint streamlines inside it."></a><figcaption><strong>FlowLens with pressure (Fig. 8b)</strong> The lens on the outflow vessel, with nested translucent pressure isosurfaces and faint streamlines inside it.<span class="size">2560 × 1440 PNG, 2.9 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aorta-pathlines.png"><img src="renders/blood-flow/thumbs/aorta-pathlines.jpg" loading="lazy" alt="Pathlines released from the aortic root over systole in a healthy aorta, drawn as outlined tubes colored by speed over an MR angiogram projection."></a><figcaption><strong>Pathlines (Fig. 9a)</strong> Pathlines released from the aortic root over systole in a healthy aorta, drawn as outlined tubes colored by speed over an MR angiogram projection.<span class="size">2560 × 1440 PNG, 2.0 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aorta-pathlines-halos.png"><img src="renders/blood-flow/thumbs/aorta-pathlines-halos.jpg" loading="lazy" alt="The same pathlines as plain shaded tubes on the left and with dark outlines on the right."></a><figcaption><strong>Halos and contours (Fig. 9a inset)</strong> The same pathlines as plain shaded tubes on the left and with dark outlines on the right.<span class="size">2560 × 1440 PNG, 2.7 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aorta-pathsurfaces.png"><img src="renders/blood-flow/thumbs/aorta-pathsurfaces.jpg" loading="lazy" alt="Two nested path surfaces seeded on rings at the aortic root. Stripes follow the seed index, so their twist shows the helical flow."></a><figcaption><strong>Path surfaces (Fig. 9b)</strong> Two nested path surfaces seeded on rings at the aortic root. Stripes follow the seed index, so their twist shows the helical flow.<span class="size">2560 × 1440 PNG, 1.9 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aorta-particles.png"><img src="renders/blood-flow/thumbs/aorta-particles.jpg" loading="lazy" alt="Particles released continuously from the root, shown 80 ms after peak systole with short speed trails."></a><figcaption><strong>Particles (Fig. 9c)</strong> Particles released continuously from the root, shown 80 ms after peak systole with short speed trails.<span class="size">2560 × 1440 PNG, 2.3 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aneurysm-streamlines.png"><img src="renders/blood-flow/thumbs/aneurysm-streamlines.jpg" loading="lazy" alt="Streamline tubes under a glass vessel wall at peak flow."></a><figcaption><strong>Aneurysm streamlines</strong> Streamline tubes under a glass vessel wall at peak flow.<span class="size">2560 × 1440 PNG, 3.6 MB</span></figcaption></figure>
+<figure><a href="renders/blood-flow/aneurysm-wall-shear.png"><img src="renders/blood-flow/thumbs/aneurysm-wall-shear.jpg" loading="lazy" alt="Time-averaged wall shear stress on the aneurysm sac, with the rest of the vessel in glass."></a><figcaption><strong>Wall shear stress</strong> Time-averaged wall shear stress on the aneurysm sac, with the rest of the vessel in glass.<span class="size">2560 × 1440 PNG, 2.1 MB</span></figcaption></figure>
+</div>
+</section>
+</main>
+<footer>
+<p>26 images. Select an image to open the full-resolution PNG.
+<a href="https://github.com/sankhesh/vtk-demo-images">Source code and data manifest on GitHub</a>.</p>
+</footer>
+</body>
+</html>

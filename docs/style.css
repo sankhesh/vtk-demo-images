@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --panel: #161b22;
+  --text: #e6e8eb;
+  --muted: #9aa4b1;
+  --accent: #6cb6ff;
+  --rule: #2a313b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+header,
+main,
+footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  padding-top: 48px;
+  padding-bottom: 8px;
+}
+
+header p {
+  max-width: 72ch;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+  font-weight: 650;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding: 12px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+}
+
+section {
+  padding: 40px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 620;
+}
+
+.summary {
+  max-width: 80ch;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.meta dt {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.meta ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.license {
+  font-style: italic;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+figure {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+figcaption {
+  padding: 12px 14px 14px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+figcaption strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.size {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+footer {
+  padding-top: 24px;
+  padding-bottom: 48px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

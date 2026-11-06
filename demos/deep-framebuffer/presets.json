@@ -1,0 +1,144 @@
+{
+  "vtk_source_commit": "a26f0e4ec7982b1ab9d4000839dee58b0f0ecd30",
+  "scans": {
+    "boston_teapot": {
+      "isovalues": [
+        50,
+        65
+      ],
+      "sigma": [
+        1,
+        0.65
+      ],
+      "opacities": [
+        0.16,
+        0.85
+      ],
+      "rgb": [
+        [
+          0.24,
+          0.72,
+          0.82
+        ],
+        [
+          1,
+          0.63,
+          0.26
+        ]
+      ],
+      "environment": {
+        "BLOG_LOBSTER_ISO": "65",
+        "BLOG_LOBSTER_SIGMA": ".65",
+        "BLOG_LOBSTER_RESAMPLE": "2"
+      },
+      "resample_factors": [
+        1,
+        2
+      ],
+      "interpolation": "cubic for interior model only"
+    },
+    "bonsai": {
+      "isovalues": [
+        35,
+        100
+      ],
+      "sigma": [
+        1,
+        1
+      ],
+      "opacities": [
+        0.28,
+        0.68
+      ],
+      "rgb": [
+        [
+          0.27,
+          0.78,
+          0.64
+        ],
+        [
+          0.98,
+          0.73,
+          0.42
+        ]
+      ],
+      "environment": {}
+    },
+    "engine": {
+      "isovalues": [
+        60,
+        160
+      ],
+      "sigma": [
+        1,
+        1
+      ],
+      "opacities": [
+        0.36,
+        0.76
+      ],
+      "rgb": [
+        [
+          0.65,
+          0.45,
+          0.83
+        ],
+        [
+          0.7,
+          0.88,
+          0.48
+        ]
+      ],
+      "environment": {
+        "BLOG_ENGINE_VALUES": "60,160",
+        "BLOG_ENGINE_ALPHA": ".36,.76",
+        "BLOG_ENGINE_RGB": ".65,.45,.83;.70,.88,.48"
+      },
+      "color_names": [
+        "violet",
+        "pale green"
+      ]
+    }
+  },
+  "impact": {
+    "fields": [
+      "v02",
+      "tev",
+      "v03"
+    ],
+    "opacities": [
+      0.38,
+      0.24,
+      0.55
+    ],
+    "rgb": [
+      [
+        0.38,
+        0.8,
+        0.94
+      ],
+      [
+        1,
+        0.8,
+        0.35
+      ],
+      [
+        0.88,
+        0.32,
+        0.15
+      ]
+    ],
+    "common_environment": {
+      "BLOG_FOCAL": "-300000,700000,0",
+      "BLOG_SCALE": "2200000"
+    },
+    "variants": [
+      {
+        "name": "impact-12",
+        "cycle": 22198,
+        "time_s": 12.00047,
+        "environment": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "source": "Same TotalSegmentator 2.0.1 case s0011 as the organs",
+  "source_ct": {
+    "path": "pbr-vtk10/totalseg-s0011/ct.nii.gz",
+    "sha256": "9e958d65f02971d517105c3b32de6521b60439ac15df532835722ba8fb9ef47c"
+  },
+  "method": {
+    "isovalue_hu": -350,
+    "component": "Connected polygonal isosurface nearest the anterior body border at the central CT slice, with unused points removed",
+    "smoothing_iterations": 30,
+    "sinc_passband": 0.08,
+    "image_resampling": false,
+    "physical_grid": "Original canonical RAS grid, 1.5 mm isotropic",
+    "endpoints": "Original scan extent; surface is not extrapolated beyond the CT",
+    "meaning": "Approximate CT-derived body envelope for display; not supplied skin labels or a validated epidermis segmentation",
+    "binary_opening": "3 x 3 x 3 cubic opening on the original mask grid, to remove thin scan artifacts before selecting the body component",
+    "binary_isovalue": 0.5
+  },
+  "material": {
+    "color_srgb": [
+      0.82,
+      0.57,
+      0.43
+    ],
+    "metallic": 0,
+    "roughness": 0.62,
+    "base_ior": 1.4,
+    "coat_ior": 1.333,
+    "coat_strength": 0.08,
+    "coat_roughness": 0.25,
+    "opacity": 0.18,
+    "backface_culling": true,
+    "opacity_fade_mm": {
+      "inferior": 90,
+      "superior": 15
+    }
+  },
+  "lighting": "Same White Studio 01 HDR, orientation and backdrop as the organ portrait",
+  "visibility": "Front-facing surface only, to keep the organs legible without accumulating front/back shell opacity Smooth vertex-alpha fade within 90 mm of the inferior CT limit and 15 mm of the superior CT limit; this is a display choice for the cropped scan.",
+  "occlusion": "Excluded from the opaque-organ ambient visibility bake; treating the envelope as opaque would incorrectly darken the contents",
+  "limitations": "Color and alpha are assigned display settings. Surface alpha blending, not physical skin transmission, refraction or subsurface scattering."
+}

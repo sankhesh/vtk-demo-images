@@ -6,18 +6,19 @@ GitHub Pages from `docs/`: <https://sankhesh.github.io/vtk-demo-images/>.
 
 | Demo | What it shows | VTK revision |
 |---|---|---|
+| [`demos/pbr-vtk10`](demos/pbr-vtk10) | PBR article figures: simulation, tooth, textured helmet, human anatomy, studio IBL and translucent skin envelope | `94e2c96ccf571ed867b3efbe9c617476381a28c5`, Release |
 | [`demos/pbr`](demos/pbr) | Physically based materials and image based lighting, on reference spheres and on CT and micro-CT isosurfaces | `pbr-coat-base-attenuation` at `73d35de849` |
 | [`demos/deep-framebuffer`](demos/deep-framebuffer) | Deep framebuffer transparency compared with OpenGL weighted OIT and depth peeling | `webgpu-fix-squared-opacity` at `a26f0e4ec7` |
 | [`demos/blood-flow`](demos/blood-flow) | Recreations of Figures 8 and 9 of Vilanova et al. (arXiv:1209.0999) with public CFD data | `pbr-coat-base-attenuation` at `73d35de849` |
 
-None of these branches is in VTK master yet, so each demo records the revision its images
-came from. The PBR and blood-flow programs build against one VTK tree; the deep framebuffer
-captures need a Release build of their own branch with both OpenGL and WebGPU enabled.
+Each demo records the source revision its images came from. The older PBR, blood-flow and
+deep framebuffer captures preserve their branch snapshots; the PBR article figures use a
+later Release build. Follow each demo's build instructions to reproduce its captures.
 
 ## Layout
 
 ```
-demos/<name>/        sources, CMake project and a render script for each demo
+demos/<name>/        sources, render scripts and capture provenance for each demo
 data/datasets.json   every input file: source URL, size, checksum, license and credit
 data/fetch.py        downloads and verifies the inputs into the data root
 site/                gallery content (gallery.json), page generator and stylesheet
@@ -34,17 +35,19 @@ python3 data/fetch.py
 VTK_DIR=/path/to/vtk/build demos/pbr/render_all.sh
 VTK_DIR=/path/to/vtk/build demos/blood-flow/render_all.sh
 python3 demos/deep-framebuffer/render_all.py --vtk /path/to/other/vtk/build
+python3 demos/pbr-vtk10/render_all.py --vtk /path/to/python-enabled/vtk/build
 python3 site/build.py
 ```
 
 Each script configures its demo in `build/<demo>`, renders into `docs/renders/<demo>` and
-can be pointed elsewhere with `OUT`. The deep framebuffer script also needs Pillow and NumPy.
+can be pointed elsewhere with `OUT`. The deep framebuffer script also needs Pillow and NumPy;
+the PBR article scripts need Pillow, NumPy and nibabel in `vtkpython`'s Python environment.
 `site/build.py` regenerates `docs/index.html` and the JPEG thumbnails. It uses only the Python
 standard library and macOS `sips`.
 
 ## Data
 
-The inputs are not stored in this repository. They total about 6.0 GB, the largest single
+The inputs are not stored in this repository. They total about 6.7 GB, the largest single
 file is 5.6 GB, and all of them are third-party datasets with a canonical home: Zenodo, the
 Vascular Model Repository, Open SciVis Datasets, LANL and VTK's own testing data. Linking to
 those sources keeps the credit and license with the data and lets the checksums show that a

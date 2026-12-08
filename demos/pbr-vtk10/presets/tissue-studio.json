@@ -1,0 +1,18 @@
+{
+  "name": "White Studio 01",
+  "asset_id": "white_studio_01",
+  "source": "https://polyhaven.com/a/white_studio_01",
+  "license": "CC0",
+  "authors": {
+    "Grzegorz Wronkowski": "All"
+  },
+  "inputs": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/white_studio_01_2k.hdr",
+      "sha256": "424585ebbb0a68647b8986a5c5079eafb89cdf6f8e04d34d1e46809edefcbc32",
+      "md5": "f9954edd0cc6a007767692cb188740a5",
+      "path": "pbr-vtk10/white_studio_01-2k.hdr"
+    }
+  ],
+  "radiance_multiplier": 0.5
+}

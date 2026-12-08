@@ -750,6 +750,706 @@
           "sha512": "3ed24aee1d28d2dfa8b98fa5fa0a6bb6fefd2dc2667b24c4c108dcd6bee655ba55302c4268fd35ea5bf0caa492579ae07ff4e6a1ea2b8efbd221dba5d08b0a1a"
         }
       ]
+    },
+    {
+      "id": "pbr-vtk10-vtk-data",
+      "demo": "pbr-vtk10",
+      "title": "VTK tooth scan and Spiaggia di Mondello HDR environment",
+      "landing": "https://gitlab.kitware.com/vtk/vtk/-/tree/master/Testing/Data",
+      "credit": "VTK contributors; content links under VTK/Testing/Data",
+      "license": "Distributed VTK testing fixtures; retain the supplied dataset credits",
+      "url_templates": [
+        "https://data.kitware.com/api/v1/file/hashsum/sha512/{sha512}/download",
+        "https://www.vtk.org/files/ExternalData/SHA512/{sha512}"
+      ],
+      "files": [
+        {
+          "path": "vtk-testing/Data/spiaggia_di_mondello_1k.hdr",
+          "size": 1533242,
+          "sha512": "5e2a89cd30fdaa2f9a3a9ce389240e027a493be9b254c5c9af6b853a3f1a556bbb67c738699a28230efba73559c66f9378cc708318b2c81fceb47c74ba33a0ae"
+        },
+        {
+          "path": "vtk-testing/Data/tooth.nhdr",
+          "size": 533,
+          "sha512": "73bc86e3946779bf1fa17c2ad4795ea55fff01a35a3e84983de7e323fca41e3c0a66d176fecb86878a43fcbf5b7e3fdd55cb713f5b723ca670b0a5d1329216f7"
+        },
+        {
+          "path": "vtk-testing/Data/tooth.raw",
+          "size": 3117604,
+          "sha512": "ff06c38544e04906e6f4f71f507fdac2332c25ed42986ed8c66bfda96ee34caa1956be67758b6b9cf15342317376587186f2f7749780cd5dafab1b6cd572046c"
+        }
+      ]
+    },
+    {
+      "id": "pbr-vtk10-flight-helmet",
+      "demo": "pbr-vtk10",
+      "title": "Khronos FlightHelmet glTF sample asset",
+      "landing": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet",
+      "credit": "FlightHelmet, converted by Gary Hsu, Khronos glTF Sample Assets",
+      "license": "CC0",
+      "repository_commit": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea",
+      "files": [
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet.gltf",
+          "size": 18698,
+          "sha256": "c9c16c8b85749f62f38ec6069700e5388c6894d8e566f51a35cc270255402cd3",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet.gltf"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet.bin",
+          "size": 3227148,
+          "sha256": "9e623a27f837e1cc995d1380da5fd3becf4d29586fefba882fc0ba76b49f94bf",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet.bin"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_RubberWoodMat_Normal.png",
+          "size": 3327566,
+          "sha256": "bb70753c836c59db7e245e5fe2c9db8eee833d29d67e03da348f6adb1e95142a",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_RubberWoodMat_Normal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.png",
+          "size": 3809284,
+          "sha256": "2727d4638514f75fcbd29777bf03db6bd2f0f1ad926e2976cf2346aa22c0bd19",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_RubberWoodMat_BaseColor.png",
+          "size": 3594300,
+          "sha256": "f751d643d1f220b300705d9ad57ed284a883eb7d3788469199b752f4381dcc37",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_RubberWoodMat_BaseColor.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_GlassPlasticMat_Normal.png",
+          "size": 2648815,
+          "sha256": "c297f18f3b4259fc8b411cdc843a4a44b8cef3e3a53b21cec7b53574e5ef6872",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_GlassPlasticMat_Normal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.png",
+          "size": 3696183,
+          "sha256": "d4519704f15395c7138421a5814b478df549a2411bc6fa97dd6d02ba62dc6c54",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_GlassPlasticMat_BaseColor.png",
+          "size": 2306649,
+          "sha256": "0914544aabe161046f417274051e34ecc85163cfce6698581b3e1e18c96fe4f1",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_GlassPlasticMat_BaseColor.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_MetalPartsMat_Normal.png",
+          "size": 3273483,
+          "sha256": "a833fcc12718c02bcba97cbc9760d06c4a711ce7f36c23076e7cf6d4393a80e7",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_MetalPartsMat_Normal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.png",
+          "size": 2976508,
+          "sha256": "17f3e27b51011b8f98751dae25958e2b850fcf1467f1019bec812553e0e5eb1d",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_MetalPartsMat_BaseColor.png",
+          "size": 2680488,
+          "sha256": "8e26add3ad1b2398d58638580bb1fe56f2fbae3572b4a682b6595a5a26fb1b40",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_MetalPartsMat_BaseColor.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LeatherPartsMat_Normal.png",
+          "size": 5675531,
+          "sha256": "7fb69b26f80c67df41e87d7344bde9d24dda0be77546b0a6acabc4040694872a",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LeatherPartsMat_Normal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.png",
+          "size": 4375686,
+          "sha256": "b77e60f175e4632cd3d892bc9f0e748f522c9288a469585d5cb90270cd68910e",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LeatherPartsMat_BaseColor.png",
+          "size": 5478748,
+          "sha256": "c9346ac6daa3ad34d0b36c1e7cf311ccbcc298710ea453cdf3b6ad40dc60013f",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LeatherPartsMat_BaseColor.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LensesMat_Normal.png",
+          "size": 5575,
+          "sha256": "430775894001933044c89070b1bfd4f9b8489f74780b1ab7079efb0afca95d8d",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LensesMat_Normal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.png",
+          "size": 601603,
+          "sha256": "35d81a71ab184f9b50f63ff8f3e0f90cfb6c99f9b2d9ed9d9887a902c16a458d",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/FlightHelmet_Materials_LensesMat_BaseColor.png",
+          "size": 696304,
+          "sha256": "b55f6561f8adabc907360443aab010f3effaf05074fdccea46d8c2d66247cf16",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/glTF/FlightHelmet_Materials_LensesMat_BaseColor.png"
+        },
+        {
+          "path": "pbr-vtk10/flight-helmet/README.md",
+          "size": 3348,
+          "sha256": "7724b64fb4fae1135ddec3738d1eb9320d3bb9c890f599c423a09e205fb7257f",
+          "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/FlightHelmet/README.md"
+        }
+      ]
+    },
+    {
+      "id": "pbr-vtk10-studios",
+      "demo": "pbr-vtk10",
+      "title": "Studio Small 09 and White Studio 01 HDR environments",
+      "landing": "https://polyhaven.com/hdris/studio",
+      "credit": "Sergej Majboroda (Studio Small 09) and Grzegorz Wronkowski (White Studio 01), Poly Haven",
+      "license": "CC0",
+      "files": [
+        {
+          "path": "pbr-vtk10/studio-small-09-2k.hdr",
+          "size": 6312947,
+          "sha256": "36724313c0fc66dab126ff90f081b85a0b1ef47be65eda1417bd20b033f0573f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr"
+        },
+        {
+          "path": "pbr-vtk10/white_studio_01-2k.hdr",
+          "size": 5743326,
+          "sha256": "424585ebbb0a68647b8986a5c5079eafb89cdf6f8e04d34d1e46809edefcbc32",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/white_studio_01_2k.hdr"
+        }
+      ]
+    },
+    {
+      "id": "pbr-vtk10-reconnection",
+      "demo": "pbr-vtk10",
+      "title": "Magnetic Reconnection Simulation, 512 cubed float32",
+      "landing": "https://klacansky.com/open-scivis-datasets/magnetic_reconnection/",
+      "credit": "Bill Daughton (LANL), Berk Geveci (Kitware); Guo et al. 2014, doi:10.1103/PhysRevLett.113.155005",
+      "license": "Provider requests acknowledgment; no explicit data license is stated in its metadata",
+      "files": [
+        {
+          "path": "pbr-vtk10/magnetic-reconnection.raw",
+          "url": "https://klacansky.com/open-scivis-datasets/magnetic_reconnection/magnetic_reconnection_512x512x512_float32.raw",
+          "size": 536870912,
+          "sha512": "16c663b89799e58292eea0f83c9f07f340f52283af2cdb8c72aa28a9e6368876f60415dc6b2dfe11b53f2efb050b703131d2995e589f857b52c6a6807ea22a13"
+        }
+      ]
+    },
+    {
+      "id": "pbr-vtk10-torso",
+      "demo": "pbr-vtk10",
+      "title": "TotalSegmentator 2.0.1, CT case s0011 and supplied anatomy masks",
+      "landing": "https://zenodo.org/records/10047263",
+      "credit": "Wasserthal et al., TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images, Radiology: Artificial Intelligence 5(5), 2023. doi:10.1148/ryai.230024",
+      "license": "CC BY 4.0",
+      "files": [
+        {
+          "path": "pbr-vtk10/totalseg-s0011/ct.nii.gz",
+          "size": 46727791,
+          "sha256": "9e958d65f02971d517105c3b32de6521b60439ac15df532835722ba8fb9ef47c",
+          "member": "s0011/ct.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_1.nii.gz",
+          "size": 184367,
+          "sha256": "804eb1f9a56e7349a4b5e1006a7ecb559db15c73ad60a29f6409a56b7c96c4d3",
+          "member": "s0011/segmentations/rib_left_1.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_2.nii.gz",
+          "size": 184809,
+          "sha256": "742fdc250ad7193db591e82407885d0a4df95981b5f3496355771577d3b45a4e",
+          "member": "s0011/segmentations/rib_left_2.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_3.nii.gz",
+          "size": 185411,
+          "sha256": "dc4b161d1e70629af777de25e9328d67247989e71bd34b7eb9a024832b667d7f",
+          "member": "s0011/segmentations/rib_left_3.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_4.nii.gz",
+          "size": 186606,
+          "sha256": "620dd9299542f2b0b0a107a7d5ddbe76ff3194873a248e68b0853e5038e66a21",
+          "member": "s0011/segmentations/rib_left_4.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_5.nii.gz",
+          "size": 186798,
+          "sha256": "273dbe8a447d58b35bd66badc4b5a56a9ab7e1070357fbc326025b123eaaaa42",
+          "member": "s0011/segmentations/rib_left_5.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_6.nii.gz",
+          "size": 187414,
+          "sha256": "44deb037483e01a91c225c67edc031a34384a5cdc8fb91bcc662395a0fb437be",
+          "member": "s0011/segmentations/rib_left_6.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_7.nii.gz",
+          "size": 187528,
+          "sha256": "69aa15e1dff7893e27442efe67aebd1a25693b685e3e5209fc587c1e338863b8",
+          "member": "s0011/segmentations/rib_left_7.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_8.nii.gz",
+          "size": 186877,
+          "sha256": "5062a8399a1e808e1411ab30fd1bea347c28c4f23ecd36db4e8361f20637b3c3",
+          "member": "s0011/segmentations/rib_left_8.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_9.nii.gz",
+          "size": 186676,
+          "sha256": "44bc822fa88023ffff96e85f0d383ce9daea4a0391150a11d61e59b163770c7b",
+          "member": "s0011/segmentations/rib_left_9.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_10.nii.gz",
+          "size": 185520,
+          "sha256": "7581b567c5bad777af514da8e7331b6b0c0671019a51e835baa0ee794be83ccb",
+          "member": "s0011/segmentations/rib_left_10.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_11.nii.gz",
+          "size": 184553,
+          "sha256": "e8b45b517038c7a3f04e70dd899a8e2eeb0c88ad64ddaf8e2dee310e151ae48a",
+          "member": "s0011/segmentations/rib_left_11.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_left_12.nii.gz",
+          "size": 182920,
+          "sha256": "ae1c8ab254e305b49b75511aacacaca4d900d8ad73272a8713f438d48fc73d5f",
+          "member": "s0011/segmentations/rib_left_12.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_1.nii.gz",
+          "size": 184196,
+          "sha256": "ebb259d164bf2398a28f04138d009442a7c9af844e175f3a2df6fe93085f2280",
+          "member": "s0011/segmentations/rib_right_1.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_2.nii.gz",
+          "size": 184864,
+          "sha256": "b26c3c72375e211bfe572e5e032747d96fe618d53d4256d6e4d31b96677ba1b7",
+          "member": "s0011/segmentations/rib_right_2.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_3.nii.gz",
+          "size": 185407,
+          "sha256": "87973341683adf898e19d1b4a15c1c1cc504562588b9522fdccd6e446f494986",
+          "member": "s0011/segmentations/rib_right_3.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_4.nii.gz",
+          "size": 186617,
+          "sha256": "db07dae88c1bb5a55f6efb48e7797d37b705db0a1dddb3c07a8f6547a0fb4c91",
+          "member": "s0011/segmentations/rib_right_4.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_5.nii.gz",
+          "size": 187029,
+          "sha256": "82b991348093f3bbeb7327af515b5d564e9d298de3affadd2580ff964391150c",
+          "member": "s0011/segmentations/rib_right_5.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_6.nii.gz",
+          "size": 187353,
+          "sha256": "4ad3aaae76d274f342e193db85a6dff4cdb1022c3e953fbce0a1501f0e8432b7",
+          "member": "s0011/segmentations/rib_right_6.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_7.nii.gz",
+          "size": 187727,
+          "sha256": "023701cbdda2d05e83095dd79075a8971a2d2f3b63777fc2da72d09c6f4c723b",
+          "member": "s0011/segmentations/rib_right_7.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_8.nii.gz",
+          "size": 187040,
+          "sha256": "f260f9d46454469eaaaf41e341f67a1a26a195c9deb9534ad9dba20bc3903717",
+          "member": "s0011/segmentations/rib_right_8.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_9.nii.gz",
+          "size": 186396,
+          "sha256": "22c95f68aa07b0ddacb85e3dd7994a33dd21eb176873880976a02374c3657cad",
+          "member": "s0011/segmentations/rib_right_9.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_10.nii.gz",
+          "size": 185331,
+          "sha256": "e2aacce4a261bee86a95bf74ae69a967ecd7c6caad3c5146ee5732b7079b84a1",
+          "member": "s0011/segmentations/rib_right_10.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_11.nii.gz",
+          "size": 184208,
+          "sha256": "c95e400af9445042679ac0f9663b42638fcf6352d089174be838dcf425fbc667",
+          "member": "s0011/segmentations/rib_right_11.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/rib_right_12.nii.gz",
+          "size": 182780,
+          "sha256": "c3415d2170b964b71749b3a4f61ad4b3c649fa33394b6b0ff3d29a8d709a83ea",
+          "member": "s0011/segmentations/rib_right_12.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C1.nii.gz",
+          "size": 182043,
+          "sha256": "34ae4d86e0b4574cbb7f8140c80ddb876b9cf98a03f3860c8c176712e1de4f75",
+          "member": "s0011/segmentations/vertebrae_C1.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C2.nii.gz",
+          "size": 182043,
+          "sha256": "897e9af59433933a681ec24d2dbdc6ad6588b1248ecaddd93cddcc13b64e69e9",
+          "member": "s0011/segmentations/vertebrae_C2.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C3.nii.gz",
+          "size": 40630,
+          "sha256": "6405c01cc0384edda71f4207c99aa22c2e112d7df5629b3aec5fe44866bfb5e5",
+          "member": "s0011/segmentations/vertebrae_C3.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C4.nii.gz",
+          "size": 182043,
+          "sha256": "2836ff84c031c4078cc2da7946cd3a1ba3b722735a43bbd6fd7a3a6cd4ab40b7",
+          "member": "s0011/segmentations/vertebrae_C4.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C5.nii.gz",
+          "size": 182043,
+          "sha256": "648bd06e312c6ec53ff89ab7fd364af61466c8b12aa65a6abbc8e705d6395571",
+          "member": "s0011/segmentations/vertebrae_C5.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C6.nii.gz",
+          "size": 182043,
+          "sha256": "f265b9af91aeb95b249dd26a0313c36cf2397294831fee2b3bbb9e55a6a681d3",
+          "member": "s0011/segmentations/vertebrae_C6.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_C7.nii.gz",
+          "size": 182057,
+          "sha256": "79aaf3a637e35b5e4876a5edbf4835194c9c1563fef4356481b7da063eaf44d5",
+          "member": "s0011/segmentations/vertebrae_C7.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T1.nii.gz",
+          "size": 184080,
+          "sha256": "c91033ff88fa609f111b084d267f29696b4057ffdb03698422ad599803e1cbe0",
+          "member": "s0011/segmentations/vertebrae_T1.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T2.nii.gz",
+          "size": 185619,
+          "sha256": "19206389318b4905d1d1a1035320cac065a281abea92ffaa1e9c059345f722f9",
+          "member": "s0011/segmentations/vertebrae_T2.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T3.nii.gz",
+          "size": 185711,
+          "sha256": "0245c086769f2d6b69119ea7716725f93b8cdbb7051550374a3f089afc2d8b12",
+          "member": "s0011/segmentations/vertebrae_T3.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T4.nii.gz",
+          "size": 187193,
+          "sha256": "b431b2081623d96589f5620e94404abe2bfa729aa7156e0749420416ec81151c",
+          "member": "s0011/segmentations/vertebrae_T4.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T5.nii.gz",
+          "size": 187542,
+          "sha256": "be620ae4a6655074d313edb94ba250c3d8e68fa73ab3c45092a6d806fcec1b6d",
+          "member": "s0011/segmentations/vertebrae_T5.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T6.nii.gz",
+          "size": 43213,
+          "sha256": "e047e74ec4c06a21e5b584ccbe0277392537ed04eb9253e4ef6878fd8f8f84fa",
+          "member": "s0011/segmentations/vertebrae_T6.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T7.nii.gz",
+          "size": 42906,
+          "sha256": "737b3ac2f513ffebd0347dcb28793d5d39e38f6c2389298a4b39e64d0f2de3af",
+          "member": "s0011/segmentations/vertebrae_T7.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T8.nii.gz",
+          "size": 43058,
+          "sha256": "620c86f5b98dbebd4c60d85d63135924d19eac63072ea541446b644d8d9dcc99",
+          "member": "s0011/segmentations/vertebrae_T8.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T9.nii.gz",
+          "size": 43045,
+          "sha256": "4c63089ce956f3b1a85374034fdec447d66c05eebd526eb9045bda8b0383ffd5",
+          "member": "s0011/segmentations/vertebrae_T9.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T10.nii.gz",
+          "size": 43161,
+          "sha256": "cff505895a29d931050ebd6e720b15b61a0350892de9cebff425c5038cb81090",
+          "member": "s0011/segmentations/vertebrae_T10.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T11.nii.gz",
+          "size": 42970,
+          "sha256": "a34cb8320ed2517ef3424c57134bbffae03e98b6e09f9bc9982264741e7a5ec0",
+          "member": "s0011/segmentations/vertebrae_T11.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_T12.nii.gz",
+          "size": 43498,
+          "sha256": "6e41724abd63fd94273df63049dc5f9e39b46a99aa3731b5747ec43985c09749",
+          "member": "s0011/segmentations/vertebrae_T12.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_L1.nii.gz",
+          "size": 43756,
+          "sha256": "80932d67c00d10f7a33c834fd46bdb28088cdeef84b58b4ace7cd0d1dcfb4002",
+          "member": "s0011/segmentations/vertebrae_L1.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_L2.nii.gz",
+          "size": 44235,
+          "sha256": "3b28a2621f0e3b1df27cc7e8db61e709fe8c834d09a0e5dd4ab68c6eb5fd43c6",
+          "member": "s0011/segmentations/vertebrae_L2.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_L3.nii.gz",
+          "size": 44483,
+          "sha256": "b525406fd318831216dae10340fb7b2d75b96de6d25a456de1f6525be3042e76",
+          "member": "s0011/segmentations/vertebrae_L3.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_L4.nii.gz",
+          "size": 44226,
+          "sha256": "c4e00a3358b9a02bed8b2896a7cb22c2205ec1ff801c66c78686c73990d2c3ab",
+          "member": "s0011/segmentations/vertebrae_L4.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/vertebrae_L5.nii.gz",
+          "size": 43597,
+          "sha256": "bfac50b5a48db553bd31fdcb2cc70592a39a8430af0246fa89935c73bd1565c6",
+          "member": "s0011/segmentations/vertebrae_L5.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/hip_left.nii.gz",
+          "size": 215507,
+          "sha256": "a71ecc45c083fa027bf4fd40b74b7204ebb8042cf7918a09093a4da6ca5d4c84",
+          "member": "s0011/segmentations/hip_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/hip_right.nii.gz",
+          "size": 215604,
+          "sha256": "1dbada4083562172ae1113ee19af2d18e03485933a6036d16a5fd987cc985cde",
+          "member": "s0011/segmentations/hip_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/sacrum.nii.gz",
+          "size": 201252,
+          "sha256": "90fea15e74f884284c76143889b0fb986bbd4d6d30a2dc36a318825d81df51cc",
+          "member": "s0011/segmentations/sacrum.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/sternum.nii.gz",
+          "size": 44024,
+          "sha256": "70cf0e4f4830b9d64ab3745f3132c0437f1de1179383350502f63aad5eb3182b",
+          "member": "s0011/segmentations/sternum.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/scapula_left.nii.gz",
+          "size": 200310,
+          "sha256": "f46b87996d04b90ae7f3fa986288f4b3cf9ee88842b240b138e727fc45e9cf76",
+          "member": "s0011/segmentations/scapula_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/scapula_right.nii.gz",
+          "size": 200367,
+          "sha256": "30dc71234fdef6ff49f631fa780f636f563416ac2a58608cf6960fc8a89121c1",
+          "member": "s0011/segmentations/scapula_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/clavicula_left.nii.gz",
+          "size": 186360,
+          "sha256": "63a1b2d742a2e745f89fe016077084f37abafe3ae308106839a388b42ff94a06",
+          "member": "s0011/segmentations/clavicula_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/clavicula_right.nii.gz",
+          "size": 186184,
+          "sha256": "d7815e08cb3f3babe8e480d55379d2ce90a47563589bfec4bc7dd53ae5a37ab7",
+          "member": "s0011/segmentations/clavicula_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/humerus_left.nii.gz",
+          "size": 186746,
+          "sha256": "d9f11ce3f207ceaf19a8a2a79654069a82bf74efa87010fd38b958bcb5695231",
+          "member": "s0011/segmentations/humerus_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/humerus_right.nii.gz",
+          "size": 185754,
+          "sha256": "ac90c316a807dd389483c55e14ba509e6549a59e08f4145246edff79b188cbd7",
+          "member": "s0011/segmentations/humerus_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/femur_left.nii.gz",
+          "size": 192021,
+          "sha256": "4f444fd4592246566c08b2c1f7c972e7b5b383d4fac36869185fbf3b8937afde",
+          "member": "s0011/segmentations/femur_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/femur_right.nii.gz",
+          "size": 192719,
+          "sha256": "1471ca85aecf2343019b3484ccd2603dc303ade44bb3a2f56caa6dcba1fbcf5e",
+          "member": "s0011/segmentations/femur_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/aorta.nii.gz",
+          "size": 201529,
+          "sha256": "29bdc338dcbd770846585b6c6c995b1e7ec798c0619d272d69d4e1732b202f55",
+          "member": "s0011/segmentations/aorta.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/heart.nii.gz",
+          "size": 208068,
+          "sha256": "7e8e1623bd2b229dae86600877d9c3658a199d90abc9429612e21d686025ebb2",
+          "member": "s0011/segmentations/heart.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/liver.nii.gz",
+          "size": 254303,
+          "sha256": "58b7b2b5afa0a1fc3f2fda272fc438dd2a3a6d64b64a1fbc98baaee5cc2e6a52",
+          "member": "s0011/segmentations/liver.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/kidney_left.nii.gz",
+          "size": 193359,
+          "sha256": "16a7bb609e8c6cb2e584ef7b3fc1a8f5714a3d4ddcaa8b187975ede3964fead6",
+          "member": "s0011/segmentations/kidney_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/kidney_right.nii.gz",
+          "size": 193618,
+          "sha256": "1578210dd81e630a416c9ec01b32a2d5e92b857116896f40b46fa274e8ebee5d",
+          "member": "s0011/segmentations/kidney_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/spleen.nii.gz",
+          "size": 193485,
+          "sha256": "e16ef858218b426bb6829573547d3a06fc31c6d157d03d4175847f34e140ea90",
+          "member": "s0011/segmentations/spleen.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/lung_upper_lobe_left.nii.gz",
+          "size": 231502,
+          "sha256": "e62465a930e349ae5e65773846964db680ff38267e6c589a88612fdf7d57341a",
+          "member": "s0011/segmentations/lung_upper_lobe_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/lung_lower_lobe_left.nii.gz",
+          "size": 243376,
+          "sha256": "484858beb3cf388d46001d1ec1e816d68d6fe5393da0d35a7270f4033f5728f9",
+          "member": "s0011/segmentations/lung_lower_lobe_left.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/lung_upper_lobe_right.nii.gz",
+          "size": 213233,
+          "sha256": "89dce6a7e03bd4265fe2020fd864478d0a39f07410dc89fc90775fc16d94f178",
+          "member": "s0011/segmentations/lung_upper_lobe_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/lung_middle_lobe_right.nii.gz",
+          "size": 199689,
+          "sha256": "325edb72854bec9e1f22ee7cda91f74e44215daf223654edef993b5a281ca19d",
+          "member": "s0011/segmentations/lung_middle_lobe_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        },
+        {
+          "path": "pbr-vtk10/totalseg-s0011/segmentations/lung_lower_lobe_right.nii.gz",
+          "size": 244252,
+          "sha256": "d6c382d1bc31f906bb1b2a94f86de41c0b253927b52dd90562c4faca0ebb0f6b",
+          "member": "s0011/segmentations/lung_lower_lobe_right.nii.gz",
+          "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,206 @@
+{
+  "description": "Literature-informed surface appearance; only the liver base index and water-like coat index are tied to specific optical references. All RGB colors, roughness values, coat coverage, and remaining base indices are appearance assumptions. No patient-specific optical measurements.",
+  "sources": {
+    "liver": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4906272/",
+      "doi": "10.1038/srep27910",
+      "citation": "Giannios et al., Scientific Reports 6, 27910 (2016), Table 2",
+      "property": "Real refractive index, N group, 532 nm",
+      "value": 1.38,
+      "standard_deviation": 0.005,
+      "conditions": "Freshly excised human liver, room temperature 24 +/- 2 C; not a measurement of this CT case."
+    },
+    "water": {
+      "url": "https://srd.nist.gov/JPCRD/jpcrd282.pdf",
+      "authority": "Schiebener et al., Refractive Index of Water and Steam, Table 7; IAPWS formulation",
+      "reference_url": "https://www.nist.gov/publications/index-refraction-liquid-water",
+      "value_used": 1.333,
+      "reference_value": 1.33328,
+      "conditions": "Representative visible water index near 589 nm and 20 C. Used as a white, achromatic surface-film approximation; biological surface fluid is not pure water."
+    }
+  },
+  "limitations": "VTK surface PBR models local reflection. It does not consume tissue absorption/reduced-scattering coefficients or simulate subsurface scattering, transmission, perfusion, or wavelength-dependent tissue transport here. CT masks contain macroscopic shape, not measured material parameters or fine tissue textures.",
+  "structures": {
+    "skeleton": {
+      "color_srgb": [
+        0.78,
+        0.73,
+        0.61
+      ],
+      "roughness": 0.78,
+      "base_ior": 1.5,
+      "coat_strength": 0,
+      "coat_roughness": 0.3,
+      "ior_basis": "Assumed reference index for context bone; not a measurement.",
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ]
+    },
+    "heart": {
+      "color_srgb": [
+        0.45,
+        0.16,
+        0.145
+      ],
+      "roughness": 0.56,
+      "base_ior": 1.4,
+      "coat_strength": 0.45,
+      "coat_roughness": 0.17,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "liver": {
+      "color_srgb": [
+        0.31,
+        0.105,
+        0.075
+      ],
+      "roughness": 0.58,
+      "base_ior": 1.38,
+      "coat_strength": 0.48,
+      "coat_roughness": 0.12,
+      "ior_basis": "Giannios et al. 2016, Table 2, N group: 1.380 +/- 0.005 at 532 nm; real effective index, freshly excised human liver. Used as an achromatic RGB approximation, not fitted to this CT case.",
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ]
+    },
+    "kidney_left": {
+      "color_srgb": [
+        0.36,
+        0.115,
+        0.11
+      ],
+      "roughness": 0.58,
+      "base_ior": 1.4,
+      "coat_strength": 0.42,
+      "coat_roughness": 0.16,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "kidney_right": {
+      "color_srgb": [
+        0.36,
+        0.115,
+        0.11
+      ],
+      "roughness": 0.58,
+      "base_ior": 1.4,
+      "coat_strength": 0.42,
+      "coat_roughness": 0.16,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "spleen": {
+      "color_srgb": [
+        0.255,
+        0.075,
+        0.12
+      ],
+      "roughness": 0.62,
+      "base_ior": 1.4,
+      "coat_strength": 0.4,
+      "coat_roughness": 0.16,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "aorta": {
+      "color_srgb": [
+        0.63,
+        0.43,
+        0.35
+      ],
+      "roughness": 0.66,
+      "base_ior": 1.4,
+      "coat_strength": 0.2,
+      "coat_roughness": 0.2,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "lung_left": {
+      "color_srgb": [
+        0.57,
+        0.32,
+        0.34
+      ],
+      "roughness": 0.78,
+      "base_ior": 1.4,
+      "coat_strength": 0.12,
+      "coat_roughness": 0.27,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "lung_right": {
+      "color_srgb": [
+        0.57,
+        0.32,
+        0.34
+      ],
+      "roughness": 0.78,
+      "base_ior": 1.4,
+      "coat_strength": 0.12,
+      "coat_roughness": 0.27,
+      "metallic": 0,
+      "opacity": 1,
+      "coat_ior": 1.333,
+      "coat_color": [
+        1,
+        1,
+        1
+      ],
+      "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    }
+  },
+  "revision": "Reduce broad coat coverage and differentiate organ roughness. Optical reference indices and accepted tissue colors retained."
+}

@@ -1,0 +1,3487 @@
+{
+  "vtk_source_commit": "94e2c96ccf571ed867b3efbe9c617476381a28c5",
+  "build_type": "Release",
+  "adapter": "Apple M4 Pro",
+  "backend": "Metal",
+  "note": "Original publication PNGs are preserved byte for byte. Render code paths are adapted for this repository. Material assignments are illustrative except for explicitly referenced optical indices.",
+  "figures": {
+    "11-skin-torso.png": {
+      "sha256": "3e7b811bc687368d5f4d0acaa2e1f3b8e0bf5c796bce22717c8b6964d599eef6"
+    },
+    "05-anisotropy.png": {
+      "sha256": "166868871eda21085c424d35db73e11ebed48676f7dc50c22a8c593a4816d34b"
+    },
+    "04-textures.png": {
+      "sha256": "0df2e985a66ac09cbbbba4b39155459cfeccd6c6abe2706ec26fbb9271db2990"
+    },
+    "08-human-lighting.png": {
+      "sha256": "a28bf328ccc4b7efc780c4d11b5f1a5a065cf02ce2af1bb1638847b7d46b604a"
+    },
+    "03-lighting.png": {
+      "sha256": "c1781098c06812a608cfad3114be52854cd0e6ca25a4e3ae08ac67dfdf58e1f5"
+    },
+    "02-coat.png": {
+      "sha256": "10408d99a01a67f46191b00b2ed939c249ee43adbf6e5fa785e7d0a4f700375d"
+    },
+    "00-hero.png": {
+      "sha256": "bd334b483967d595ef69a044862486226fd91819bc79c79ab31da1ae3c71b986"
+    },
+    "10-tissue-torso.png": {
+      "sha256": "61e44f47feb9011251531d25468bcc42ee0ce6395a737d05016ae14ef83f4770"
+    },
+    "01-roughness.png": {
+      "sha256": "e7f6749d783093d81bba8d54050ae8590ea26bce02c7448dddb4c8c156b4d408"
+    },
+    "06-backends.png": {
+      "sha256": "81c1529cea285ee2220e116a3ba1ea6ad4b0c7e11dbce38066777fdb91c571c0"
+    },
+    "07-human-body.png": {
+      "sha256": "e874ba3562a2ef9878b033ca9d11a188d08b75c6a426a65aa46dcb9dcbddd70f"
+    },
+    "09-human-ibl-components.png": {
+      "sha256": "5abc80bd43729b83a2ab0a2960aa4a8d7bd838d3c6da24a35aacececfb8bc58e"
+    }
+  },
+  "native": {
+    "helmet-opengl/textured-helmet.png": {
+      "sha256": "75d4d59bf3c75f348a52cf334a36977ea94b6d40995aa4c16f3ba38eec93707f",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7496882285746689,
+          0.652205134815999,
+          1.514693496479763
+        ],
+        "focal_point": [
+          -0.002887224900716412,
+          0.338632029201255,
+          0.00954258952899234
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.078698714499533,
+          2.5128188320218947
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-opengl/matched-helmet.png": {
+      "sha256": "24d5bb29697453b04e669fb29b0a6d3ca6cc9b6c1045720ddfe014222ea81cd4",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkOpenGLPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/textured-helmet.png": {
+      "sha256": "13e2630d09d3155d329b4be75e5508f2ec69b9ededabb7a67bc67d20bc3e12c0",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/debug-normal.png": {
+      "sha256": "18989b04c7a347d79af526189b2a2a4e2b290ee13273e7a3d9c887bac117fc14",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/debug-roughness.png": {
+      "sha256": "8fa643537c3e59a2692d8a2825d05bebf787892a44c1be70e77d46254d94ba72",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/outdoor-helmet.png": {
+      "sha256": "47cf9abfb2cf4d34b2dad8e9338603be4e23a0d2200ed04eeb6f3fadb853f04e",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/anisotropy-0.png": {
+      "sha256": "64659ea14602778839cb097bf44353162ccb7983959f51032df00dad70e885d6",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        }
+      ]
+    },
+    "helmet-webgpu/anisotropy-0-85.png": {
+      "sha256": "7c8281ab0ac94039e1477dde1f410c1bd49982a2455ebe7242b09dab19d5094f",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          0.7491011660059399,
+          0.652205134815999,
+          1.5149870277641273
+        ],
+        "focal_point": [
+          -0.0034742874694453363,
+          0.338632029201255,
+          0.00983612081335683
+        ],
+        "view_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "parallel_scale": 0.4500726208195318,
+        "clipping_range": [
+          1.0786987144995326,
+          2.512818832021895
+        ]
+      },
+      "materials": [
+        {
+          "points": 10472,
+          "triangles": 19680,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 13638,
+          "triangles": 24178,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 4676,
+          "triangles": 8136,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 13636,
+          "triangles": 20096,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 12534,
+          "triangles": 21896,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        },
+        {
+          "points": 436,
+          "triangles": 736,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 1.0,
+          "roughness": 0.3,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.85,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.62,
+            0.69,
+            0.76
+          ]
+        }
+      ]
+    },
+    "human-body-webgpu/direct-lights.png": {
+      "sha256": "10748fc8dca2f01ebc1bbd631531ada24b30e64e64302657b7f91fd5d8240967",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": true
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": true
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": true
+        }
+      ]
+    },
+    "human-body-webgpu/studio-ibl.png": {
+      "sha256": "6565bc823d4ec2c612c644c2e996795ee8d74640b0df298d9ffeabd74d35f271",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": true
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": true
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": true
+        }
+      ]
+    },
+    "human-body-webgpu/outdoor-ibl.png": {
+      "sha256": "00341ae6b7b6d8739ddf5679951dce1bb124e376e614b33d41586756bbba26d1",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": true
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": true
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": true
+        }
+      ]
+    },
+    "human-body-webgpu/diffuse-ibl.png": {
+      "sha256": "127b4a87e04d1b1ed855483e099ef941fde8e95b69f9bea2ddb8859e6f00c04d",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": true
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": true
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": true
+        }
+      ]
+    },
+    "human-body-webgpu/specular-ibl.png": {
+      "sha256": "3b063ecc0a94e7a84dbac2cc4c3cbbf2316f04e2e42e5a027325f79b2dc85bea",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": true
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": true
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": true
+        }
+      ]
+    },
+    "human-body-webgpu/organ-detail.png": {
+      "sha256": "c8e4d81565766257cb2a830d381a5b177248428f9ef5292b3d93a05acf262eb3",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          524.4833722539113,
+          1475.0934116784713,
+          758.7464915291131
+        ],
+        "focal_point": [
+          -8.902237256199811,
+          162.14421903819783,
+          266.39054428901056
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 391.0325640696833,
+        "clipping_range": [
+          939.5806512184457,
+          2209.6359695571537
+        ]
+      },
+      "materials": [
+        {
+          "points": 370051,
+          "triangles": 734043,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.85,
+            0.76
+          ],
+          "structure": "skeleton",
+          "visible": false
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.7,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.65,
+            0.095,
+            0.075
+          ],
+          "structure": "heart",
+          "visible": true
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.55,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.6,
+            0.255,
+            0.08
+          ],
+          "structure": "liver",
+          "visible": true
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_left",
+          "visible": true
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.3,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.5,
+            0.12,
+            0.16
+          ],
+          "structure": "kidney_right",
+          "visible": true
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "coat_strength": 0.6,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.38,
+            0.12,
+            0.26
+          ],
+          "structure": "spleen",
+          "visible": true
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.25,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.9,
+            0.26,
+            0.11
+          ],
+          "structure": "aorta",
+          "visible": true
+        },
+        {
+          "points": 51377,
+          "triangles": 100909,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_left",
+          "visible": false
+        },
+        {
+          "points": 59376,
+          "triangles": 116713,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.34,
+            0.62,
+            0.74
+          ],
+          "structure": "lung_right",
+          "visible": false
+        }
+      ]
+    },
+    "simulation-webgpu/roughness-0-12.png": {
+      "sha256": "967947c0d9f485fcb07ff2ce86cb485167f1b1a380849af8894369d893e26f24",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          986.0288650209054,
+          -719.4613984080463,
+          1030.7831584858386
+        ],
+        "focal_point": [
+          253.99038177810598,
+          256.5899125823529,
+          258.07587061843935
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 319.39337513828957,
+        "clipping_range": [
+          726.5166921826502,
+          2351.035830716628
+        ]
+      },
+      "materials": [
+        {
+          "points": 5039556,
+          "triangles": 10008298,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.55,
+          "roughness": 0.12,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.36,
+            0.08
+          ]
+        }
+      ]
+    },
+    "simulation-webgpu/roughness-0-42.png": {
+      "sha256": "ef5d7f70ddfde60671b8972436099a1c1745de1db25107531a24259c399bc64b",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          986.0288650209054,
+          -719.4613984080463,
+          1030.7831584858386
+        ],
+        "focal_point": [
+          253.99038177810598,
+          256.5899125823529,
+          258.07587061843935
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 319.39337513828957,
+        "clipping_range": [
+          726.5166921826502,
+          2351.035830716628
+        ]
+      },
+      "materials": [
+        {
+          "points": 5039556,
+          "triangles": 10008298,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.55,
+          "roughness": 0.42,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.36,
+            0.08
+          ]
+        }
+      ]
+    },
+    "simulation-webgpu/roughness-0-8.png": {
+      "sha256": "096871b5d07e18f0c279095af0a8fb5de2bb8bf9348b6052b19f0777808d1c39",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          986.0288650209054,
+          -719.4613984080463,
+          1030.7831584858386
+        ],
+        "focal_point": [
+          253.99038177810598,
+          256.5899125823529,
+          258.07587061843935
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 319.39337513828957,
+        "clipping_range": [
+          726.5166921826502,
+          2351.035830716628
+        ]
+      },
+      "materials": [
+        {
+          "points": 5039556,
+          "triangles": 10008298,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.55,
+          "roughness": 0.8,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.88,
+            0.36,
+            0.08
+          ]
+        }
+      ]
+    },
+    "simulation-webgpu/scalar-colored-surface.png": {
+      "sha256": "88875bdfb8cdb78e63f6ae3adf0d0f6bff4ebc87b4fa611ef82413c5d2cd21a5",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          986.0288650209054,
+          -719.4613984080463,
+          1030.7831584858386
+        ],
+        "focal_point": [
+          253.99038177810598,
+          256.5899125823529,
+          258.07587061843935
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 319.39337513828957,
+        "clipping_range": [
+          726.5166921826502,
+          2351.035830716628
+        ]
+      },
+      "materials": [
+        {
+          "points": 5039556,
+          "triangles": 10008298,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "skin-torso-webgpu/skin-torso.png": {
+      "sha256": "3e7b811bc687368d5f4d0acaa2e1f3b8e0bf5c796bce22717c8b6964d599eef6",
+      "pixels": [
+        3072,
+        4096
+      ],
+      "camera": {
+        "position": [
+          366.0998467242241,
+          1796.550465573253,
+          608.6330007280694
+        ],
+        "focal_point": [
+          -12.801168374882067,
+          172.68897229136905,
+          265.81779659078273
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 361.8468408358516,
+        "clipping_range": [
+          1155.9657665595487,
+          2394.253881674307
+        ]
+      },
+      "materials": [
+        {
+          "points": 370112,
+          "triangles": 736076,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.3,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.78,
+            0.73,
+            0.61
+          ],
+          "structure": "skeleton",
+          "base_ior": 1.5,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.04,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.56,
+          "coat_strength": 0.45,
+          "coat_roughness": 0.17,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.45,
+            0.16,
+            0.145
+          ],
+          "structure": "heart",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.015548225205906473,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.48,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.31,
+            0.105,
+            0.075
+          ],
+          "structure": "liver",
+          "base_ior": 1.38,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.013400183974722141,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.42,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.36,
+            0.115,
+            0.11
+          ],
+          "structure": "kidney_left",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016363528710697895,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.42,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.36,
+            0.115,
+            0.11
+          ],
+          "structure": "kidney_right",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016363528710697895,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.62,
+          "coat_strength": 0.4,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.255,
+            0.075,
+            0.12
+          ],
+          "structure": "spleen",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016907064380558837,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.66,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.2,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.63,
+            0.43,
+            0.35
+          ],
+          "structure": "aorta",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.0223424210791683,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 92212,
+          "triangles": 184432,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.27,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.57,
+            0.32,
+            0.34
+          ],
+          "structure": "lung_left",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.024516563758612088,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 96762,
+          "triangles": 193516,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.27,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.57,
+            0.32,
+            0.34
+          ],
+          "structure": "lung_right",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": false,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.024516563758612088,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 454246,
+          "triangles": 906048,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.62,
+          "coat_strength": 0.08,
+          "coat_roughness": 0.25,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 0.18,
+          "color": [
+            0.82,
+            0.57,
+            0.43
+          ],
+          "structure": "skin",
+          "base_ior": 1.4,
+          "visible": true,
+          "backface_culling": true,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": false,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.025603635098333983,
+          "coat_air_f0": 0.020373187841971414
+        }
+      ]
+    },
+    "tissue-torso-webgpu/tissue-torso.png": {
+      "sha256": "61e44f47feb9011251531d25468bcc42ee0ce6395a737d05016ae14ef83f4770",
+      "pixels": [
+        3072,
+        4096
+      ],
+      "camera": {
+        "position": [
+          366.54581515932296,
+          1785.1533839972758,
+          606.3315204948856
+        ],
+        "focal_point": [
+          -11.470728851333803,
+          165.08248109446066,
+          264.31655210429125
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 361.00217941660907,
+        "clipping_range": [
+          1246.6486051609447,
+          2271.117246555533
+        ]
+      },
+      "materials": [
+        {
+          "points": 370112,
+          "triangles": 736076,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.3,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.78,
+            0.73,
+            0.61
+          ],
+          "structure": "skeleton",
+          "base_ior": 1.5,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.04,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 31896,
+          "triangles": 63788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.56,
+          "coat_strength": 0.45,
+          "coat_roughness": 0.17,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.45,
+            0.16,
+            0.145
+          ],
+          "structure": "heart",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.015548225205906473,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 74396,
+          "triangles": 148788,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.48,
+          "coat_roughness": 0.12,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.31,
+            0.105,
+            0.075
+          ],
+          "structure": "liver",
+          "base_ior": 1.38,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.013400183974722141,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14118,
+          "triangles": 28228,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.42,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.36,
+            0.115,
+            0.11
+          ],
+          "structure": "kidney_left",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016363528710697895,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14274,
+          "triangles": 28544,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.58,
+          "coat_strength": 0.42,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.36,
+            0.115,
+            0.11
+          ],
+          "structure": "kidney_right",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016363528710697895,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 14058,
+          "triangles": 28112,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.62,
+          "coat_strength": 0.4,
+          "coat_roughness": 0.16,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.255,
+            0.075,
+            0.12
+          ],
+          "structure": "spleen",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.016907064380558837,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 21376,
+          "triangles": 42748,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.66,
+          "coat_strength": 0.2,
+          "coat_roughness": 0.2,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.63,
+            0.43,
+            0.35
+          ],
+          "structure": "aorta",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.0223424210791683,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 92212,
+          "triangles": 184432,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.27,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.57,
+            0.32,
+            0.34
+          ],
+          "structure": "lung_left",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.024516563758612088,
+          "coat_air_f0": 0.020373187841971414
+        },
+        {
+          "points": 96762,
+          "triangles": 193516,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.78,
+          "coat_strength": 0.12,
+          "coat_roughness": 0.27,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.57,
+            0.32,
+            0.34
+          ],
+          "structure": "lung_right",
+          "base_ior": 1.4,
+          "coat_ior": 1.333,
+          "coat_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orm_texture": true,
+          "occlusion_strength": 1.0,
+          "base_layer_reflectance": 0.024516563758612088,
+          "coat_air_f0": 0.020373187841971414
+        }
+      ]
+    },
+    "tooth-webgpu/coat-0.png": {
+      "sha256": "885ffb33f87320ae1b01af291550e134f271095127163198eecd2d5e65eb736a",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          145.07912165458094,
+          -320.49635611657743,
+          118.85463467666996
+        ],
+        "focal_point": [
+          49.726965778688864,
+          46.24270494454598,
+          82.18072857055762
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 91.40814085525722,
+        "clipping_range": [
+          263.30340501845853,
+          529.4025088118872
+        ]
+      },
+      "materials": [
+        {
+          "points": 64134,
+          "triangles": 128260,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.91,
+            0.86,
+            0.74
+          ]
+        }
+      ]
+    },
+    "tooth-webgpu/coat-0-5.png": {
+      "sha256": "674343e27b21f462d54cf31b940ab0d3d5aa67d0d52ebcb4b2a6dd544657309a",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          145.07912165458094,
+          -320.49635611657743,
+          118.85463467666996
+        ],
+        "focal_point": [
+          49.726965778688864,
+          46.24270494454598,
+          82.18072857055762
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 91.40814085525722,
+        "clipping_range": [
+          263.30340501845853,
+          529.4025088118872
+        ]
+      },
+      "materials": [
+        {
+          "points": 64134,
+          "triangles": 128260,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 0.5,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.91,
+            0.86,
+            0.74
+          ]
+        }
+      ]
+    },
+    "tooth-webgpu/coat-1.png": {
+      "sha256": "11d2695c8bc5e2c870e4c7bc134efa0cf30369609c73b293dfb47d2ae68b1654",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          145.07912165458094,
+          -320.49635611657743,
+          118.85463467666996
+        ],
+        "focal_point": [
+          49.726965778688864,
+          46.24270494454598,
+          82.18072857055762
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 91.40814085525722,
+        "clipping_range": [
+          263.30340501845853,
+          529.4025088118872
+        ]
+      },
+      "materials": [
+        {
+          "points": 64134,
+          "triangles": 128260,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 1.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.91,
+            0.86,
+            0.74
+          ]
+        }
+      ]
+    },
+    "tooth-webgpu/shell-and-core.png": {
+      "sha256": "134a14b0f5ddcc5232c4d4af73082b15c997180f6746bc9db3f4b5bec9f653e2",
+      "pixels": [
+        4096,
+        3072
+      ],
+      "camera": {
+        "position": [
+          145.07912165458094,
+          -320.49635611657743,
+          118.85463467666996
+        ],
+        "focal_point": [
+          49.726965778688864,
+          46.24270494454598,
+          82.18072857055762
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "parallel_scale": 91.40814085525722,
+        "clipping_range": [
+          263.30340501845853,
+          529.4025088118872
+        ]
+      },
+      "materials": [
+        {
+          "points": 64134,
+          "triangles": 128260,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "coat_strength": 1.0,
+          "coat_roughness": 0.08,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 0.22,
+          "color": [
+            0.58,
+            0.29,
+            0.12
+          ]
+        },
+        {
+          "points": 32196,
+          "triangles": 64368,
+          "mapper": "vtkWebGPUPolyDataMapper",
+          "interpolation": "Physically based rendering",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "coat_strength": 0.0,
+          "coat_roughness": 0.0,
+          "anisotropy": 0.0,
+          "anisotropy_rotation": 0.0,
+          "opacity": 1.0,
+          "color": [
+            0.94,
+            0.9,
+            0.8
+          ]
+        }
+      ]
+    }
+  }
+}

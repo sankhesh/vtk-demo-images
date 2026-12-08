@@ -47,7 +47,14 @@ def render_section(gallery, section, datasets):
                    f'{esc(d["credit"])}. <span class="license">{esc(d["license"])}</span></li>')
     for credit in section.get("credits", []):
         out.append(f"<li>{esc(credit)}</li>")
-    out += ["</ul></dd>", "</dl>", '<div class="grid">']
+    out.append("</ul></dd>")
+    if section.get("originals"):
+        path = section["originals"]
+        if not os.path.isdir(os.path.join(ROOT, path)):
+            sys.exit(f"missing native captures: {path}")
+        out.append(f'<dt>Originals</dt><dd><a href="{esc(tree_link(gallery, path))}">'
+                   'Native full-resolution PNG captures</a></dd>')
+    out += ["</dl>", '<div class="grid">']
     for image in section["images"]:
         rel = f"renders/{demo}/{image['file']}"
         full = os.path.join(DOCS, rel)

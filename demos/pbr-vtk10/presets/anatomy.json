@@ -1,0 +1,115 @@
+{
+  "subject": "s0011",
+  "source": "https://zenodo.org/records/10047263",
+  "license": "CC BY 4.0",
+  "citation": "Wasserthal et al., TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images, Radiology: Artificial Intelligence 5(5), 2023. doi:10.1148/ryai.230024",
+  "dimensions_xyz": [
+    311,
+    311,
+    431
+  ],
+  "spacing_xyz": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "origin_xyz": [
+    -236.544921875,
+    -45.544921875,
+    -61.0
+  ],
+  "coordinates": "RAS",
+  "missing_members": [],
+  "processing": "Original supplied binary masks, lossless canonical permutation/flips, combined by named structure and transposed to ZYX. No image resampling. Display meshes are extracted later.",
+  "groups": {
+    "skeleton": [
+      "rib_left_1",
+      "rib_left_2",
+      "rib_left_3",
+      "rib_left_4",
+      "rib_left_5",
+      "rib_left_6",
+      "rib_left_7",
+      "rib_left_8",
+      "rib_left_9",
+      "rib_left_10",
+      "rib_left_11",
+      "rib_left_12",
+      "rib_right_1",
+      "rib_right_2",
+      "rib_right_3",
+      "rib_right_4",
+      "rib_right_5",
+      "rib_right_6",
+      "rib_right_7",
+      "rib_right_8",
+      "rib_right_9",
+      "rib_right_10",
+      "rib_right_11",
+      "rib_right_12",
+      "vertebrae_C1",
+      "vertebrae_C2",
+      "vertebrae_C3",
+      "vertebrae_C4",
+      "vertebrae_C5",
+      "vertebrae_C6",
+      "vertebrae_C7",
+      "vertebrae_T1",
+      "vertebrae_T2",
+      "vertebrae_T3",
+      "vertebrae_T4",
+      "vertebrae_T5",
+      "vertebrae_T6",
+      "vertebrae_T7",
+      "vertebrae_T8",
+      "vertebrae_T9",
+      "vertebrae_T10",
+      "vertebrae_T11",
+      "vertebrae_T12",
+      "vertebrae_L1",
+      "vertebrae_L2",
+      "vertebrae_L3",
+      "vertebrae_L4",
+      "vertebrae_L5",
+      "hip_left",
+      "hip_right",
+      "sacrum",
+      "sternum",
+      "scapula_left",
+      "scapula_right",
+      "clavicula_left",
+      "clavicula_right",
+      "humerus_left",
+      "humerus_right",
+      "femur_left",
+      "femur_right"
+    ],
+    "aorta": [
+      "aorta"
+    ],
+    "heart": [
+      "heart"
+    ],
+    "liver": [
+      "liver"
+    ],
+    "kidney_left": [
+      "kidney_left"
+    ],
+    "kidney_right": [
+      "kidney_right"
+    ],
+    "spleen": [
+      "spleen"
+    ],
+    "lung_left": [
+      "lung_upper_lobe_left",
+      "lung_lower_lobe_left"
+    ],
+    "lung_right": [
+      "lung_upper_lobe_right",
+      "lung_middle_lobe_right",
+      "lung_lower_lobe_right"
+    ]
+  }
+}

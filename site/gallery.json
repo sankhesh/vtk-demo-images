@@ -8,6 +8,99 @@
   ],
   "sections": [
     {
+      "id": "pbr-vtk10",
+      "demo": "pbr-vtk10",
+      "program": "demos/pbr-vtk10",
+      "title": "PBR in VTK 10: scientific, medical and textured surfaces",
+      "summary": "Roughness, clear coat, anisotropy, material textures and HDR image based lighting, with WebGPU debug views and an OpenGL comparison. The final portraits add natural tissue colors, a bright studio backdrop and a translucent body envelope.",
+      "vtk": "94e2c96ccf571ed867b3efbe9c617476381a28c5, Release; Apple M4 Pro, Dawn / Metal. Capture details and checksums are recorded in demos/pbr-vtk10/captures.json.",
+      "datasets": [
+        "pbr-vtk10-vtk-data",
+        "pbr-vtk10-flight-helmet",
+        "pbr-vtk10-studios",
+        "pbr-vtk10-reconnection",
+        "pbr-vtk10-torso"
+      ],
+      "credits": [
+        "Medical colors, roughness and coat settings are illustrative surface materials. The masks describe anatomy, not measured tissue optics. The skin envelope is derived for display from the CT, rather than supplied skin labels."
+      ],
+      "originals": "docs/renders/pbr-vtk10/native",
+      "images": [
+        {
+          "file": "00-hero.png",
+          "title": "PBR across domains.",
+          "caption": "A simulation isosurface, a CT-derived tooth surface and a textured flight helmet, all rendered with WebGPU.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "01-roughness.png",
+          "title": "Roughness.",
+          "caption": "The same magnetic-reconnection isosurface with roughness 0.12, 0.42 and 0.8. Geometry, camera and lighting are fixed.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "02-coat.png",
+          "title": "Clear coat.",
+          "caption": "A tooth isosurface with coat strength 0, 0.5 and 1, at coat roughness 0.08. These are assigned display materials.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "03-lighting.png",
+          "title": "Image based lighting.",
+          "caption": "The flight helmet under Studio Small 09 and Spiaggia di Mondello HDR environments. The material textures stay the same.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "04-textures.png",
+          "title": "Material textures and debug views.",
+          "caption": "The shaded flight helmet, followed by the WebGPU renderer's normal and roughness debug views.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "05-anisotropy.png",
+          "title": "Anisotropy.",
+          "caption": "The same helmet geometry with an assigned metallic material: anisotropy 0 and 0.85.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "06-backends.png",
+          "title": "OpenGL and WebGPU.",
+          "caption": "The same textured helmet with matched camera settings and HDR environment. This is a visual comparison; it is not a performance measurement.",
+          "source": "render_pbr.py"
+        },
+        {
+          "file": "07-human-body.png",
+          "title": "Supplied anatomical masks.",
+          "caption": "TotalSegmentator case s0011: a torso cutaway and a closer view of the organs. Surfaces are extracted from the original CT-grid masks and smoothed for display.",
+          "source": "render_human_body.py"
+        },
+        {
+          "file": "08-human-lighting.png",
+          "title": "Lighting human anatomy.",
+          "caption": "Direct lights only, direct lights plus studio IBL, and direct lights plus outdoor IBL. The geometry, camera and assigned materials are fixed.",
+          "source": "render_human_body.py"
+        },
+        {
+          "file": "09-human-ibl-components.png",
+          "title": "IBL debug views.",
+          "caption": "The shaded torso, diffuse IBL and specular IBL using the WebGPU renderer's debug modes.",
+          "source": "render_human_body.py"
+        },
+        {
+          "file": "10-tissue-torso.png",
+          "title": "Tissue appearance with studio IBL.",
+          "caption": "The same supplied anatomy with literature-informed refractive indices, assigned colors and roughness, and baked mutual ambient occlusion in the ORM texture. White Studio 01 supplies the lighting and blurred backdrop.",
+          "source": "render_tissue_torso.py"
+        },
+        {
+          "file": "11-skin-torso.png",
+          "title": "A translucent body envelope.",
+          "caption": "A CT-derived envelope over the same organs, using surface opacity 0.18, an endpoint fade and the WebGPU deep framebuffer. This display envelope uses alpha blending; physical skin transmission and subsurface scattering are not modeled.",
+          "source": "render_tissue_torso.py"
+        }
+      ]
+    },
+    {
       "id": "pbr-materials",
       "demo": "pbr",
       "program": "demos/pbr/pbrshots.cxx",

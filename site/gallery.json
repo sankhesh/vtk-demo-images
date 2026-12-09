@@ -2,6 +2,11 @@
   "title": "VTK WebGPU renders",
   "repository": "https://github.com/sankhesh/vtk-demo-images",
   "branch": "main",
+  "live": {
+    "eyebrow": "VTK.wasm with the WebGPU backend",
+    "headline": "VTK WebGPU renders, live",
+    "lede": "The scenes behind these renders, running in this page: C++ VTK compiled to WebAssembly and drawing through WebGPU on your own GPU. Change the materials, lighting and transparency as you look. The published renders further down are full resolution, with the program, VTK revision and data credit for each."
+  },
   "intro": [
     "These images come from small VTK programs that render offscreen with VTK's WebGPU backend, running on Dawn and Metal on macOS. They exercise the parts of the backend that are newest: physically based materials with image based lighting, order-independent transparency through the deep framebuffer, and dense scientific geometry such as streamline and pathline tubes.",
     "Each section links to the program that produced its images, names the VTK revision it was built against and credits the data. The datasets are not stored in the repository; data/fetch.py downloads them from their original sources and verifies their checksums."

@@ -1,0 +1,876 @@
+{
+ "generator": "site/live/prepare.py",
+ "vtk": "9.7.1-2085-gd86bc3d0ce",
+ "meshes": {
+  "bonsai/surface-0": {
+   "file": "bonsai/surface-0.vtp",
+   "bytes": 4945298,
+   "points": 150559,
+   "triangles": 300000,
+   "bounds": [
+    -0.0026,
+    255.0042,
+    -0.0414,
+    230.3489,
+    -0.0005,
+    255.0054
+   ]
+  },
+  "bonsai/surface-1": {
+   "file": "bonsai/surface-1.vtp",
+   "bytes": 3906192,
+   "points": 130519,
+   "triangles": 259998,
+   "bounds": [
+    39.4752,
+    202.7175,
+    -0.0033,
+    216.2842,
+    25.154,
+    255.0018
+   ]
+  },
+  "engine/surface-0": {
+   "file": "engine/surface-0.vtp",
+   "bytes": 4192787,
+   "points": 130345,
+   "triangles": 259999,
+   "bounds": [
+    61.1456,
+    202.4066,
+    23.8486,
+    222.1095,
+    -0.0037,
+    108.0766
+   ]
+  },
+  "engine/surface-1": {
+   "file": "engine/surface-1.vtp",
+   "bytes": 1994966,
+   "points": 72158,
+   "triangles": 144334,
+   "bounds": [
+    62.9125,
+    200.6749,
+    25.4932,
+    218.2504,
+    0.0,
+    106.9101
+   ]
+  },
+  "helmet/GlassPlasticMat": {
+   "file": "helmet/GlassPlasticMat.vtp",
+   "bytes": 221532,
+   "points": 4676,
+   "triangles": 8136,
+   "bounds": [
+    -0.1408,
+    0.1405,
+    0.441,
+    0.6183,
+    -0.1078,
+    0.1474
+   ]
+  },
+  "helmet/HoseMat": {
+   "file": "helmet/HoseMat.vtp",
+   "bytes": 487341,
+   "points": 10472,
+   "triangles": 19680,
+   "bounds": [
+    -0.0722,
+    0.1081,
+    0.1041,
+    0.3566,
+    -0.0884,
+    0.1904
+   ]
+  },
+  "helmet/LeatherPartsMat": {
+   "file": "helmet/LeatherPartsMat.vtp",
+   "bytes": 592713,
+   "points": 12534,
+   "triangles": 21896,
+   "bounds": [
+    -0.1259,
+    0.1249,
+    0.2958,
+    0.716,
+    -0.1542,
+    0.1292
+   ]
+  },
+  "helmet/LensesMat": {
+   "file": "helmet/LensesMat.vtp",
+   "bytes": 22198,
+   "points": 436,
+   "triangles": 736,
+   "bounds": [
+    -0.1019,
+    0.1019,
+    0.53,
+    0.5937,
+    0.0902,
+    0.1529
+   ]
+  },
+  "helmet/MetalPartsMat": {
+   "file": "helmet/MetalPartsMat.vtp",
+   "bytes": 555875,
+   "points": 13636,
+   "triangles": 20096,
+   "bounds": [
+    -0.2036,
+    0.1327,
+    0.0212,
+    0.6024,
+    -0.1475,
+    0.1995
+   ]
+  },
+  "helmet/RubberWoodMat": {
+   "file": "helmet/RubberWoodMat.vtp",
+   "bytes": 624174,
+   "points": 13638,
+   "triangles": 24178,
+   "bounds": [
+    -0.1589,
+    0.1629,
+    -0.0,
+    0.7025,
+    -0.1715,
+    0.2
+   ]
+  },
+  "reconnection/isosurface": {
+   "file": "reconnection/isosurface.vtp",
+   "bytes": 12917820,
+   "points": 342978,
+   "triangles": 699998,
+   "bounds": [
+    -0.2387,
+    511.1929,
+    -0.1889,
+    511.2443,
+    159.5747,
+    350.8865
+   ]
+  },
+  "teapot/surface-0": {
+   "file": "teapot/surface-0.vtp",
+   "bytes": 4136276,
+   "points": 129992,
+   "triangles": 260000,
+   "bounds": [
+    6.6668,
+    243.1324,
+    57.5531,
+    204.6039,
+    3.1691,
+    172.7595
+   ]
+  },
+  "teapot/surface-1": {
+   "file": "teapot/surface-1.vtp",
+   "bytes": 788602,
+   "points": 27714,
+   "triangles": 55452,
+   "bounds": [
+    105.4592,
+    173.1246,
+    118.6646,
+    161.4413,
+    72.3267,
+    103.1858
+   ]
+  },
+  "tooth/dentine": {
+   "file": "tooth/dentine.vtp",
+   "bytes": 1069646,
+   "points": 32196,
+   "triangles": 64368,
+   "bounds": [
+    8.6648,
+    93.4353,
+    8.8917,
+    77.2994,
+    102.9173,
+    157.2344
+   ]
+  },
+  "tooth/enamel": {
+   "file": "tooth/enamel.vtp",
+   "bytes": 2130662,
+   "points": 64134,
+   "triangles": 128260,
+   "bounds": [
+    6.4901,
+    95.846,
+    6.6905,
+    86.3118,
+    2.7383,
+    159.2984
+   ]
+  },
+  "torso/aorta": {
+   "file": "torso/aorta.vtp",
+   "bytes": 499323,
+   "points": 15002,
+   "triangles": 30000,
+   "bounds": [
+    -38.0741,
+    20.9327,
+    130.6312,
+    218.5715,
+    160.3125,
+    513.26
+   ]
+  },
+  "torso/heart": {
+   "file": "torso/heart.vtp",
+   "bytes": 753382,
+   "points": 22502,
+   "triangles": 44999,
+   "bounds": [
+    -74.0346,
+    43.8547,
+    146.916,
+    253.9386,
+    357.0046,
+    483.1471
+   ]
+  },
+  "torso/kidney_left": {
+   "file": "torso/kidney_left.vtp",
+   "bytes": 416519,
+   "points": 12503,
+   "triangles": 24998,
+   "bounds": [
+    -110.8912,
+    -35.2878,
+    105.0167,
+    167.7328,
+    196.7623,
+    302.0894
+   ]
+  },
+  "torso/kidney_right": {
+   "file": "torso/kidney_right.vtp",
+   "bytes": 416500,
+   "points": 12501,
+   "triangles": 24998,
+   "bounds": [
+    27.6006,
+    98.9055,
+    113.2268,
+    189.4631,
+    174.8972,
+    273.0843
+   ]
+  },
+  "torso/liver": {
+   "file": "torso/liver.vtp",
+   "bytes": 1177183,
+   "points": 34998,
+   "triangles": 70000,
+   "bounds": [
+    -87.1401,
+    137.6494,
+    97.4418,
+    285.692,
+    178.6709,
+    378.2018
+   ]
+  },
+  "torso/lung_left": {
+   "file": "torso/lung_left.vtp",
+   "bytes": 1181713,
+   "points": 34996,
+   "triangles": 70000,
+   "bounds": [
+    -144.5948,
+    -1.1974,
+    74.3826,
+    268.8649,
+    291.3342,
+    567.0042
+   ]
+  },
+  "torso/lung_right": {
+   "file": "torso/lung_right.vtp",
+   "bytes": 1184349,
+   "points": 35001,
+   "triangles": 69998,
+   "bounds": [
+    -11.6411,
+    139.466,
+    71.344,
+    261.3953,
+    272.2784,
+    572.9665
+   ]
+  },
+  "torso/skeleton": {
+   "file": "torso/skeleton.vtp",
+   "bytes": 7158021,
+   "points": 210581,
+   "triangles": 419999,
+   "bounds": [
+    -196.794,
+    164.0201,
+    47.9749,
+    170.0289,
+    -61.0166,
+    584.0143
+   ]
+  },
+  "torso/skin": {
+   "file": "torso/skin.vtp",
+   "bytes": 2814363,
+   "points": 80683,
+   "triangles": 159999,
+   "bounds": [
+    -236.6004,
+    218.7041,
+    15.0139,
+    330.3787,
+    -61.1001,
+    584.0668
+   ]
+  },
+  "torso/spleen": {
+   "file": "torso/spleen.vtp",
+   "bytes": 415893,
+   "points": 12502,
+   "triangles": 25000,
+   "bounds": [
+    -139.9096,
+    -47.068,
+    100.4174,
+    193.8562,
+    261.8747,
+    342.0523
+   ]
+  }
+ },
+ "textures": {
+  "helmet/FlightHelmet_Materials_GlassPlasticMat_BaseColor.jpg": {
+   "file": "helmet/FlightHelmet_Materials_GlassPlasticMat_BaseColor.jpg",
+   "bytes": 113129
+  },
+  "helmet/FlightHelmet_Materials_GlassPlasticMat_Normal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_GlassPlasticMat_Normal.jpg",
+   "bytes": 157047
+  },
+  "helmet/FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.jpg",
+   "bytes": 177824
+  },
+  "helmet/FlightHelmet_Materials_LeatherPartsMat_BaseColor.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LeatherPartsMat_BaseColor.jpg",
+   "bytes": 164319
+  },
+  "helmet/FlightHelmet_Materials_LeatherPartsMat_Normal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LeatherPartsMat_Normal.jpg",
+   "bytes": 291677
+  },
+  "helmet/FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.jpg",
+   "bytes": 213922
+  },
+  "helmet/FlightHelmet_Materials_LensesMat_BaseColor.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LensesMat_BaseColor.jpg",
+   "bytes": 486606
+  },
+  "helmet/FlightHelmet_Materials_LensesMat_Normal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LensesMat_Normal.jpg",
+   "bytes": 9804
+  },
+  "helmet/FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.jpg",
+   "bytes": 132024
+  },
+  "helmet/FlightHelmet_Materials_MetalPartsMat_BaseColor.jpg": {
+   "file": "helmet/FlightHelmet_Materials_MetalPartsMat_BaseColor.jpg",
+   "bytes": 191896
+  },
+  "helmet/FlightHelmet_Materials_MetalPartsMat_Normal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_MetalPartsMat_Normal.jpg",
+   "bytes": 186735
+  },
+  "helmet/FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.jpg",
+   "bytes": 207311
+  },
+  "helmet/FlightHelmet_Materials_RubberWoodMat_BaseColor.jpg": {
+   "file": "helmet/FlightHelmet_Materials_RubberWoodMat_BaseColor.jpg",
+   "bytes": 147476
+  },
+  "helmet/FlightHelmet_Materials_RubberWoodMat_Normal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_RubberWoodMat_Normal.jpg",
+   "bytes": 196115
+  },
+  "helmet/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.jpg": {
+   "file": "helmet/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.jpg",
+   "bytes": 210781
+  }
+ },
+ "environments": {
+  "studio-small-09": {
+   "file": "env/studio-small-09.rgbe.gz",
+   "width": 1024,
+   "height": 512,
+   "bytes": 1185878,
+   "title": "Studio Small 09",
+   "gain": 0.5,
+   "credit": "Poly Haven, CC0",
+   "source": "36724313c0fc66dab126ff90f081b85a0b1ef47be65eda1417bd20b033f0573f"
+  },
+  "white-studio-01": {
+   "file": "env/white-studio-01.rgbe.gz",
+   "width": 1024,
+   "height": 512,
+   "bytes": 873029,
+   "title": "White Studio 01",
+   "gain": 0.5,
+   "credit": "Poly Haven, CC0",
+   "source": "424585ebbb0a68647b8986a5c5079eafb89cdf6f8e04d34d1e46809edefcbc32"
+  },
+  "white-studio-01-backdrop": {
+   "file": "env/white-studio-01-backdrop.rgbe.gz",
+   "width": 512,
+   "height": 256,
+   "bytes": 183504,
+   "title": "White Studio 01, blurred backdrop",
+   "gain": 1.0,
+   "credit": "Poly Haven, CC0"
+  },
+  "spiaggia-di-mondello": {
+   "file": "env/spiaggia-di-mondello.rgbe.gz",
+   "width": 1024,
+   "height": 512,
+   "bytes": 1233212,
+   "title": "Spiaggia di Mondello",
+   "gain": 0.6,
+   "credit": "Poly Haven, CC0, via VTK testing data"
+  },
+  "studio-small-09-backdrop": {
+   "file": "env/studio-small-09-backdrop.rgbe.gz",
+   "width": 512,
+   "height": 256,
+   "bytes": 253685,
+   "title": "Studio Small 09, blurred backdrop",
+   "gain": 1.0,
+   "credit": "Poly Haven, CC0"
+  },
+  "spiaggia-di-mondello-backdrop": {
+   "file": "env/spiaggia-di-mondello-backdrop.rgbe.gz",
+   "width": 512,
+   "height": 256,
+   "bytes": 230189,
+   "title": "Spiaggia di Mondello, blurred backdrop",
+   "gain": 1.0,
+   "credit": "Poly Haven, CC0, via VTK testing data"
+  }
+ },
+ "scenes": {
+  "helmet": {
+   "parts": [
+    {
+     "mesh": "helmet/HoseMat",
+     "name": "HoseMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_RubberWoodMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_RubberWoodMat_Normal.jpg",
+     "normalScale": 1
+    },
+    {
+     "mesh": "helmet/RubberWoodMat",
+     "name": "RubberWoodMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_RubberWoodMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_RubberWoodMat_Normal.jpg",
+     "normalScale": 1
+    },
+    {
+     "mesh": "helmet/GlassPlasticMat",
+     "name": "GlassPlasticMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_GlassPlasticMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_GlassPlasticMat_Normal.jpg",
+     "normalScale": 1
+    },
+    {
+     "mesh": "helmet/MetalPartsMat",
+     "name": "MetalPartsMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_MetalPartsMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_MetalPartsMat_Normal.jpg",
+     "normalScale": 1
+    },
+    {
+     "mesh": "helmet/LeatherPartsMat",
+     "name": "LeatherPartsMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_LeatherPartsMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_LeatherPartsMat_Normal.jpg",
+     "normalScale": 1
+    },
+    {
+     "mesh": "helmet/LensesMat",
+     "name": "LensesMat",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "baseColor": "helmet/FlightHelmet_Materials_LensesMat_BaseColor.jpg",
+     "orm": "helmet/FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.jpg",
+     "occlusion": true,
+     "normal": "helmet/FlightHelmet_Materials_LensesMat_Normal.jpg",
+     "normalScale": 1
+    }
+   ]
+  },
+  "tooth": {
+   "enamel": {
+    "isovalue": 550,
+    "fullTriangles": 128260
+   },
+   "dentine": {
+    "isovalue": 1050,
+    "fullTriangles": 64368
+   }
+  },
+  "teapot": {
+   "surfaces": [
+    {
+     "isovalue": 50,
+     "fullTriangles": 518434
+    },
+    {
+     "isovalue": 65,
+     "fullTriangles": 55452
+    }
+   ]
+  },
+  "bonsai": {
+   "surfaces": [
+    {
+     "isovalue": 35,
+     "fullTriangles": 751818
+    },
+    {
+     "isovalue": 100,
+     "fullTriangles": 348328
+    }
+   ]
+  },
+  "engine": {
+   "surfaces": [
+    {
+     "isovalue": 60,
+     "fullTriangles": 579618
+    },
+    {
+     "isovalue": 160,
+     "fullTriangles": 144334
+    }
+   ]
+  },
+  "torso": {
+   "structures": {
+    "skeleton": {
+     "fullTriangles": 734172
+    },
+    "heart": {
+     "fullTriangles": 63788
+    },
+    "liver": {
+     "fullTriangles": 148788
+    },
+    "kidney_left": {
+     "fullTriangles": 28228
+    },
+    "kidney_right": {
+     "fullTriangles": 28544
+    },
+    "spleen": {
+     "fullTriangles": 28112
+    },
+    "aorta": {
+     "fullTriangles": 42748
+    },
+    "lung_left": {
+     "fullTriangles": 184432
+    },
+    "lung_right": {
+     "fullTriangles": 193516
+    },
+    "skin": {
+     "fullTriangles": 906048,
+     "orientation": {
+      "axes": [
+       0,
+       1,
+       2
+      ],
+      "flips": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "materials": {
+    "skeleton": {
+     "color_srgb": [
+      0.78,
+      0.73,
+      0.61
+     ],
+     "roughness": 0.78,
+     "base_ior": 1.5,
+     "coat_strength": 0,
+     "coat_roughness": 0.3,
+     "ior_basis": "Assumed reference index for context bone; not a measurement.",
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ]
+    },
+    "heart": {
+     "color_srgb": [
+      0.45,
+      0.16,
+      0.145
+     ],
+     "roughness": 0.56,
+     "base_ior": 1.4,
+     "coat_strength": 0.45,
+     "coat_roughness": 0.17,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "liver": {
+     "color_srgb": [
+      0.31,
+      0.105,
+      0.075
+     ],
+     "roughness": 0.58,
+     "base_ior": 1.38,
+     "coat_strength": 0.48,
+     "coat_roughness": 0.12,
+     "ior_basis": "Giannios et al. 2016, Table 2, N group: 1.380 +/- 0.005 at 532 nm; real effective index, freshly excised human liver. Used as an achromatic RGB approximation, not fitted to this CT case.",
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ]
+    },
+    "kidney_left": {
+     "color_srgb": [
+      0.36,
+      0.115,
+      0.11
+     ],
+     "roughness": 0.58,
+     "base_ior": 1.4,
+     "coat_strength": 0.42,
+     "coat_roughness": 0.16,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "kidney_right": {
+     "color_srgb": [
+      0.36,
+      0.115,
+      0.11
+     ],
+     "roughness": 0.58,
+     "base_ior": 1.4,
+     "coat_strength": 0.42,
+     "coat_roughness": 0.16,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "spleen": {
+     "color_srgb": [
+      0.255,
+      0.075,
+      0.12
+     ],
+     "roughness": 0.62,
+     "base_ior": 1.4,
+     "coat_strength": 0.4,
+     "coat_roughness": 0.16,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "aorta": {
+     "color_srgb": [
+      0.63,
+      0.43,
+      0.35
+     ],
+     "roughness": 0.66,
+     "base_ior": 1.4,
+     "coat_strength": 0.2,
+     "coat_roughness": 0.2,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "lung_left": {
+     "color_srgb": [
+      0.57,
+      0.32,
+      0.34
+     ],
+     "roughness": 0.78,
+     "base_ior": 1.4,
+     "coat_strength": 0.12,
+     "coat_roughness": 0.27,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    },
+    "lung_right": {
+     "color_srgb": [
+      0.57,
+      0.32,
+      0.34
+     ],
+     "roughness": 0.78,
+     "base_ior": 1.4,
+     "coat_strength": 0.12,
+     "coat_roughness": 0.27,
+     "metallic": 0,
+     "opacity": 1,
+     "coat_ior": 1.333,
+     "coat_color": [
+      1,
+      1,
+      1
+     ],
+     "ior_basis": "Assumed representative hydrated-soft-tissue index; not an organ-specific measurement."
+    }
+   },
+   "skin": {
+    "color_srgb": [
+     0.82,
+     0.57,
+     0.43
+    ],
+    "metallic": 0,
+    "roughness": 0.62,
+    "base_ior": 1.4,
+    "coat_ior": 1.333,
+    "coat_strength": 0.08,
+    "coat_roughness": 0.25,
+    "opacity": 0.18,
+    "backface_culling": true,
+    "opacity_fade_mm": {
+     "inferior": 90,
+     "superior": 15
+    }
+   }
+  },
+  "reconnection": {
+   "isovalue": 1.0,
+   "fullTriangles": 10008298,
+   "gradientLimit": 1.2533810567855839
+  }
+ }
+}

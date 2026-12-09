@@ -1,0 +1,219 @@
+{
+  "runtime": {
+    "loader": "vendor/vtk-wasm-js/3.0.6/index.mjs",
+    "bundle": "vendor/vtk-wasm/9.7.20261206/vtk-wasm32-emscripten.tar.gz",
+    "bundleBytes": 13408783,
+    "vtk": "9.7.20261206",
+    "package": "@kitware/vtk-wasm 3.0.6"
+  },
+  "environments": {
+    "studio-small-09": { "label": "Studio Small 09", "backdrop": "studio-small-09-backdrop" },
+    "white-studio-01": { "label": "White Studio 01", "backdrop": "white-studio-01-backdrop" },
+    "spiaggia-di-mondello": { "label": "Spiaggia di Mondello", "backdrop": "spiaggia-di-mondello-backdrop" }
+  },
+  "scenes": [
+    {
+      "id": "helmet",
+      "title": "Flight helmet",
+      "kicker": "Textured physically based materials",
+      "summary": "The Khronos FlightHelmet with base color, occlusion-roughness-metallic and normal textures under an HDR studio. Switch the environment, inspect the shading inputs through the renderer's debug views, or replace the materials with brushed metal and turn up the anisotropy.",
+      "credit": "FlightHelmet: Khronos glTF sample assets, CC0. HDR environments: Poly Haven, CC0.",
+      "poster": "renders/pbr-vtk10/native/helmet-webgpu/textured-helmet.png",
+      "gallery": "pbr-vtk10",
+      "parts": "helmet",
+      "environment": "studio-small-09",
+      "backdrop": true,
+      "lights": "pbr",
+      "camera": { "direction": [1.2, 0.5, 2.4], "up": [0, 1, 0], "zoom": 1.25, "viewAngle": 28 },
+      "controls": [
+        { "type": "select", "label": "Environment", "bind": "environment", "value": "studio-small-09" },
+        { "type": "select", "label": "Debug view", "bind": "debugView", "webgpuOnly": true, "value": 0,
+          "options": [["Shaded", 0], ["Base color", 1], ["Normals", 2], ["Roughness", 3], ["Metallic", 4], ["Ambient occlusion", 5], ["Diffuse IBL", 10], ["Specular IBL", 11]] },
+        { "type": "toggle", "label": "Brushed metal", "bind": "override", "actors": "*", "value": false,
+          "override": { "color": [0.62, 0.69, 0.76], "metallic": 1, "roughness": 0.3, "keepNormal": true } },
+        { "type": "slider", "label": "Anisotropy", "bind": "material", "property": "anisotropy", "actors": "*", "min": 0, "max": 1, "step": 0.01, "value": 0 }
+      ]
+    },
+    {
+      "id": "reconnection",
+      "title": "Magnetic reconnection",
+      "kicker": "Metallic, roughness and clear coat",
+      "summary": "An isosurface of a 512³ magnetic reconnection simulation, reduced from 10 million to 700 thousand triangles for the browser. Sweep the roughness, add a clear coat, or color the surface by the gradient magnitude of the field.",
+      "credit": "Magnetic Reconnection Simulation, Open SciVis Datasets. HDR environments: Poly Haven, CC0.",
+      "poster": "renders/pbr-vtk10/native/simulation-webgpu/roughness-0-42.png",
+      "gallery": "pbr-vtk10",
+      "environment": "studio-small-09",
+      "environmentUp": [0, 0, 1],
+      "environmentRight": [1, 0, 0],
+      "backdrop": false,
+      "lights": "pbr",
+      "camera": { "direction": [900, -1200, 950], "up": [0, 0, 1], "zoom": 1.35, "viewAngle": 28 },
+      "actors": [
+        { "id": "surface", "mesh": "reconnection/isosurface",
+          "material": { "interpolation": "pbr", "color": [0.88, 0.36, 0.08], "metallic": 0.55, "roughness": 0.42, "coatStrength": 0, "coatRoughness": 0.08 } }
+      ],
+      "controls": [
+        { "type": "slider", "label": "Roughness", "bind": "material", "property": "roughness", "actors": ["surface"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.42 },
+        { "type": "slider", "label": "Metallic", "bind": "material", "property": "metallic", "actors": ["surface"], "min": 0, "max": 1, "step": 0.01, "value": 0.55 },
+        { "type": "slider", "label": "Clear coat", "bind": "material", "property": "coatStrength", "actors": ["surface"], "min": 0, "max": 1, "step": 0.01, "value": 0 },
+        { "type": "toggle", "label": "Color by gradient magnitude", "bind": "scalars", "actors": ["surface"], "value": false,
+          "material": { "color": [1, 1, 1], "metallic": 0, "roughness": 0.45 } },
+        { "type": "select", "label": "Environment", "bind": "environment", "value": "studio-small-09" }
+      ]
+    },
+    {
+      "id": "tooth",
+      "title": "Tooth",
+      "kicker": "Clear coat over a translucent shell",
+      "summary": "Enamel and dentine isosurfaces from a CT scan of a tooth. The clear coat adds a second, sharper specular lobe to the enamel. Lower the enamel opacity and the deep framebuffer composites it over the dentine in depth order.",
+      "credit": "Tooth scan: VTK testing data. HDR environments: Poly Haven, CC0.",
+      "poster": "renders/pbr-vtk10/native/tooth-webgpu/coat-1.png",
+      "gallery": "pbr-vtk10",
+      "environment": "studio-small-09",
+      "environmentUp": [0, 0, 1],
+      "environmentRight": [1, 0, 0],
+      "backdrop": false,
+      "lights": "pbr",
+      "deepFramebuffer": true,
+      "camera": { "direction": [130, -500, 50], "up": [0, 0, 1], "zoom": 1.0, "viewAngle": 28 },
+      "actors": [
+        { "id": "enamel", "mesh": "tooth/enamel",
+          "material": { "interpolation": "pbr", "color": [0.91, 0.86, 0.74], "metallic": 0, "roughness": 0.42, "coatStrength": 1, "coatRoughness": 0.08 } },
+        { "id": "dentine", "mesh": "tooth/dentine",
+          "material": { "interpolation": "pbr", "color": [0.94, 0.9, 0.8], "metallic": 0, "roughness": 0.28 } }
+      ],
+      "controls": [
+        { "type": "slider", "label": "Coat strength", "bind": "material", "property": "coatStrength", "actors": ["enamel"], "min": 0, "max": 1, "step": 0.01, "value": 1 },
+        { "type": "slider", "label": "Coat roughness", "bind": "material", "property": "coatRoughness", "actors": ["enamel"], "min": 0, "max": 0.5, "step": 0.01, "value": 0.08 },
+        { "type": "slider", "label": "Enamel opacity", "bind": "material", "property": "opacity", "actors": ["enamel"], "min": 0.05, "max": 1, "step": 0.01, "value": 1 },
+        { "type": "toggle", "label": "Deep framebuffer", "bind": "deepFramebuffer", "value": true, "webgpuLabel": true },
+        { "type": "select", "label": "Environment", "bind": "environment", "value": "studio-small-09" }
+      ]
+    },
+    {
+      "id": "teapot",
+      "title": "Boston teapot",
+      "kicker": "Order-independent transparency",
+      "summary": "A CT scan of a teapot with a lobster inside, as two translucent isosurfaces. Drag the divider: the left half blends fragments in the order they are drawn, and the right half keeps the nearest sixteen fragments per pixel in the deep framebuffer and composites them in depth order.",
+      "credit": "Boston Teapot, Open SciVis Datasets.",
+      "poster": "renders/deep-framebuffer/boston_teapot-deep-full.png",
+      "gallery": "deep-framebuffer",
+      "environment": "studio-small-09",
+      "environmentUp": [0, 1, 0],
+      "environmentRight": [1, 0, 0],
+      "backdrop": false,
+      "lights": "pbr",
+      "deepFramebuffer": true,
+      "compare": true,
+      "camera": { "direction": [1.3, 0.6, 2.0], "up": [0, 1, 0], "zoom": 1.2, "viewAngle": 28 },
+      "phong": { "ambient": 0.18, "diffuse": 0.82, "specular": 0.25, "specularPower": 35 },
+      "actors": [
+        { "id": "teapot", "mesh": "teapot/surface-0",
+          "material": { "interpolation": "pbr", "color": [0.24, 0.72, 0.82], "metallic": 0, "roughness": 0.3, "opacity": 0.16 } },
+        { "id": "lobster", "mesh": "teapot/surface-1",
+          "material": { "interpolation": "pbr", "color": [1, 0.63, 0.26], "metallic": 0, "roughness": 0.45, "opacity": 0.85 } }
+      ],
+      "controls": [
+        { "type": "toggle", "label": "Split comparison", "bind": "split", "value": true },
+        { "type": "slider", "label": "Teapot opacity", "bind": "material", "property": "opacity", "actors": ["teapot"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.16 },
+        { "type": "slider", "label": "Lobster opacity", "bind": "material", "property": "opacity", "actors": ["lobster"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.85 },
+        { "type": "select", "label": "Shading", "bind": "shading", "value": "default", "options": [["PBR with studio light", "default"], ["Phong, as published", "phong"]] }
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "Engine block",
+      "kicker": "Order-independent transparency",
+      "summary": "An engine block CT scan as violet and pale green translucent isosurfaces. Blending in draw order mixes the two colors the same way wherever they overlap, so the inner surface reads as if it were in front; the deep framebuffer composites them in depth order.",
+      "credit": "Engine, Open SciVis Datasets.",
+      "poster": "renders/deep-framebuffer/engine-deep-full.png",
+      "gallery": "deep-framebuffer",
+      "environment": "studio-small-09",
+      "environmentUp": [0, 0, 1],
+      "environmentRight": [1, 0, 0],
+      "backdrop": false,
+      "lights": "pbr",
+      "deepFramebuffer": true,
+      "compare": true,
+      "camera": { "direction": [1.4, -1.8, 1.5], "up": [0, 0, 1], "zoom": 1.25, "viewAngle": 28 },
+      "phong": { "ambient": 0.18, "diffuse": 0.82, "specular": 0.25, "specularPower": 35 },
+      "actors": [
+        { "id": "outer", "mesh": "engine/surface-0",
+          "material": { "interpolation": "pbr", "color": [0.65, 0.45, 0.83], "metallic": 0, "roughness": 0.35, "opacity": 0.36 } },
+        { "id": "inner", "mesh": "engine/surface-1",
+          "material": { "interpolation": "pbr", "color": [0.7, 0.88, 0.48], "metallic": 0, "roughness": 0.35, "opacity": 0.76 } }
+      ],
+      "controls": [
+        { "type": "toggle", "label": "Split comparison", "bind": "split", "value": true },
+        { "type": "slider", "label": "Outer opacity", "bind": "material", "property": "opacity", "actors": ["outer"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.36 },
+        { "type": "slider", "label": "Inner opacity", "bind": "material", "property": "opacity", "actors": ["inner"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.76 },
+        { "type": "select", "label": "Shading", "bind": "shading", "value": "default", "options": [["PBR with studio light", "default"], ["Phong, as published", "phong"]] }
+      ]
+    },
+    {
+      "id": "bonsai",
+      "title": "Bonsai",
+      "kicker": "Order-independent transparency",
+      "summary": "The full-size bonsai CT scan: a translucent pot and foliage around an opaque trunk, 560 thousand triangles in two surfaces.",
+      "credit": "Bonsai, Open SciVis Datasets.",
+      "poster": "renders/deep-framebuffer/bonsai-deep-full.png",
+      "gallery": "deep-framebuffer",
+      "environment": "studio-small-09",
+      "environmentUp": [0, 1, 0],
+      "environmentRight": [1, 0, 0],
+      "backdrop": false,
+      "lights": "pbr",
+      "deepFramebuffer": true,
+      "compare": true,
+      "camera": { "direction": [1.3, 0.8, 2.0], "up": [0, 1, 0], "zoom": 1.2, "viewAngle": 28 },
+      "phong": { "ambient": 0.18, "diffuse": 0.82, "specular": 0.25, "specularPower": 35 },
+      "actors": [
+        { "id": "foliage", "mesh": "bonsai/surface-0",
+          "material": { "interpolation": "pbr", "color": [0.27, 0.78, 0.64], "metallic": 0, "roughness": 0.45, "opacity": 0.28 } },
+        { "id": "trunk", "mesh": "bonsai/surface-1",
+          "material": { "interpolation": "pbr", "color": [0.98, 0.73, 0.42], "metallic": 0, "roughness": 0.5, "opacity": 0.68 } }
+      ],
+      "controls": [
+        { "type": "toggle", "label": "Split comparison", "bind": "split", "value": true },
+        { "type": "slider", "label": "Outer opacity", "bind": "material", "property": "opacity", "actors": ["foliage"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.28 },
+        { "type": "slider", "label": "Inner opacity", "bind": "material", "property": "opacity", "actors": ["trunk"], "min": 0.02, "max": 1, "step": 0.01, "value": 0.68 },
+        { "type": "select", "label": "Shading", "bind": "shading", "value": "default", "options": [["PBR with studio light", "default"], ["Phong, as published", "phong"]] }
+      ]
+    },
+    {
+      "id": "torso",
+      "title": "Human anatomy",
+      "kicker": "Tissue materials under a translucent envelope",
+      "summary": "Organs and skeleton from TotalSegmentator case s0011 with literature-informed refractive indices and assigned colors, lit only by White Studio 01. The CT-derived body envelope is a front-facing translucent surface composited with the deep framebuffer.",
+      "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. White Studio 01: Poly Haven, CC0. Colors and materials are display choices, not measured tissue optics.",
+      "poster": "renders/pbr-vtk10/native/skin-torso-webgpu/skin-torso.png",
+      "gallery": "pbr-vtk10",
+      "environment": "white-studio-01",
+      "environmentUp": [0, 0, 1],
+      "environmentRight": [-0.99619, 0.08716, 0],
+      "backdrop": true,
+      "lights": "none",
+      "deepFramebuffer": true,
+      "camera": { "direction": [420, 1800, 380], "up": [0, 0, 1], "zoom": 1.15, "viewAngle": 24 },
+      "actors": [
+        { "id": "skeleton", "mesh": "torso/skeleton", "preset": "torso:skeleton" },
+        { "id": "heart", "mesh": "torso/heart", "preset": "torso:heart" },
+        { "id": "liver", "mesh": "torso/liver", "preset": "torso:liver" },
+        { "id": "kidney_left", "mesh": "torso/kidney_left", "preset": "torso:kidney_left" },
+        { "id": "kidney_right", "mesh": "torso/kidney_right", "preset": "torso:kidney_right" },
+        { "id": "spleen", "mesh": "torso/spleen", "preset": "torso:spleen" },
+        { "id": "aorta", "mesh": "torso/aorta", "preset": "torso:aorta" },
+        { "id": "lung_left", "mesh": "torso/lung_left", "preset": "torso:lung_left" },
+        { "id": "lung_right", "mesh": "torso/lung_right", "preset": "torso:lung_right" },
+        { "id": "skin", "mesh": "torso/skin", "preset": "torso:skin", "scalars": true }
+      ],
+      "controls": [
+        { "type": "slider", "label": "Envelope opacity", "bind": "material", "property": "opacity", "actors": ["skin"], "min": 0, "max": 0.7, "step": 0.01, "value": 0.18 },
+        { "type": "toggle", "label": "Lungs", "bind": "visible", "actors": ["lung_left", "lung_right"], "value": true },
+        { "type": "toggle", "label": "Skeleton", "bind": "visible", "actors": ["skeleton"], "value": true },
+        { "type": "slider", "label": "Organ coat", "bind": "material", "property": "coatStrength", "actors": ["heart", "liver", "kidney_left", "kidney_right", "spleen", "aorta"], "min": 0, "max": 1, "step": 0.01, "value": 0.45 },
+        { "type": "select", "label": "Environment", "bind": "environment", "value": "white-studio-01" }
+      ]
+    }
+  ]
+}

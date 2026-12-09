@@ -22,7 +22,10 @@ demos/<name>/        sources, render scripts and capture provenance for each dem
 data/datasets.json   every input file: source URL, size, checksum, license and credit
 data/fetch.py        downloads and verifies the inputs into the data root
 site/                gallery content (gallery.json), page generator and stylesheet
+site/live/           the live viewer: scenes.json, ES modules, data preparation and vendoring
 docs/                the generated GitHub Pages site and the full-resolution renders
+docs/live/data/      web-sized meshes, textures and environments for the live viewer
+docs/vendor/         the pinned VTK.wasm bundle and its JavaScript loader
 ```
 
 ## Reproducing the images
@@ -44,6 +47,36 @@ can be pointed elsewhere with `OUT`. The deep framebuffer script also needs Pill
 the PBR article scripts need Pillow, NumPy and nibabel in `vtkpython`'s Python environment.
 `site/build.py` regenerates `docs/index.html` and the JPEG thumbnails. It uses only the Python
 standard library and macOS `sips`.
+
+## Live viewer
+
+The top of the page renders seven of the scenes in the browser with
+[VTK.wasm](https://kitware.github.io/vtk-wasm/) and its WebGPU backend: the textured flight
+helmet, the magnetic reconnection isosurface, the tooth, the Boston teapot, engine and bonsai
+scans, and the TotalSegmentator anatomy. Each scene exposes the material, lighting and
+transparency settings the native renders vary, and the three CT scans open in a split view
+that compares blending in draw order with the deep framebuffer.
+
+It needs a browser with WebGPU and JavaScript Promise Integration, such as Chrome or Edge 137
+or later. Without them VTK.wasm falls back to WebGL 2, where the deep framebuffer and PBR
+debug views are unavailable and the transparent scenes use weighted OIT.
+
+The viewer loads a VTK.wasm nightly from `docs/vendor/` rather than from a CDN, because the
+nightly URL is overwritten every day. `site/live/vendor.py` records the version and
+checksum. The browser meshes are reduced versions of the native inputs, prepared with a
+Python-enabled VTK build that has NumPy:
+
+```sh
+python3 -I site/live/vendor.py
+/path/to/vtk/build/bin/vtkpython site/live/prepare.py
+python3 site/build.py
+python3 -m http.server -d docs 8000
+```
+
+`prepare.py` reads the same `$VTK_DEMO_DATA` inputs as the demos and writes VTK XML PolyData
+with zlib compression, JPEG material textures and RGBE environment maps, plus
+`docs/live/data/manifest.json` with their sizes and triangle counts. `site/live/scenes.json`
+holds the captions, cameras, materials and controls.
 
 ## Data
 

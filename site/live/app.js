@@ -347,6 +347,7 @@ async function start() {
         manifest: state.manifest,
         environments: state.config.environments,
         base: liveBase,
+        floatTextures: state.support.filterableFloat,
         onFrame: ({ fps }) => {
           state.fps = fps;
           scheduleStatus();
@@ -535,9 +536,15 @@ async function main() {
   if (requested) (matchMedia('(max-width: 960px)').matches ? $('.stage-shell') : ui.hero).scrollIntoView();
   state.support = await detectSupport();
   const missing = typeof DecompressionStream !== 'function' || typeof WebAssembly !== 'object';
-  if (missing) {
+  if (missing || !state.support.jspi) {
     setStatus('error', 'This browser cannot run VTK.wasm');
-    setLoader(true, { label: 'Live rendering is not available in this browser', detail: 'The published renders are below.', fraction: 1 });
+    setLoader(true, {
+      label: 'Live rendering is not available in this browser',
+      detail: missing
+        ? 'The published renders are below.'
+        : 'VTK.wasm needs WebAssembly JavaScript Promise Integration, available in Chrome and Edge 137 or later. The published renders are below.',
+      fraction: 1,
+    });
     return;
   }
   const saveData = navigator.connection?.saveData;

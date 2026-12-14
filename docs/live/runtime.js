@@ -5,12 +5,14 @@ export async function detectSupport() {
     webgpu: false,
     jspi: typeof WebAssembly?.Suspending === 'function' && typeof WebAssembly?.promising === 'function',
     adapter: null,
+    float32Filterable: false,
   };
   if (navigator.gpu) {
     try {
       const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
       if (adapter) {
         support.webgpu = true;
+        support.float32Filterable = adapter.features.has('float32-filterable');
         const info = adapter.info || {};
         support.adapter = [info.vendor, info.architecture, info.description].filter(Boolean).join(' ').trim() || null;
       }
@@ -18,8 +20,25 @@ export async function detectSupport() {
       support.webgpu = false;
     }
   }
+  // The VTK.wasm bundle is built with JSPI and needs it on both backends, so app.js stops early
+  // without it; WebGPU also needs an adapter.
   support.backend = support.webgpu && support.jspi ? 'webgpu' : 'webgl';
+  // Whether the device can sample 32-bit float textures with linear filtering, which the HDR
+  // environments need: optional on both backends and often missing on phones.
+  support.filterableFloat = support.backend === 'webgpu' ? support.float32Filterable : webglFloatLinear();
   return support;
+}
+
+function webglFloatLinear() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    const supported = !!gl.getExtension('OES_texture_float_linear');
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return supported;
+  } catch {
+    return false;
+  }
 }
 
 async function cachedResponse(url) {

@@ -57,9 +57,16 @@ scans, and the TotalSegmentator anatomy. Each scene exposes the material, lighti
 transparency settings the native renders vary, and the three CT scans open in a split view
 that compares blending in draw order with the deep framebuffer.
 
-It needs a browser with WebGPU and JavaScript Promise Integration, such as Chrome or Edge 137
-or later. Without them VTK.wasm falls back to WebGL 2, where the deep framebuffer and PBR
-debug views are unavailable and the transparent scenes use weighted OIT.
+It needs a browser with WebGPU and JavaScript Promise Integration (JSPI), such as Chrome or
+Edge 137 or later. Without WebGPU, VTK.wasm falls back to WebGL 2, where the deep framebuffer
+and PBR debug views are unavailable and the transparent scenes use weighted OIT. The VTK.wasm
+build needs JSPI on either backend, so browsers without it show the published renders instead.
+
+The HDR environments are 32-bit float textures, and many phone GPUs cannot filter those:
+WebGPU's `float32-filterable` feature and WebGL's `OES_texture_float_linear` are both optional.
+On those devices the viewer uploads an 8-bit sRGB copy at half resolution and spreads the light
+above 1.0 into the surrounding pixels instead of clipping it, which keeps the image-based
+lighting close to the HDR original, with softer reflections.
 
 The viewer loads a VTK.wasm nightly from `docs/vendor/` rather than from a CDN, because the
 nightly URL is overwritten every day. `site/live/vendor.py` records the version and

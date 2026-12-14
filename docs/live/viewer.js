@@ -1,4 +1,4 @@
-import { decodeImage, decodeRGBE, Downloads, polyDataFromVTP, textureFromPixels } from './assets.js';
+import { decodeImage, decodeRGBE, Downloads, environmentToSRGB8, halveRGBA, polyDataFromVTP, textureFromPixels } from './assets.js';
 
 const INTERPOLATION = { flat: 0, gouraud: 1, phong: 2, pbr: 3 };
 const SCALAR_SETTERS = [
@@ -16,11 +16,12 @@ const LIGHT_RIGS = {
 const BACKGROUND = { bottom: [0.018, 0.022, 0.03], top: [0.075, 0.09, 0.12] };
 
 export class Viewer {
-  constructor({ context, canvas, manifest, environments, base, onFrame, onProgress }) {
+  constructor({ context, canvas, manifest, environments, base, floatTextures = true, onFrame, onProgress }) {
     this.vtk = context.vtk;
     this.session = context.session;
     this.backend = context.backend;
     this.canvas = canvas;
+    this.floatTextures = floatTextures;
     this.manifest = manifest;
     this.environmentInfo = environments;
     this.base = base;
@@ -186,9 +187,16 @@ export class Viewer {
       const info = this.manifest.environments[key];
       if (!info) throw new Error(`Unknown environment ${key}`);
       const bytes = await this.downloads.get(this.url(`data/${info.file}`), info.bytes);
-      const pixels = await decodeRGBE(bytes, info.width, info.height, info.gain);
-      const { texture } = textureFromPixels(this.vtk, this.session, pixels, info.width, info.height, 4, { mipmap: true });
-      return texture;
+      let image = { pixels: await decodeRGBE(bytes, info.width, info.height, info.gain), width: info.width, height: info.height };
+      if (this.floatTextures) {
+        return textureFromPixels(this.vtk, this.session, image.pixels, image.width, image.height, 4, { mipmap: true }).texture;
+      }
+      // VTK's WebGPU image-based lighting fails validation when it cannot filter a float32
+      // environment, and WebGL without OES_texture_float_linear cannot mipmap one, so this device
+      // gets an 8-bit sRGB copy that keeps the light above 1.0 (see environmentToSRGB8).
+      while (!backdrop && image.width > 512) image = halveRGBA(image.pixels, image.width, image.height);
+      const pixels = environmentToSRGB8(image.pixels, image.width, image.height, { conserveEnergy: !backdrop });
+      return textureFromPixels(this.vtk, this.session, pixels, image.width, image.height, 4, { mipmap: true, srgb: true }).texture;
     })();
     this.environmentCache.set(cacheKey, promise);
     return promise;
@@ -258,7 +266,7 @@ export class Viewer {
     }));
     const envTexture = environment ? await this.environmentTexture(environment) : null;
     const backdropKey = environment ? this.environmentInfo[environment]?.backdrop : null;
-    const backdropTexture = backdropKey ? await this.environmentTexture(backdropKey) : null;
+    const backdropTexture = backdropKey ? await this.environmentTexture(backdropKey, true) : null;
     if (token !== this.loadToken) return false;
     await this.idle();
     this.clearScene();
@@ -536,7 +544,7 @@ export class Viewer {
     const token = this.loadToken;
     const texture = await this.environmentTexture(key);
     const backdropKey = this.environmentInfo[key]?.backdrop;
-    const backdrop = backdropKey ? await this.environmentTexture(backdropKey) : null;
+    const backdrop = backdropKey ? await this.environmentTexture(backdropKey, true) : null;
     if (token !== this.loadToken) return;
     await this.idle();
     this.state.environment = key;

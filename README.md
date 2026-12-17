@@ -108,3 +108,9 @@ download matches what produced the images.
 `data/fetch.py` downloads into `$VTK_DEMO_DATA`, which defaults to
 `~/Data/SampleData/vtk-demos`, and skips files that already verify. See
 [`data/README.md`](data/README.md) for the list of datasets and their terms.
+
+## License
+
+The code in this repository is licensed under the [Apache License 2.0](LICENSE). The datasets
+listed in `data/README.md` and the vendored VTK.wasm runtime in `docs/vendor/` keep their own
+licenses.

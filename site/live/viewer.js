@@ -1,4 +1,18 @@
 import { decodeImage, decodeRGBE, Downloads, environmentToSRGB8, halveRGBA, polyDataFromVTP, textureFromPixels } from './assets.js';
+import { imageFromVolume, VolumeProp } from './volumes.js';
+
+// Asks the volume mapper the object factory hands out for a method only VTK's WebGPU mapper has.
+// Constructing the WebGPU class by name would answer too, but logs errors where it is missing.
+function hasWebGPUVolumeMapper(vtk) {
+  const mapper = vtk.vtkGPUVolumeRayCastMapper();
+  try {
+    return typeof mapper.getAdaptiveSampling === 'function';
+  } catch {
+    return false;
+  } finally {
+    mapper.$delete();
+  }
+}
 
 const INTERPOLATION = { flat: 0, gouraud: 1, phong: 2, pbr: 3 };
 const SCALAR_SETTERS = [
@@ -31,6 +45,7 @@ export class Viewer {
     this.textureCache = new Map();
     this.objects = [];
     this.actors = new Map();
+    this.volumes = new Map();
     this.lights = [];
     this.dirty = false;
     this.frameRequested = false;
@@ -82,6 +97,9 @@ export class Viewer {
     });
     this.mainCamera = this.main.getActiveCamera();
     this.observeCamera(this.mainCamera);
+    // VTK.wasm bundles that leave out VTK's WebGPU volume mapper hand out the OpenGL one, which
+    // cannot draw into a WebGPU window.
+    this.volumeSupport = !this.webgpu || hasWebGPUVolumeMapper(vtk);
     const rect = this.canvas.parentElement.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width * devicePixelRatio));
     const height = Math.max(1, Math.round(rect.height * devicePixelRatio));
@@ -238,7 +256,7 @@ export class Viewer {
         material: { interpolation: 'pbr', color: part.color, metallic: part.metallic, roughness: part.roughness, normalScale: part.normalScale },
       }));
     }
-    return scene.actors.map((actor) => {
+    return (scene.actors || []).map((actor) => {
       if (!actor.preset) return actor;
       const [group, name] = actor.preset.split(':');
       const details = this.manifest.scenes[group];
@@ -277,6 +295,12 @@ export class Viewer {
       if (a.part.normal) out.normal = await this.materialTexture(a.part.normal, false);
       return out;
     }));
+    const volumeDefs = scene.volumes || [];
+    const volumeKeys = [...new Set(volumeDefs.flatMap((v) => [v.volume, v.mask].filter(Boolean)))];
+    const volumeBytes = await Promise.all(volumeKeys.map((key) => {
+      const info = this.manifest.volumes[key];
+      return this.downloads.get(this.url(`data/${info.file}`), info.bytes);
+    }));
     const envTexture = environment ? await this.environmentTexture(environment) : null;
     const backdropKey = environment ? this.environmentInfo[environment]?.backdrop : null;
     const backdropTexture = backdropKey ? await this.environmentTexture(backdropKey, true) : null;
@@ -290,6 +314,23 @@ export class Viewer {
     for (let i = 0; i < actors.length; i += 1) {
       const actor = this.buildActor(actors[i], meshBytes[i], textures[i]);
       this.actors.set(actors[i].id, { actor, def: actors[i], textures: textures[i] });
+    }
+    const images = new Map();
+    for (let i = 0; i < volumeKeys.length; i += 1) {
+      images.set(volumeKeys[i], await imageFromVolume(this.vtk, this.session, this.manifest.volumes[volumeKeys[i]], volumeBytes[i]));
+    }
+    // Images belong to the scene rather than to a volume, because a mask can serve several.
+    this.objects.push(...images.values());
+    const presets = Object.fromEntries(Object.entries(this.manifest.scenes.torso?.materials || {}).map(([name, m]) => [name, m.color_srgb]));
+    for (const def of volumeDefs) {
+      const prop = new VolumeProp({
+        vtk: this.vtk, session: this.session, webgpu: this.webgpu, def,
+        info: this.manifest.volumes[def.volume], image: images.get(def.volume),
+        mask: def.mask ? images.get(def.mask) : null, maskInfo: def.mask ? this.manifest.volumes[def.mask] : null,
+        labelPresets: presets,
+      });
+      this.volumes.set(def.id, prop);
+      this.main.addVolume(prop.volume);
     }
     this.applyLights(scene.lights || 'pbr');
     this.environmentTextureObject = envTexture;
@@ -350,6 +391,8 @@ export class Viewer {
     for (const object of this.objects) object.$delete();
     for (const light of this.lights) light.$delete();
     this.skybox?.$delete();
+    for (const prop of this.volumes.values()) prop.delete();
+    this.volumes.clear();
     this.objects = [];
     this.lights = [];
     this.actors.clear();
@@ -553,6 +596,34 @@ export class Viewer {
       }
     });
     this.requestRender();
+  }
+
+  setVolumeControl(control, value) {
+    const props = (control.volumes || [...this.volumes.keys()]).map((id) => this.volumes.get(id)).filter(Boolean);
+    for (const prop of props) {
+      switch (control.bind) {
+        case 'opacityScale': prop.setOpacityAdjust({ scale: value }); break;
+        case 'opacityShift': prop.setOpacityAdjust({ shift: value }); break;
+        case 'maskBlend': prop.mapper.setMaskBlendFactor(value); break;
+        case 'clip': prop.setClip(value); break;
+        case 'sampling': prop.setSampling(value); break;
+        case 'shade': prop.property.setShade(value ? 1 : 0); break;
+        case 'transfer2D': prop.set2D(value); break;
+        case 'tableCenter': prop.updateTable({ center: value }); break;
+        case 'tableCutoff': prop.updateTable({ cutoff: value }); break;
+        default: break;
+      }
+    }
+    if (control.bind === 'order') this.setVolumeOrder(value);
+    this.requestRender();
+  }
+
+  // Adds the volumes to the renderer again in the opposite order. The WebGPU mapper samples
+  // overlapping volumes together along each ray, so the picture should not change.
+  setVolumeOrder(reversed) {
+    const props = [...this.volumes.values()];
+    for (const prop of props) this.main.removeVolume(prop.volume);
+    for (const prop of reversed ? props.reverse() : props) this.main.addVolume(prop.volume);
   }
 
   async setEnvironment(key) {

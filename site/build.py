@@ -13,7 +13,7 @@ LIVE = os.path.join(HERE, "live")
 THUMB_WIDTH = 1200
 POSTER_WIDTH = 1600
 RAIL_WIDTH = 360
-LIVE_FILES = ["app.js", "assets.js", "runtime.js", "viewer.js", "scenes.json"]
+LIVE_FILES = ["app.js", "assets.js", "runtime.js", "viewer.js", "volumes.js", "scenes.json"]
 
 
 def png_size(path):
@@ -102,7 +102,10 @@ def build_live(scenes):
     for name in LIVE_FILES:
         shutil.copyfile(os.path.join(LIVE, name), os.path.join(target, name))
     for scene in scenes["scenes"]:
-        source = os.path.join(DOCS, scene["poster"])
+        # Scenes with a native capture use it; the volume scenes have only a capture of the live
+        # viewer, kept with its sources under site/live/posters.
+        poster = scene["poster"]
+        source = os.path.join(ROOT, poster) if poster.startswith("site/") else os.path.join(DOCS, poster)
         if not os.path.exists(source):
             sys.exit(f"missing poster: {source}")
         jpeg(source, os.path.join(target, "posters", f"{scene['id']}.jpg"), POSTER_WIDTH, 82)

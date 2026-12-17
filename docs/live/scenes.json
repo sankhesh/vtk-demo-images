@@ -1,9 +1,9 @@
 {
   "runtime": {
     "loader": "vendor/vtk-wasm-js/3.0.6/index.mjs",
-    "bundle": "vendor/vtk-wasm/9.7.20261206/vtk-wasm32-emscripten.tar.gz",
-    "bundleBytes": 13408783,
-    "vtk": "9.7.20261206",
+    "bundle": "vendor/vtk-wasm/9.7.20261215-volume/vtk-wasm32-emscripten.tar.gz",
+    "bundleBytes": 13141832,
+    "vtk": "9.7.20261215 (a pre-release build with the WebGPU volume mapper)",
     "package": "@kitware/vtk-wasm 3.0.6"
   },
   "environments": {
@@ -213,6 +213,99 @@
         { "type": "toggle", "label": "Skeleton", "bind": "visible", "actors": ["skeleton"], "value": true },
         { "type": "slider", "label": "Organ coat", "bind": "material", "property": "coatStrength", "actors": ["heart", "liver", "kidney_left", "kidney_right", "spleen", "aorta"], "min": 0, "max": 1, "step": 0.01, "value": 0.45 },
         { "type": "select", "label": "Environment", "bind": "environment", "value": "white-studio-01" }
+      ]
+    },
+    {
+      "id": "ct-volume",
+      "title": "Inside the CT",
+      "kicker": "Volume rendering with organ labels",
+      "summary": "The CT behind the anatomy scene, ray cast in the browser by VTK's WebGPU volume mapper. TotalSegmentator's organ masks color the voxels they cover. Slide the cutaway through the body, raise the density threshold to strip away soft tissue, or bring back the skeleton as an opaque PBR surface that the rays stop at.",
+      "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. CT shown at 3 mm. Colors are display choices.",
+      "poster": "site/live/posters/ct-volume.jpg",
+      "environment": "white-studio-01",
+      "environmentUp": [0, 0, 1],
+      "environmentRight": [-0.99619, 0.08716, 0],
+      "backdrop": false,
+      "lights": "scan",
+      "camera": { "direction": [420, 1800, 380], "up": [0, 0, 1], "zoom": 1.15, "viewAngle": 24 },
+      "actors": [
+        { "id": "skeleton", "mesh": "torso/skeleton", "preset": "torso:skeleton", "visible": false }
+      ],
+      "volumes": [
+        { "id": "ct", "volume": "anatomy/ct", "mask": "anatomy/labels", "maskBlend": 0.85,
+          "clip": { "normal": [0, -1, 0], "value": 0.3 },
+          "property": { "ambient": 0.25, "diffuse": 0.7, "specular": 0.3, "specularPower": 30, "unitDistance": 3,
+            "color": [[-1000, 0.12, 0.08, 0.08], [100, 0.7, 0.35, 0.18], [600, 0.95, 0.84, 0.65], [2500, 1, 1, 0.95]],
+            "opacity": [[-1000, 0], [150, 0], [300, 0.06], [600, 0.3], [1200, 0.55], [3000, 0.6]] },
+          "labels": {
+            "skeleton": { "opacity": [[-1000, 0], [120, 0], [300, 0.35], [900, 0.85]] },
+            "lung_left": { "opacity": [[-1000, 0], [-850, 0.006], [-600, 0.03], [-100, 0.07], [2000, 0.1]] },
+            "lung_right": { "opacity": [[-1000, 0], [-850, 0.006], [-600, 0.03], [-100, 0.07], [2000, 0.1]] },
+            "*": { "opacity": [[-1000, 0], [-100, 0], [20, 0.06], [120, 0.2], [2000, 0.4]] }
+          } }
+      ],
+      "controls": [
+        { "type": "slider", "label": "Cutaway", "bind": "clip", "volumes": ["ct"], "min": 0, "max": 0.7, "step": 0.01, "value": 0.3 },
+        { "type": "slider", "label": "Density threshold (HU)", "bind": "opacityShift", "volumes": ["ct"], "min": -300, "max": 900, "step": 10, "value": 0 },
+        { "type": "slider", "label": "Organ colors", "bind": "maskBlend", "volumes": ["ct"], "min": 0, "max": 1, "step": 0.01, "value": 0.85 },
+        { "type": "toggle", "label": "Skeleton as a PBR surface", "bind": "visible", "actors": ["skeleton"], "value": false },
+        { "type": "toggle", "label": "Adaptive sampling", "bind": "sampling", "volumes": ["ct"], "webgpuOnly": true, "value": true }
+      ]
+    },
+    {
+      "id": "chest-volumes",
+      "title": "Three volumes, one ray",
+      "kicker": "Overlapping volumes",
+      "summary": "The same CT with the heart and the aorta as two more volumes, each on its own grid with its own transfer function. VTK's WebGPU mapper samples all three together along every ray, so reversing the order the props are added changes nothing. Separate OpenGL props are composited one after another, and the last one drawn ends up in front.",
+      "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. Heart and aorta masks smoothed for display.",
+      "poster": "site/live/posters/chest-volumes.jpg",
+      "backdrop": false,
+      "lights": "scan",
+      "camera": { "direction": [700, 1500, 450], "up": [0, 0, 1], "zoom": 1.2, "viewAngle": 24 },
+      "volumes": [
+        { "id": "ct", "volume": "anatomy/ct",
+          "property": { "ambient": 0.4, "diffuse": 0.7, "specular": 0.15, "specularPower": 20, "unitDistance": 3,
+            "color": [[-1000, 0.25, 0.21, 0.18], [150, 0.54, 0.48, 0.41], [400, 0.83, 0.78, 0.69], [1000, 1, 0.96, 0.87]],
+            "opacity": [[-1000, 0], [130, 0], [220, 0.04], [320, 0.25], [520, 0.7], [1200, 0.9]] } },
+        { "id": "heart", "volume": "anatomy/heart",
+          "property": { "ambient": 0.3, "diffuse": 0.75, "specular": 0.35, "specularPower": 40, "unitDistance": 1.5,
+            "color": [[0, 0.75, 0.08, 0.06], [1, 0.98, 0.3, 0.22]],
+            "opacity": [[0, 0], [0.3, 0], [0.5, 0.35], [1, 0.8]] } },
+        { "id": "aorta", "volume": "anatomy/aorta",
+          "property": { "ambient": 0.3, "diffuse": 0.75, "specular": 0.4, "specularPower": 40, "unitDistance": 1.5,
+            "color": [[0, 0.85, 0.55, 0.12], [1, 1, 0.82, 0.35]],
+            "opacity": [[0, 0], [0.3, 0], [0.5, 0.45], [1, 0.9]] } }
+      ],
+      "controls": [
+        { "type": "toggle", "label": "Reverse prop order", "bind": "order", "value": false },
+        { "type": "slider", "label": "Bone opacity", "bind": "opacityScale", "volumes": ["ct"], "min": 0, "max": 2, "step": 0.01, "value": 1 },
+        { "type": "slider", "label": "Heart opacity", "bind": "opacityScale", "volumes": ["heart"], "min": 0, "max": 1.5, "step": 0.01, "value": 1 },
+        { "type": "slider", "label": "Aorta opacity", "bind": "opacityScale", "volumes": ["aorta"], "min": 0, "max": 1.5, "step": 0.01, "value": 1 }
+      ]
+    },
+    {
+      "id": "reconnection-volume",
+      "title": "Reconnection, ray cast",
+      "kicker": "Two-dimensional transfer function",
+      "summary": "The magnetic reconnection simulation as a volume instead of an isosurface, at a third of its 512³ resolution. Its transfer function is a table over the scalar and its gradient magnitude. Move the window to sweep a glowing shell through the field, then lower the gradient cutoff. The steep skin where the field meets empty space crosses every value on the way, so only its gradient tells it apart, and removing it shows the twisted flux ropes inside.",
+      "credit": "Magnetic Reconnection Simulation, Open SciVis Datasets. Scalar shown on a log scale; colors are display choices.",
+      "poster": "site/live/posters/reconnection-volume.jpg",
+      "backdrop": false,
+      "lights": "scan",
+      "camera": { "direction": [900, -1200, 950], "up": [0, 0, 1], "zoom": 1.35, "viewAngle": 28 },
+      "volumes": [
+        { "id": "field", "volume": "reconnection/field",
+          "property": { "ambient": 0.3, "diffuse": 0.7, "specular": 0.2, "specularPower": 25, "unitDistance": 3,
+            "color": [[0, 0.03, 0.05, 0.2], [100, 0.08, 0.25, 0.6], [150, 0.95, 0.45, 0.08], [255, 1, 0.95, 0.75]],
+            "opacity": [[0, 0], [110, 0], [150, 0.25], [255, 0.6]] },
+          "transfer2D": { "center": 0.65, "width": 0.06, "peak": 0.7, "cutoff": 0.3,
+            "haze": 0.05, "hazeRange": [0.15, 0.5],
+            "colors": [[0, 0.1, 0.3, 0.8], [0.35, 0.25, 0.6, 1], [0.55, 1, 0.5, 0.12], [0.75, 1, 0.85, 0.4], [1, 1, 1, 0.9]] } }
+      ],
+      "controls": [
+        { "type": "slider", "label": "Scalar window", "bind": "tableCenter", "volumes": ["field"], "min": 0.3, "max": 0.85, "step": 0.005, "value": 0.65 },
+        { "type": "slider", "label": "Gradient cutoff", "bind": "tableCutoff", "volumes": ["field"], "min": 0.05, "max": 1, "step": 0.01, "value": 0.3 },
+        { "type": "toggle", "label": "Adaptive sampling", "bind": "sampling", "volumes": ["field"], "webgpuOnly": true, "value": true }
       ]
     }
   ]

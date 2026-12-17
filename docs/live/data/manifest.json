@@ -473,6 +473,144 @@
    "credit": "Poly Haven, CC0, via VTK testing data"
   }
  },
+ "volumes": {
+  "anatomy/aorta": {
+   "file": "anatomy/aorta.raw.gz",
+   "bytes": 26874,
+   "dimensions": [
+    45,
+    65,
+    241
+   ],
+   "components": 1,
+   "type": "uint8",
+   "spacing": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "origin": [
+    -41.544922,
+    126.955078,
+    156.5
+   ],
+   "rescale": {
+    "slope": 0.00392156862745098,
+    "intercept": 0,
+    "unit": "occupancy"
+   }
+  },
+  "anatomy/ct": {
+   "file": "anatomy/ct.raw.gz",
+   "bytes": 1868723,
+   "dimensions": [
+    154,
+    124,
+    215
+   ],
+   "components": 1,
+   "type": "uint8",
+   "spacing": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "origin": [
+    -235.794922,
+    -32.794922,
+    -60.25
+   ],
+   "rescale": {
+    "slope": 11.764705882352942,
+    "intercept": -1000.0,
+    "unit": "HU"
+   }
+  },
+  "anatomy/heart": {
+   "file": "anatomy/heart.raw.gz",
+   "bytes": 44699,
+   "dimensions": [
+    85,
+    77,
+    90
+   ],
+   "components": 1,
+   "type": "uint8",
+   "spacing": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "origin": [
+    -77.544922,
+    143.455078,
+    353.0
+   ],
+   "rescale": {
+    "slope": 0.00392156862745098,
+    "intercept": 0,
+    "unit": "occupancy"
+   }
+  },
+  "anatomy/labels": {
+   "file": "anatomy/labels.raw.gz",
+   "bytes": 65936,
+   "dimensions": [
+    154,
+    124,
+    215
+   ],
+   "components": 1,
+   "type": "uint8",
+   "spacing": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "origin": [
+    -235.794922,
+    -32.794922,
+    -60.25
+   ],
+   "labels": {
+    "1": "skeleton",
+    "2": "heart",
+    "3": "liver",
+    "4": "kidney_left",
+    "5": "kidney_right",
+    "6": "spleen",
+    "7": "aorta",
+    "8": "lung_left",
+    "9": "lung_right"
+   }
+  },
+  "reconnection/field": {
+   "file": "reconnection/field.raw.gz",
+   "bytes": 2936489,
+   "dimensions": [
+    170,
+    170,
+    170
+   ],
+   "components": 1,
+   "type": "uint8",
+   "spacing": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "origin": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rescale": {
+    "log": true,
+    "low": 0.03923711180686951,
+    "high": 11.261418342590332
+   }
+  }
+ },
  "scenes": {
   "helmet": {
    "parts": [
@@ -871,6 +1009,46 @@
    "isovalue": 1.0,
    "fullTriangles": 10008298,
    "gradientLimit": 1.2533810567855839
+  },
+  "anatomy-volumes": {
+   "orientation": {
+    "axes": [
+     0,
+     1,
+     2
+    ],
+    "flips": [
+     0,
+     0,
+     0
+    ]
+   },
+   "factor": 2,
+   "window_hu": [
+    -1000.0,
+    2000.0
+   ],
+   "labels": [
+    "skeleton",
+    "heart",
+    "liver",
+    "kidney_left",
+    "kidney_right",
+    "spleen",
+    "aorta",
+    "lung_left",
+    "lung_right"
+   ],
+   "vtk": "9.7.1-1958-gb75f7810bf"
+  },
+  "reconnection-volume": {
+   "factor": 3,
+   "log_range": [
+    0.03923711180686951,
+    11.261418342590332
+   ],
+   "isosurface_stored": 145.90009018765045,
+   "vtk": "9.7.1-1958-gb75f7810bf"
   }
  }
 }

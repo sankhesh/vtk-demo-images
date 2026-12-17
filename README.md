@@ -55,7 +55,10 @@ The top of the page renders seven of the scenes in the browser with
 helmet, the magnetic reconnection isosurface, the tooth, the Boston teapot, engine and bonsai
 scans, and the TotalSegmentator anatomy. Each scene exposes the material, lighting and
 transparency settings the native renders vary, and the three CT scans open in a split view
-that compares blending in draw order with the deep framebuffer.
+that compares blending in draw order with the deep framebuffer. Three more scenes ray cast
+volumes with VTK's WebGPU volume mapper: the anatomy CT colored by its organ labels, the CT
+with the heart and aorta as overlapping volumes, and the reconnection field with a
+two-dimensional transfer function.
 
 It needs a browser with WebGPU and JavaScript Promise Integration (JSPI), such as Chrome or
 Edge 137 or later. Without WebGPU, VTK.wasm falls back to WebGL 2, where the deep framebuffer
@@ -68,10 +71,13 @@ On those devices the viewer uploads an 8-bit sRGB copy at half resolution and sp
 above 1.0 into the surrounding pixels instead of clipping it, which keeps the image-based
 lighting close to the HDR original, with softer reflections.
 
-The viewer loads a VTK.wasm nightly from `docs/vendor/` rather than from a CDN, because the
-nightly URL is overwritten every day. `site/live/vendor.py` records the version and
-checksum. The browser meshes are reduced versions of the native inputs, prepared with a
-Python-enabled VTK build that has NumPy:
+The viewer loads VTK.wasm from `docs/vendor/` rather than from a CDN. No published bundle has
+the WebGPU volume mapper yet, so the vendored one is a local build of VTK master with the volume
+rendering changes proposed for VTK. `site/live/vendor.py` records the commits it was built from
+and its checksum, and packages a rebuild with `--pack`. Published nightlies sit at a URL that is
+overwritten every day, so a future one will be pinned by checksum the same way. The browser
+meshes are reduced versions of the native inputs, prepared with a Python-enabled VTK build that
+has NumPy:
 
 ```sh
 python3 -I site/live/vendor.py
@@ -81,8 +87,8 @@ python3 -m http.server -d docs 8000
 ```
 
 `prepare.py` reads the same `$VTK_DEMO_DATA` inputs as the demos and writes VTK XML PolyData
-with zlib compression, JPEG material textures and RGBE environment maps, plus
-`docs/live/data/manifest.json` with their sizes and triangle counts. `site/live/scenes.json`
+with zlib compression, JPEG material textures, RGBE environment maps and gzip-compressed 8-bit
+volumes, plus `docs/live/data/manifest.json` with their sizes, triangle counts and grids. `site/live/scenes.json`
 holds the captions, cameras, materials and controls.
 
 ## Data

@@ -82,7 +82,7 @@ function updateStatus() {
   const { context, scene, viewer } = state;
   if (!context || !scene || !viewer) return;
   const backend = context.backend === 'webgpu' ? 'WebGPU' : 'WebGL 2';
-  const parts = [`${backend} · VTK ${context.version || state.config.runtime.vtk}`, `${formatCount(countTriangles(scene))} triangles`];
+  const parts = [`${backend} · VTK ${context.version || state.config.runtime.vtk}`, sceneSize(scene)];
   if (state.fps > 0.5) parts.push(`${Math.round(state.fps)} fps`);
   setStatus(context.backend === 'webgpu' ? 'live' : 'fallback', parts.join(' · '));
 }
@@ -101,13 +101,25 @@ function renderSceneCopy(scene) {
   ui.sceneTitle.textContent = scene.title;
   ui.sceneSummary.textContent = scene.summary;
   ui.sceneCredit.textContent = scene.credit;
-  const triangles = state.manifest ? countTriangles(scene) : 0;
-  ui.sceneMeta.textContent = triangles ? `${formatCount(triangles)} triangles · ${formatMB(countBytes(scene))} of scene data` : '';
+  ui.sceneMeta.textContent = state.manifest ? `${sceneSize(scene)} · ${formatMB(countBytes(scene))} of scene data` : '';
 }
 
 function sceneMeshes(scene) {
   if (scene.parts) return state.manifest.scenes[scene.parts].parts.map((p) => p.mesh);
-  return scene.actors.map((a) => a.mesh);
+  return (scene.actors || []).map((a) => a.mesh);
+}
+
+function sceneVolumes(scene) {
+  return [...new Set((scene.volumes || []).flatMap((v) => [v.volume, v.mask].filter(Boolean)))];
+}
+
+function countVoxels(scene) {
+  return (scene.volumes || []).reduce((sum, v) => sum + state.manifest.volumes[v.volume].dimensions.reduce((a, b) => a * b, 1), 0);
+}
+
+// Volume scenes are described by their voxels, even when they also hold a surface.
+function sceneSize(scene) {
+  return scene.volumes ? `${formatCount(countVoxels(scene))} voxels` : `${formatCount(countTriangles(scene))} triangles`;
 }
 
 function countTriangles(scene) {
@@ -116,6 +128,7 @@ function countTriangles(scene) {
 
 function countBytes(scene) {
   let bytes = sceneMeshes(scene).reduce((sum, mesh) => sum + (state.manifest.meshes[mesh]?.bytes || 0), 0);
+  for (const key of sceneVolumes(scene)) bytes += state.manifest.volumes[key].bytes;
   if (scene.parts) {
     const keys = new Set();
     for (const part of state.manifest.scenes[scene.parts].parts) for (const k of ['baseColor', 'orm', 'normal']) if (part[k]) keys.add(part[k]);
@@ -176,7 +189,8 @@ function buildControls(scene) {
       paint();
       input.addEventListener('input', () => {
         paint();
-        state.viewer?.setMaterial(control.actors, control.property, Number(input.value));
+        if (control.bind === 'material') state.viewer?.setMaterial(control.actors, control.property, Number(input.value));
+        else state.viewer?.setVolumeControl(control, Number(input.value));
       });
     } else if (control.type === 'toggle') {
       row.innerHTML = `<label class="switch" for="${id}"><span></span><input id="${id}" type="checkbox" role="switch"><i aria-hidden="true"></i></label>`;
@@ -222,7 +236,7 @@ function applyToggle(control, value) {
     case 'scalars': viewer.setScalars(control.actors, value, control.material); break;
     case 'override': viewer.setOverride(control.actors, value, control.override); break;
     case 'split': setSplit(value); break;
-    default: break;
+    default: viewer.setVolumeControl(control, value); break;
   }
 }
 
@@ -251,6 +265,13 @@ function setSplit(enabled, initial = false) {
   $('.split-tag.right', ui.split).textContent = webgpu ? 'Deep framebuffer' : 'Weighted OIT';
 }
 
+// Why the running VTK.wasm cannot draw a scene, or null when it can.
+function unsupported(scene) {
+  if (!scene.volumes || !state.viewer) return null;
+  if (!state.viewer.volumeSupport) return 'This VTK.wasm build has no WebGPU volume mapper, so the scene is shown as a still.';
+  return null;
+}
+
 async function selectScene(id, { initial = false } = {}) {
   const scene = state.config.scenes.find((s) => s.id === id) || state.config.scenes[0];
   state.scene = scene;
@@ -261,11 +282,20 @@ async function selectScene(id, { initial = false } = {}) {
     showPoster(scene, false);
     return;
   }
+  const reason = unsupported(scene);
+  if (reason) {
+    ui.controls.replaceChildren();
+    ui.split.hidden = true;
+    showPoster(scene, false);
+    setLoader(true, { label: 'Shown as a still', detail: reason, fraction: 1 });
+    ui.hero.dataset.view = 'poster';
+    return;
+  }
   showPoster(scene, true);
   buildControls(scene);
   ui.split.hidden = true;
   const bytes = countBytes(scene);
-  setLoader(true, { label: `Loading ${scene.title.toLowerCase()}`, detail: `${formatMB(bytes)} of meshes and textures`, fraction: 0 });
+  setLoader(true, { label: `Loading ${scene.title.toLowerCase()}`, detail: `${formatMB(bytes)} of ${scene.volumes ? 'volumes' : 'meshes and textures'}`, fraction: 0 });
   state.viewer.downloads.onProgress = (received, total) => {
     setLoader(true, { detail: `${formatMB(received)} of ${formatMB(Math.max(total, bytes))}`, fraction: Math.min(1, received / Math.max(total, bytes, 1)) });
   };

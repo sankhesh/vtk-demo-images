@@ -40,7 +40,8 @@ from vtkmodules.vtkIOXML import vtkXMLPolyDataWriter
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-SCENES = ("environments", "helmet", "reconnection", "tooth", "teapot", "bonsai", "engine", "torso")
+SCENES = ("environments", "helmet", "reconnection", "tooth", "teapot", "bonsai", "engine", "torso",
+          "anatomy-volumes", "reconnection-volume")
 
 
 def sha256(path):
@@ -141,6 +142,7 @@ class Output:
         self.meshes = {}
         self.textures = {}
         self.environments = {}
+        self.volumes = {}
 
     def mesh(self, key, mesh, keep=("Normals",)):
         path = self.root / f"{key}.vtp"
@@ -166,6 +168,21 @@ class Output:
                             "bounds": [round(v, 4) for v in mesh.GetBounds()]}
         print(f"  {key}: {mesh.GetNumberOfPolys():,} triangles, {path.stat().st_size / 1e6:.2f} MB", flush=True)
         return self.meshes[key]
+
+    def volume(self, key, array, spacing, origin, **meta):
+        """Write a ZYX(C) array as gzip-compressed little-endian voxels in VTK point order."""
+        array = np.ascontiguousarray(array)
+        path = self.root / f"{key}.raw.gz"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(array.astype(array.dtype.newbyteorder("<")).tobytes(), 9, mtime=0))
+        components = array.shape[3] if array.ndim == 4 else 1
+        self.volumes[key] = {"file": f"{key}.raw.gz", "bytes": path.stat().st_size,
+                             "dimensions": list(array.shape[2::-1]), "components": components,
+                             "type": array.dtype.name, "spacing": [round(float(v), 6) for v in spacing],
+                             "origin": [round(float(v), 6) for v in origin], **meta}
+        print(f"  {key}: {'x'.join(map(str, array.shape[2::-1]))}x{components} {array.dtype.name}, "
+              f"{path.stat().st_size / 1e6:.2f} MB", flush=True)
+        return self.volumes[key]
 
     def environment(self, key, rgb, **meta):
         path = self.root / "env" / f"{key}.rgbe.gz"
@@ -540,6 +557,87 @@ def torso(out, data):
     return {"structures": stats, "materials": materials["structures"], "skin": skin["material"]}
 
 
+def block_mean(array, factor):
+    """Average factor³ blocks of a ZYX array, dropping the remainder at the far edges."""
+    z, y, x = (s // factor * factor for s in array.shape[:3])
+    a = np.asarray(array[:z, :y, :x], dtype=np.float32)
+    return a.reshape(z // factor, factor, y // factor, factor, x // factor, factor).mean(axis=(1, 3, 5))
+
+
+def block_majority(labels, factor, count):
+    """The most common label in each factor³ block of a ZYX label array."""
+    z, y, x = (s // factor * factor for s in labels.shape)
+    blocks = labels[:z, :y, :x].reshape(z // factor, factor, y // factor, factor, x // factor, factor)
+    votes = np.stack([(blocks == k).sum(axis=(1, 3, 5)) for k in range(count + 1)])
+    return votes.argmax(axis=0).astype(np.uint8)
+
+
+def bounding_box(mask, margin):
+    box = []
+    for axis in range(3):
+        hits = np.flatnonzero(mask.any(axis=tuple(a for a in range(3) if a != axis)))
+        box.append(slice(max(0, int(hits[0]) - margin), min(mask.shape[axis], int(hits[-1]) + margin + 1)))
+    return tuple(box)
+
+
+def box_blur(array):
+    """3³ mean, which turns a binary mask into a smooth occupancy for ray casting."""
+    padded = np.pad(array, 1, mode="edge")
+    out = np.zeros_like(array)
+    for dz, dy, dx in np.ndindex(3, 3, 3):
+        out += padded[dz:dz + array.shape[0], dy:dy + array.shape[1], dx:dx + array.shape[2]]
+    return out / 27
+
+
+def anatomy_volumes(out, data):
+    """CT of TotalSegmentator s0011 with its organ labels, and the heart and aorta on their own."""
+    presets = REPO / "demos/pbr-vtk10/presets"
+    anatomy = json.loads((presets / "anatomy.json").read_text())
+    structures = list(json.loads((presets / "tissue-materials.json").read_text())["structures"])
+    spacing, origin = np.array(anatomy["spacing_xyz"]), np.array(anatomy["origin_xyz"])
+    ct, orientation = canonical_ct(data, anatomy)
+    labels = np.zeros(ct.shape, dtype=np.uint8)
+    masks = {}
+    for index, name in enumerate(structures, start=1):
+        masks[name] = np.load(data / f"pbr-vtk10/prepared/{name}.npy") > 0
+        labels[masks[name]] = index
+    # 3 mm voxels keep the whole body under 3 MB; each value is the mean of a 2³ block, whose
+    # centre sits half an original voxel in from the block's first voxel.
+    factor = 2
+    hu = block_mean(ct, factor)
+    grid = block_majority(labels, factor, len(structures))
+    box = bounding_box(hu > -500, 2)
+    hu, grid = hu[box], grid[box]
+    coarse = spacing * factor
+    first = origin + spacing * (factor - 1) / 2 + np.array([s.start for s in box[::-1]]) * coarse
+    low, high = -1000.0, 2000.0
+    stored = np.rint(np.clip((hu - low) * 255 / (high - low), 0, 255)).astype(np.uint8)
+    out.volume("anatomy/ct", stored, coarse, first, rescale={"slope": (high - low) / 255, "intercept": low, "unit": "HU"})
+    out.volume("anatomy/labels", grid, coarse, first, labels={str(i): n for i, n in enumerate(structures, start=1)})
+    # The heart and aorta stay on the original 1.5 mm grid as separate volumes, each cropped to
+    # itself, for the scene that overlaps three volumes in one ray.
+    for name in ("heart", "aorta"):
+        crop = bounding_box(masks[name], 3)
+        occupancy = box_blur(masks[name][crop].astype(np.float32))
+        start = origin + np.array([s.start for s in crop[::-1]]) * spacing
+        out.volume(f"anatomy/{name}", np.rint(occupancy * 255).astype(np.uint8), spacing, start,
+                   rescale={"slope": 1 / 255, "intercept": 0, "unit": "occupancy"})
+    return {"orientation": orientation, "factor": factor, "window_hu": [low, high], "labels": structures}
+
+
+def reconnection_volume(out, data):
+    """The magnetic reconnection field averaged over 3³ blocks and stored on a log scale."""
+    scalars = np.load(data / "pbr-vtk10/prepared/magnetic-reconnection.npy", mmap_mode="r")
+    factor = 3
+    field = block_mean(scalars, factor)
+    low, high = float(np.percentile(field, 0.5)), float(field.max())
+    stored = np.rint(np.clip(255 * np.log(np.maximum(field, low) / low) / np.log(high / low), 0, 255)).astype(np.uint8)
+    # Same index coordinates as the isosurface scene, so the two share a camera.
+    out.volume("reconnection/field", stored, (factor,) * 3, ((factor - 1) / 2,) * 3,
+               rescale={"log": True, "low": low, "high": high})
+    return {"factor": factor, "log_range": [low, high], "isosurface_stored": 255 * math.log(1 / low) / math.log(high / low)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=os.environ.get("VTK_DEMO_DATA", "~/Data/SampleData/vtk-demos"))
@@ -555,7 +653,9 @@ def main():
     out.meshes = manifest.get("meshes", {})
     out.textures = manifest.get("textures", {})
     out.environments = manifest.get("environments", {})
+    out.volumes = manifest.get("volumes", {})
     details = manifest.get("scenes", {})
+    version = vtkVersion.GetVTKVersionFull()
     jobs = {
         "environments": lambda: environments(out, data),
         "helmet": lambda: helmet(out, data),
@@ -565,17 +665,21 @@ def main():
         "bonsai": lambda: scan(out, data, "bonsai", (256, 256, 256), (35, 100), (300_000, 260_000)),
         "engine": lambda: scan(out, data, "engine", (256, 256, 128), (60, 160), (260_000, 260_000)),
         "torso": lambda: torso(out, data),
+        "anatomy-volumes": lambda: anatomy_volumes(out, data),
+        "reconnection-volume": lambda: reconnection_volume(out, data),
     }
     for name in args.scenes:
         start = time.time()
         print(f"{name}", flush=True)
         result = jobs[name]()
         if result is not None:
-            details[name] = result
+            details[name] = {**result, "vtk": version}
         print(f"  done in {time.time() - start:.1f} s", flush=True)
-    manifest = {"generator": "site/live/prepare.py", "vtk": vtkVersion.GetVTKVersionFull(),
+    # A partial run keeps the version that made the rest; each scene records its own.
+    partial = set(args.scenes) != set(SCENES)
+    manifest = {"generator": "site/live/prepare.py", "vtk": manifest.get("vtk", version) if partial else version,
                 "meshes": dict(sorted(out.meshes.items())), "textures": dict(sorted(out.textures.items())),
-                "environments": out.environments, "scenes": details}
+                "environments": out.environments, "volumes": dict(sorted(out.volumes.items())), "scenes": details}
     manifest_path.write_text(json.dumps(manifest, indent=1) + "\n")
     total = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
     print(f"wrote {manifest_path} ({total / 1e6:.1f} MB total)")

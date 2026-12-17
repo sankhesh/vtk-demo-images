@@ -1,12 +1,22 @@
 import { fetchWithProgress } from './runtime.js';
 
+/** @typedef {import('@kitware/vtk-wasm').VtkNamespace} VtkNamespace */
+/** @typedef {import('@kitware/vtk-wasm').StandaloneSession} StandaloneSession */
+/** @typedef {(received: number, total: number) => void} ProgressCallback */
+
 export class Downloads {
+  /** @param {ProgressCallback} [onProgress] */
   constructor(onProgress) {
     this.onProgress = onProgress;
     this.items = new Map();
     this.cache = new Map();
   }
 
+  /**
+   * @param {string} url
+   * @param {number} [bytes] expected size, for progress before the response arrives
+   * @returns {Promise<Uint8Array<ArrayBuffer>>}
+   */
   get(url, bytes) {
     if (this.cache.has(url)) return this.cache.get(url);
     const item = { received: 0, total: bytes || 0 };
@@ -38,11 +48,17 @@ export class Downloads {
   }
 }
 
+/** @param {Uint8Array<ArrayBuffer>} bytes */
 export async function gunzip(bytes) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+/**
+ * @param {VtkNamespace} vtk
+ * @param {StandaloneSession} session
+ * @param {Uint8Array} bytes
+ */
 export function polyDataFromVTP(vtk, session, bytes) {
   const chars = vtk.vtkCharArray();
   chars.setNumberOfValues(bytes.length);
@@ -185,6 +201,14 @@ export function environmentToSRGB8(pixels, width, height, { conserveEnergy = fal
   return out;
 }
 
+/**
+ * @param {VtkNamespace} vtk
+ * @param {StandaloneSession} session
+ * @param {Uint8Array | Float32Array} pixels
+ * @param {number} width
+ * @param {number} height
+ * @param {number} components
+ */
 export function textureFromPixels(vtk, session, pixels, width, height, components, { srgb = false, mipmap = true } = {}) {
   const image = vtk.vtkImageData();
   image.setDimensions(width, height, 1);
@@ -198,6 +222,7 @@ export function textureFromPixels(vtk, session, pixels, width, height, component
   return { texture, image };
 }
 
+/** @param {Uint8Array<ArrayBuffer>} bytes */
 export async function decodeImage(bytes) {
   const blob = new Blob([bytes], { type: 'image/jpeg' });
   const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });

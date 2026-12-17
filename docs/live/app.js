@@ -1,15 +1,25 @@
 import { detectSupport, loadRuntime } from './runtime.js';
 import { Viewer } from './viewer.js';
 
-const $ = (selector, root = document) => root.querySelector(selector);
+/** @typedef {import('./config').Scene} Scene */
+/** @typedef {import('./config').Control} Control */
+
+/**
+ * The first element that matches, typed as the caller declares it (an HTMLElement by default).
+ * @template {Element} [T=HTMLElement]
+ * @param {string} selector
+ * @param {ParentNode} [root]
+ * @returns {T}
+ */
+const $ = (selector, root = document) => /** @type {T} */ (root.querySelector(selector));
 const base = new URL('./', document.baseURI);
 const liveBase = new URL('live/', base);
 
 const ui = {
   hero: $('#live'),
   stage: $('#stage'),
-  canvas: $('#vtk-canvas'),
-  poster: $('#poster'),
+  canvas: /** @type {HTMLCanvasElement} */ ($('#vtk-canvas')),
+  poster: /** @type {HTMLImageElement} */ ($('#poster')),
   rail: $('#rail'),
   panel: $('.panel'),
   controls: $('#controls'),
@@ -35,11 +45,16 @@ const ui = {
 };
 
 const state = {
+  /** @type {import('./config').Config} */
   config: null,
   manifest: null,
+  /** @type {Awaited<ReturnType<typeof detectSupport>>} */
   support: null,
+  /** @type {import('./runtime.js').Runtime} */
   context: null,
+  /** @type {Viewer} */
   viewer: null,
+  /** @type {import('./config').Scene} */
   scene: null,
   focused: false,
   fps: 0,
@@ -49,6 +64,14 @@ const state = {
 const formatMB = (bytes) => `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`;
 const formatCount = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)} M` : `${Math.round(n / 1e3)} k`);
 
+/**
+ * @param {boolean} visible
+ * @param {object} [options] what to change; labels left out keep their text
+ * @param {string} [options.label]
+ * @param {string} [options.detail]
+ * @param {number | null} [options.fraction] progress in [0, 1], or null for an indeterminate ring
+ * @param {{ label: string, onClick: () => void } | null} [options.action]
+ */
 function setLoader(visible, { label, detail, fraction = null, action = null } = {}) {
   ui.loader.hidden = !visible;
   if (!visible) return;
@@ -87,6 +110,10 @@ function updateStatus() {
   setStatus(context.backend === 'webgpu' ? 'live' : 'fallback', parts.join(' · '));
 }
 
+/**
+ * @param {Scene} scene
+ * @param {boolean} blurred
+ */
 function showPoster(scene, blurred) {
   const src = new URL(`posters/${scene.id}.jpg`, liveBase).href;
   if (ui.poster.dataset.scene !== scene.id) {
@@ -96,6 +123,7 @@ function showPoster(scene, blurred) {
   ui.hero.dataset.view = blurred ? 'loading' : 'poster';
 }
 
+/** @param {Scene} scene */
 function renderSceneCopy(scene) {
   ui.sceneKicker.textContent = scene.kicker;
   ui.sceneTitle.textContent = scene.title;
@@ -104,28 +132,34 @@ function renderSceneCopy(scene) {
   ui.sceneMeta.textContent = state.manifest ? `${sceneSize(scene)} · ${formatMB(countBytes(scene))} of scene data` : '';
 }
 
+/** @param {Scene} scene */
 function sceneMeshes(scene) {
   if (scene.parts) return state.manifest.scenes[scene.parts].parts.map((p) => p.mesh);
   return (scene.actors || []).map((a) => a.mesh);
 }
 
+/** @param {Scene} scene */
 function sceneVolumes(scene) {
   return [...new Set((scene.volumes || []).flatMap((v) => [v.volume, v.mask].filter(Boolean)))];
 }
 
+/** @param {Scene} scene */
 function countVoxels(scene) {
   return (scene.volumes || []).reduce((sum, v) => sum + state.manifest.volumes[v.volume].dimensions.reduce((a, b) => a * b, 1), 0);
 }
 
 // Volume scenes are described by their voxels, even when they also hold a surface.
+/** @param {Scene} scene */
 function sceneSize(scene) {
   return scene.volumes ? `${formatCount(countVoxels(scene))} voxels` : `${formatCount(countTriangles(scene))} triangles`;
 }
 
+/** @param {Scene} scene */
 function countTriangles(scene) {
   return sceneMeshes(scene).reduce((sum, mesh) => sum + (state.manifest.meshes[mesh]?.triangles || 0), 0);
 }
 
+/** @param {Scene} scene */
 function countBytes(scene) {
   let bytes = sceneMeshes(scene).reduce((sum, mesh) => sum + (state.manifest.meshes[mesh]?.bytes || 0), 0);
   for (const key of sceneVolumes(scene)) bytes += state.manifest.volumes[key].bytes;
@@ -153,7 +187,7 @@ function buildRail() {
 }
 
 function markRail(id) {
-  for (const card of ui.rail.children) {
+  for (const card of /** @type {HTMLCollectionOf<HTMLElement>} */ (ui.rail.children)) {
     const active = card.dataset.scene === id;
     card.classList.toggle('active', active);
     card.setAttribute('aria-current', active ? 'true' : 'false');
@@ -161,10 +195,15 @@ function markRail(id) {
   }
 }
 
+/**
+ * @param {Scene} scene
+ * @param {number} index
+ */
 function controlId(scene, index) {
   return `ctl-${scene.id}-${index}`;
 }
 
+/** @param {Scene} scene */
 function buildControls(scene) {
   ui.controls.replaceChildren();
   const webgpu = state.context?.backend !== 'webgl';
@@ -178,11 +217,12 @@ function buildControls(scene) {
     if (control.type === 'slider') {
       row.innerHTML = `<label for="${id}"><span></span><output for="${id}"></output></label><input id="${id}" type="range">`;
       $('span', row).textContent = label;
+      /** @type {HTMLInputElement} */
       const input = $('input', row);
       const output = $('output', row);
       Object.assign(input, { min: control.min, max: control.max, step: control.step, value: control.value });
       const paint = () => {
-        const t = (input.value - control.min) / (control.max - control.min);
+        const t = (Number(input.value) - control.min) / (control.max - control.min);
         input.style.setProperty('--fill', `${(t * 100).toFixed(1)}%`);
         output.textContent = Number(input.value).toFixed(2);
       };
@@ -195,6 +235,7 @@ function buildControls(scene) {
     } else if (control.type === 'toggle') {
       row.innerHTML = `<label class="switch" for="${id}"><span></span><input id="${id}" type="checkbox" role="switch"><i aria-hidden="true"></i></label>`;
       $('span', row).textContent = label;
+      /** @type {HTMLInputElement} */
       const input = $('input', row);
       input.checked = !!control.value;
       input.addEventListener('change', () => applyToggle(control, input.checked));
@@ -227,6 +268,10 @@ function buildControls(scene) {
   ui.backdrop.setAttribute('aria-pressed', String(!!scene.backdrop));
 }
 
+/**
+ * @param {Control} control
+ * @param {boolean} value
+ */
 function applyToggle(control, value) {
   const viewer = state.viewer;
   if (!viewer) return;
@@ -240,6 +285,10 @@ function applyToggle(control, value) {
   }
 }
 
+/**
+ * @param {Control} control
+ * @param {string | number} value
+ */
 function applySelect(control, value) {
   const viewer = state.viewer;
   if (!viewer) return;
@@ -266,6 +315,7 @@ function setSplit(enabled, initial = false) {
 }
 
 // Why the running VTK.wasm cannot draw a scene, or null when it can.
+/** @param {Scene} scene */
 function unsupported(scene) {
   if (!scene.volumes || !state.viewer) return null;
   if (!state.viewer.volumeSupport) return 'This VTK.wasm build has no WebGPU volume mapper, so the scene is shown as a still.';
@@ -466,7 +516,7 @@ function installInteraction() {
       state.focused = false;
       ui.hero.classList.remove('focused');
     }
-    if (event.target.closest?.('input, textarea, select, dialog')) return;
+    if (/** @type {Element} */ (event.target).closest?.('input, textarea, select, dialog')) return;
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     const rect = ui.hero.getBoundingClientRect();
     if (rect.bottom < window.innerHeight * 0.4) return;
@@ -530,19 +580,25 @@ function stopOrbit() {
 }
 
 function installLightbox() {
+  /** @type {HTMLDialogElement} */
   const dialog = $('#lightbox');
   if (!dialog) return;
   const figures = [...document.querySelectorAll('.gallery figure')];
+  /** @type {HTMLImageElement} */
   const image = $('img', dialog);
   const caption = $('.lightbox-caption', dialog);
+  /** @type {HTMLAnchorElement} */
   const link = $('.lightbox-full', dialog);
   let index = 0;
   const show = (i) => {
     index = (i + figures.length) % figures.length;
     const figure = figures[index];
+    /** @type {HTMLAnchorElement} */
     const anchor = $('a', figure);
-    image.src = $('img', figure).src;
-    image.alt = $('img', figure).alt;
+    /** @type {HTMLImageElement} */
+    const thumbnail = $('img', figure);
+    image.src = thumbnail.src;
+    image.alt = thumbnail.alt;
     caption.innerHTML = $('figcaption', figure).innerHTML;
     link.href = anchor.href;
     const full = new Image();

@@ -91,6 +91,12 @@ with zlib compression, JPEG material textures, RGBE environment maps and gzip-co
 volumes, plus `docs/live/data/manifest.json` with their sizes, triangle counts and grids. `site/live/scenes.json`
 holds the captions, cameras, materials and controls.
 
+The viewer is plain JavaScript with JSDoc types, so the site needs no build step. To type check
+it with TypeScript, run `npm install` once and then `npm run check`. The check generates
+declarations for the vendored VTK.wasm bundle with `vtk-wasm gen-types`, so VTK calls are checked
+against the build the page loads. `site/live/config.d.ts` describes `scenes.json`, and
+`site/live/vtk-overloads.d.ts` adds the VTK overloads the generator leaves out.
+
 ## Data
 
 The inputs are not stored in this repository. They total about 6.7 GB, the largest single

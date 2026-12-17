@@ -1,0 +1,15 @@
+{
+  "name": "vtk-demo-images",
+  "private": true,
+  "description": "Type checking for the live viewer. The site itself has no build step.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "types": "node site/live/types.mjs",
+    "check": "npm run types && tsc -p site/live"
+  },
+  "devDependencies": {
+    "@kitware/vtk-wasm": "3.0.6",
+    "typescript": "7.0.2"
+  }
+}

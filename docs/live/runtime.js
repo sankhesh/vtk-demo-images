@@ -13,6 +13,7 @@ export async function detectSupport() {
       if (adapter) {
         support.webgpu = true;
         support.float32Filterable = adapter.features.has('float32-filterable');
+        /** @type {Partial<GPUAdapterInfo>} */
         const info = adapter.info || {};
         support.adapter = [info.vendor, info.architecture, info.description].filter(Boolean).join(' ').trim() || null;
       }
@@ -92,6 +93,18 @@ export async function fetchWithProgress(url, expectedBytes, onProgress) {
   return bytes;
 }
 
+/** @typedef {Awaited<ReturnType<typeof loadRuntime>>} Runtime */
+/** @typedef {(stage: 'download' | 'compile', received?: number, total?: number, cached?: boolean) => void} StageCallback */
+
+/**
+ * Downloads (or takes from Cache Storage) the VTK.wasm bundle and starts a session on it.
+ * @param {object} options
+ * @param {string} options.loader URL of the `@kitware/vtk-wasm` ES module, relative to the page
+ * @param {string} options.bundle URL of the VTK.wasm bundle, relative to the page
+ * @param {number} options.bundleBytes
+ * @param {'webgpu' | 'webgl'} options.backend
+ * @param {StageCallback} [options.onStage]
+ */
 export async function loadRuntime({ loader, bundle, bundleBytes, backend, onStage }) {
   const absolute = new URL(bundle, document.baseURI).href;
   let bytes = null;
@@ -104,6 +117,7 @@ export async function loadRuntime({ loader, bundle, bundleBytes, backend, onStag
     storeResponse(absolute, bytes);
   }
   onStage?.('compile');
+  /** @type {typeof import('@kitware/vtk-wasm')} */
   const { loadAsync } = await import(new URL(loader, document.baseURI).href);
   const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/gzip' }));
   const quiet = (text) => {
@@ -118,7 +132,8 @@ export async function loadRuntime({ loader, bundle, bundleBytes, backend, onStag
       printErr: quiet,
     });
     const session = runtime.createStandaloneSession();
-    const version = session.wasmModule.getVTKVersion?.() || null;
+    const wasmModule = /** @type {{ getVTKVersion?: () => string }} */ (session.wasmModule);
+    const version = wasmModule.getVTKVersion?.() || null;
     return { runtime, session, vtk: session.vtk, version, backend };
   } finally {
     URL.revokeObjectURL(blobUrl);

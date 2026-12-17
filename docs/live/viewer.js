@@ -1,10 +1,35 @@
 import { decodeImage, decodeRGBE, Downloads, environmentToSRGB8, halveRGBA, polyDataFromVTP, textureFromPixels } from './assets.js';
 import { imageFromVolume, VolumeProp } from './volumes.js';
 
+/** @typedef {import('./config').Vec3} Vec3 */
+/** @typedef {import('./config').Scene} Scene */
+/** @typedef {import('@kitware/vtk-wasm').VtkNamespace} VtkNamespace */
+/** @typedef {import('./config').Actor} ActorDef */
+/** @typedef {import('./config').Material} Material */
+/** @typedef {import('./config').Control} Control */
+/** @typedef {import('@kitware/vtk-wasm').vtkObject} vtkObject */
+/** @typedef {import('@kitware/vtk-wasm').vtkRenderer} vtkRenderer */
+/** @typedef {import('@kitware/vtk-wasm').vtkCamera} vtkCamera */
+/** @typedef {import('@kitware/vtk-wasm').vtkActor} vtkActor */
+/** @typedef {import('@kitware/vtk-wasm').vtkLight} vtkLight */
+/** @typedef {import('@kitware/vtk-wasm').vtkSkybox} vtkSkybox */
+/** @typedef {import('@kitware/vtk-wasm').vtkTexture} vtkTexture */
+/** @typedef {{ baseColor?: vtkTexture, orm?: vtkTexture, normal?: vtkTexture }} Textures */
+/** @typedef {{ actor: vtkActor, def: ActorDef, textures: Textures }} ActorEntry */
+// VTK's object factory hands out backend classes: in a WebGPU window, the renderer is a
+// vtkWebGPURenderer and the volume mapper is usually VTK's WebGPU one; in WebGL 2 the window is a
+// vtkWebAssemblyOpenGLRenderWindow. The code casts to these where it relies on them, through
+// unknown where the generated interfaces of a class and its subclass do not overlap.
+/** @typedef {import('@kitware/vtk-wasm').vtkWebGPURenderer} vtkWebGPURenderer */
+/** @typedef {import('@kitware/vtk-wasm').vtkWebGPUVolumeRayCastMapper} vtkWebGPUVolumeRayCastMapper */
+/** @typedef {import('@kitware/vtk-wasm').vtkWebAssemblyOpenGLRenderWindow} vtkWebAssemblyOpenGLRenderWindow */
+/** @typedef {import('@kitware/vtk-wasm').vtkInteractorStyleSwitch} vtkInteractorStyleSwitch */
+
 // Asks the volume mapper the object factory hands out for a method only VTK's WebGPU mapper has.
 // Constructing the WebGPU class by name would answer too, but logs errors where it is missing.
+/** @param {VtkNamespace} vtk */
 function hasWebGPUVolumeMapper(vtk) {
-  const mapper = vtk.vtkGPUVolumeRayCastMapper();
+  const mapper = /** @type {Partial<vtkWebGPUVolumeRayCastMapper>} */ (/** @type {unknown} */ (vtk.vtkGPUVolumeRayCastMapper()));
   try {
     return typeof mapper.getAdaptiveSampling === 'function';
   } catch {
@@ -22,14 +47,29 @@ const SCALAR_SETTERS = [
   ['ambient', 'setAmbient'], ['diffuse', 'setDiffuse'], ['specular', 'setSpecular'],
   ['specularPower', 'setSpecularPower'], ['normalScale', 'setNormalScale'],
 ];
+/** @type {Record<string, { type: 'camera' | 'scene', lights: [position: Vec3, color: Vec3, intensity: number][] }>} */
 const LIGHT_RIGS = {
   pbr: { type: 'scene', lights: [[[1, 2, 3], [1, 0.95, 0.88], 0.9], [[-2, 0.7, 1], [0.65, 0.78, 1], 0.4]] },
   scan: { type: 'camera', lights: [[[-0.6, 0.8, 1], [1, 1, 1], 0.85], [[0.8, 0.1, 0.6], [1, 1, 1], 0.45], [[0.2, -0.6, -1], [1, 1, 1], 0.3]] },
   none: { type: 'scene', lights: [] },
 };
+/** @type {Record<'bottom' | 'top', Vec3>} */
 const BACKGROUND = { bottom: [0.018, 0.022, 0.03], top: [0.075, 0.09, 0.12] };
+/** @type {Record<'x' | 'y' | 'z', Vec3>} */
+const AXES = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
 
 export class Viewer {
+  /**
+   * @param {object} options
+   * @param {import('./runtime.js').Runtime} options.context
+   * @param {HTMLCanvasElement} options.canvas
+   * @param {any} options.manifest the contents of docs/live/data/manifest.json
+   * @param {Record<string, any>} options.environments the environments in scenes.json
+   * @param {URL} options.base the URL that data paths are relative to
+   * @param {boolean} [options.floatTextures] whether the GPU can filter 32-bit float textures
+   * @param {(stats: { fps: number }) => void} [options.onFrame]
+   * @param {import('./assets.js').ProgressCallback} [options.onProgress]
+   */
   constructor({ context, canvas, manifest, environments, base, floatTextures = true, onFrame, onProgress }) {
     this.vtk = context.vtk;
     this.session = context.session;
@@ -41,12 +81,20 @@ export class Viewer {
     this.base = base;
     this.onFrame = onFrame;
     this.downloads = new Downloads(onProgress);
+    /** @type {Map<string, Promise<vtkTexture>>} */
     this.environmentCache = new Map();
+    /** @type {Map<string, Promise<vtkTexture>>} */
     this.textureCache = new Map();
+    /** @type {vtkObject[]} VTK objects the scene owns, deleted with it */
     this.objects = [];
+    /** @type {Map<string, ActorEntry>} */
     this.actors = new Map();
+    /** @type {Map<string, VolumeProp>} */
     this.volumes = new Map();
+    /** @type {vtkLight[]} */
     this.lights = [];
+    /** @type {vtkSkybox | null} */
+    this.skybox = null;
     this.dirty = false;
     this.frameRequested = false;
     this.rendering = null;
@@ -55,6 +103,7 @@ export class Viewer {
     this.framing = { offset: [0, 0], fit: 1 };
     this.syncing = false;
     this.loadToken = 0;
+    /** @type {Scene | null} */
     this.scene = null;
     this.state = {};
   }
@@ -80,14 +129,14 @@ export class Viewer {
       hardware.setCanvasSelector(selector);
       this.renderWindow.setHardwareWindow(hardware);
     } else {
-      this.renderWindow.setCanvasSelector(selector);
+      /** @type {vtkWebAssemblyOpenGLRenderWindow} */ (this.renderWindow).setCanvasSelector(selector);
     }
     this.main = this.makeRenderer();
     this.renderWindow.addRenderer(this.main);
     this.interactor = vtk.vtkWebAssemblyRenderWindowInteractor();
     this.interactor.setCanvasSelector(selector);
     this.interactor.setRenderWindow(this.renderWindow);
-    this.interactor.getInteractorStyle().setCurrentStyleToTrackballCamera();
+    /** @type {vtkInteractorStyleSwitch} */ (this.interactor.getInteractorStyle()).setCurrentStyleToTrackballCamera();
     const frames = [];
     this.renderWindow.$observe('EndEvent', () => {
       const now = performance.now();
@@ -120,6 +169,7 @@ export class Viewer {
     return renderer;
   }
 
+  /** @param {vtkCamera} camera */
   observeCamera(camera) {
     camera.$observe('ModifiedEvent', () => {
       if (this.syncing || !this.split.enabled) return;
@@ -128,14 +178,19 @@ export class Viewer {
     });
   }
 
+  // The generated types return VTK's fixed-size arrays as number[], hence the casts.
+  /**
+   * @param {vtkCamera} from
+   * @param {vtkCamera} to
+   */
   copyCamera(from, to) {
     this.syncing = true;
     try {
-      to.setPosition(...from.getPosition());
-      to.setFocalPoint(...from.getFocalPoint());
-      to.setViewUp(...from.getViewUp());
+      to.setPosition(.../** @type {Vec3} */ (from.getPosition()));
+      to.setFocalPoint(.../** @type {Vec3} */ (from.getFocalPoint()));
+      to.setViewUp(.../** @type {Vec3} */ (from.getViewUp()));
       to.setViewAngle(from.getViewAngle());
-      to.setClippingRange(...from.getClippingRange());
+      to.setClippingRange(.../** @type {[number, number]} */ (from.getClippingRange()));
     } finally {
       this.syncing = false;
     }
@@ -247,6 +302,7 @@ export class Viewer {
     return promise;
   }
 
+  /** @param {Scene} scene */
   sceneActors(scene) {
     if (scene.parts) {
       return this.manifest.scenes[scene.parts].parts.map((part) => ({
@@ -281,6 +337,7 @@ export class Viewer {
     });
   }
 
+  /** @param {Scene} scene */
   async loadScene(scene) {
     const token = ++this.loadToken;
     this.downloads.reset();
@@ -343,6 +400,11 @@ export class Viewer {
     return true;
   }
 
+  /**
+   * @param {ActorDef} def
+   * @param {Uint8Array} bytes a VTK XML PolyData file
+   * @param {Textures} textures
+   */
   buildActor(def, bytes, textures) {
     const { vtk } = this;
     const { reader, chars } = polyDataFromVTP(vtk, this.session, bytes);
@@ -372,6 +434,10 @@ export class Viewer {
     return actor;
   }
 
+  /**
+   * @param {vtkActor} actor
+   * @param {Partial<Material>} material
+   */
   applyMaterial(actor, material) {
     const property = actor.getProperty();
     property.setInterpolation(INTERPOLATION[material.interpolation || 'pbr']);
@@ -423,8 +489,8 @@ export class Viewer {
     for (const renderer of this.renderers) {
       if (useIBL) {
         renderer.setEnvironmentTexture(this.environmentTextureObject, false);
-        renderer.setEnvironmentUp(...(scene.environmentUp || [0, 1, 0]));
-        renderer.setEnvironmentRight(...(scene.environmentRight || [1, 0, 0]));
+        renderer.setEnvironmentUp(...(scene.environmentUp || AXES.y));
+        renderer.setEnvironmentRight(...(scene.environmentRight || AXES.x));
         renderer.useImageBasedLightingOn();
         renderer.useSphericalHarmonicsOn();
       } else {
@@ -452,8 +518,9 @@ export class Viewer {
 
   applyTransparency() {
     if (this.webgpu) {
-      this.main.setUseDeepFramebufferTransparency(this.split.enabled ? false : this.state.deepFramebuffer);
-      if (this.split.enabled) this.compare.setUseDeepFramebufferTransparency(true);
+      const [main, compare] = /** @type {vtkWebGPURenderer[]} */ ([this.main, this.compare]);
+      main.setUseDeepFramebufferTransparency(this.split.enabled ? false : this.state.deepFramebuffer);
+      if (this.split.enabled) compare.setUseDeepFramebufferTransparency(true);
     } else {
       // WebGL 2 has no built-in depth peeling in VTK, so the fallback uses weighted OIT.
       this.main.setUseOIT(this.split.enabled ? false : this.state.deepFramebuffer);
@@ -542,8 +609,8 @@ export class Viewer {
     camera.setWindowCenter(0, 0);
     if (this.skybox) this.main.removeActor(this.skybox);
     camera.setFocalPoint(0, 0, 0);
-    camera.setPosition(...(settings.direction || [0, 0, 1]));
-    camera.setViewUp(...(settings.up || [0, 1, 0]));
+    camera.setPosition(...(settings.direction || AXES.z));
+    camera.setViewUp(...(settings.up || AXES.y));
     camera.setViewAngle(settings.viewAngle || 30);
     this.main.resetCamera();
     camera.zoom((settings.zoom || 1) * this.framing.fit);
@@ -554,11 +621,20 @@ export class Viewer {
     this.requestRender();
   }
 
+  /**
+   * @param {string[] | '*' | undefined} ids
+   * @param {(entry: ActorEntry) => void} callback
+   */
   forEachActor(ids, callback) {
     const list = ids === '*' || !ids ? [...this.actors.values()] : ids.map((id) => this.actors.get(id)).filter(Boolean);
     for (const entry of list) callback(entry);
   }
 
+  /**
+   * @param {string[] | '*'} ids
+   * @param {keyof Material} key
+   * @param {number} value
+   */
   setMaterial(ids, key, value) {
     const setter = SCALAR_SETTERS.find(([name]) => name === key)?.[1];
     if (!setter) throw new Error(`Unknown material property ${key}`);
@@ -571,6 +647,11 @@ export class Viewer {
     this.requestRender();
   }
 
+  /**
+   * @param {string[] | '*'} ids
+   * @param {boolean} enabled
+   * @param {Partial<Material>} [material]
+   */
   setScalars(ids, enabled, material) {
     this.forEachActor(ids, ({ actor, def }) => {
       const mapper = actor.getMapper();
@@ -598,23 +679,30 @@ export class Viewer {
     this.requestRender();
   }
 
+  /**
+   * @param {Control} control
+   * @param {number | boolean} value
+   */
   setVolumeControl(control, value) {
     const props = (control.volumes || [...this.volumes.keys()]).map((id) => this.volumes.get(id)).filter(Boolean);
+    // Sliders pass numbers and toggles booleans.
+    const number = Number(value);
+    const on = Boolean(value);
     for (const prop of props) {
       switch (control.bind) {
-        case 'opacityScale': prop.setOpacityAdjust({ scale: value }); break;
-        case 'opacityShift': prop.setOpacityAdjust({ shift: value }); break;
-        case 'maskBlend': prop.mapper.setMaskBlendFactor(value); break;
-        case 'clip': prop.setClip(value); break;
-        case 'sampling': prop.setSampling(value); break;
-        case 'shade': prop.property.setShade(value ? 1 : 0); break;
-        case 'transfer2D': prop.set2D(value); break;
-        case 'tableCenter': prop.updateTable({ center: value }); break;
-        case 'tableCutoff': prop.updateTable({ cutoff: value }); break;
+        case 'opacityScale': prop.setOpacityAdjust({ scale: number }); break;
+        case 'opacityShift': prop.setOpacityAdjust({ shift: number }); break;
+        case 'maskBlend': prop.mapper.setMaskBlendFactor(number); break;
+        case 'clip': prop.setClip(number); break;
+        case 'sampling': prop.setSampling(on); break;
+        case 'shade': prop.property.setShade(on ? 1 : 0); break;
+        case 'transfer2D': prop.set2D(on); break;
+        case 'tableCenter': prop.updateTable({ center: number }); break;
+        case 'tableCutoff': prop.updateTable({ cutoff: number }); break;
         default: break;
       }
     }
-    if (control.bind === 'order') this.setVolumeOrder(value);
+    if (control.bind === 'order') this.setVolumeOrder(on);
     this.requestRender();
   }
 
@@ -654,7 +742,8 @@ export class Viewer {
 
   setDebugView(mode) {
     if (!this.webgpu) return;
-    for (const renderer of [this.main, this.compare].filter(Boolean)) renderer.setPBRDebugView(Number(mode));
+    const renderers = /** @type {vtkWebGPURenderer[]} */ ([this.main, this.compare].filter(Boolean));
+    for (const renderer of renderers) renderer.setPBRDebugView(Number(mode));
     this.requestRender();
   }
 
@@ -662,7 +751,7 @@ export class Viewer {
     this.state.shading = mode;
     for (const { actor, def } of this.actors.values()) {
       const material = mode === 'phong'
-        ? { ...def.material, interpolation: 'phong', ...(this.scene.phong || {}) }
+        ? { ...def.material, interpolation: /** @type {const} */ ('phong'), ...(this.scene.phong || {}) }
         : { ...def.material, ...(mode === 'pbr' ? this.scene.pbr || {} : {}) };
       this.applyMaterial(actor, material);
     }

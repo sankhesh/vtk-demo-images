@@ -1,15 +1,48 @@
 import { gunzip } from './assets.js';
 
+/** @typedef {import('@kitware/vtk-wasm').VtkNamespace} VtkNamespace */
+/** @typedef {import('@kitware/vtk-wasm').StandaloneSession} StandaloneSession */
+/** @typedef {import('@kitware/vtk-wasm').vtkImageData} vtkImageData */
+/** @typedef {import('@kitware/vtk-wasm').vtkColorTransferFunction} vtkColorTransferFunction */
+/** @typedef {import('@kitware/vtk-wasm').vtkPiecewiseFunction} vtkPiecewiseFunction */
+/** @typedef {import('./config').Transfer2D} Transfer2D */
+/** @typedef {{ shift?: number, scale?: number }} OpacityAdjust */
+/** @typedef {import('@kitware/vtk-wasm').vtkWebGPUVolumeRayCastMapper} vtkWebGPUVolumeRayCastMapper */
+
+/**
+ * A volume in docs/live/data/manifest.json, written by prepare.py.
+ * @typedef {object} VolumeInfo
+ * @property {string} file gzip-compressed little-endian voxels in VTK point order
+ * @property {number} bytes
+ * @property {[number, number, number]} dimensions
+ * @property {number} components
+ * @property {keyof typeof TYPED} type
+ * @property {[number, number, number]} spacing
+ * @property {[number, number, number]} origin
+ * @property {{ slope?: number, intercept?: number, unit?: string, log?: boolean, low?: number, high?: number }} [rescale]
+ * @property {Record<string, string>} [labels] structure names by label value, for a label map
+ */
+
 const TYPED = { uint8: Uint8Array, int8: Int8Array, uint16: Uint16Array, int16: Int16Array, float32: Float32Array };
 const TABLE_SIZE = 256;
 
 // Transfer function points in scenes.json are in the volume's own units (HU for the CT), and the
 // voxels are stored with a linear rescale; a log-scaled volume is described in stored units.
+/**
+ * @param {VolumeInfo} info
+ * @param {number} value
+ */
 function stored(info, value) {
   const r = info.rescale;
   return !r || r.log ? value : (value - r.intercept) / r.slope;
 }
 
+/**
+ * @param {VtkNamespace} vtk
+ * @param {StandaloneSession} session
+ * @param {VolumeInfo} info
+ * @param {Uint8Array<ArrayBuffer>} bytes
+ */
 export async function imageFromVolume(vtk, session, info, bytes) {
   const raw = await gunzip(bytes);
   const Type = TYPED[info.type];
@@ -25,11 +58,22 @@ export async function imageFromVolume(vtk, session, info, bytes) {
   return image;
 }
 
+/**
+ * @param {vtkColorTransferFunction} fn
+ * @param {VolumeInfo} info
+ * @param {number[][]} points [value, r, g, b]
+ */
 function fillColor(fn, info, points) {
   fn.removeAllPoints();
   for (const [x, r, g, b] of points) fn.addRGBPoint(stored(info, x), r, g, b);
 }
 
+/**
+ * @param {vtkPiecewiseFunction} fn
+ * @param {VolumeInfo} info
+ * @param {[number, number][]} points
+ * @param {OpacityAdjust} [adjust]
+ */
 function fillOpacity(fn, info, points, { shift = 0, scale = 1 } = {}) {
   fn.removeAllPoints();
   for (const [x, a] of points) fn.addPoint(stored(info, x + shift), Math.min(1, a * scale));
@@ -40,6 +84,10 @@ function fillOpacity(fn, info, points, { shift = 0, scale = 1 } = {}) {
 // `cutoff` on the gradient axis is removed: the steep skin where a structure meets the empty
 // background crosses every scalar value on its way, so a one-dimensional function cannot tell it
 // from the inside, but its gradient can. A cutoff of 1 leaves the function one-dimensional.
+/**
+ * @param {Float32Array} values RGBA, TABLE_SIZE² of them
+ * @param {Transfer2D} table
+ */
 function fillTable(values, { center, width, peak, haze = 0, hazeRange = [0, 1], cutoff = 1, colors }) {
   const step = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   for (let y = 0; y < TABLE_SIZE; y += 1) {
@@ -59,6 +107,10 @@ function fillTable(values, { center, width, peak, haze = 0, hazeRange = [0, 1], 
   }
 }
 
+/**
+ * @param {number[][]} colors [t, r, g, b] in increasing t
+ * @param {number} t
+ */
 function ramp(colors, t) {
   let i = 0;
   while (i < colors.length - 2 && t > colors[i + 1][0]) i += 1;
@@ -69,6 +121,18 @@ function ramp(colors, t) {
 }
 
 export class VolumeProp {
+  /**
+   * @param {object} options
+   * @param {VtkNamespace} options.vtk
+   * @param {StandaloneSession} options.session
+   * @param {boolean} options.webgpu
+   * @param {import('./config').VolumeDef} options.def
+   * @param {VolumeInfo} options.info
+   * @param {vtkImageData} options.image
+   * @param {vtkImageData | null} options.mask
+   * @param {VolumeInfo | null} options.maskInfo
+   * @param {Record<string, number[]>} options.labelPresets
+   */
   constructor({ vtk, session, webgpu, def, info, image, mask, maskInfo, labelPresets }) {
     this.vtk = vtk;
     this.session = session;
@@ -120,11 +184,21 @@ export class VolumeProp {
     this.volume.setProperty(this.property);
   }
 
+  /**
+   * @template {import('@kitware/vtk-wasm').vtkObject} T
+   * @param {T} object
+   * @returns {T}
+   */
   track(object) {
     this.objects.push(object);
     return object;
   }
 
+  /**
+   * @param {vtkImageData} mask
+   * @param {VolumeInfo} maskInfo
+   * @param {Record<string, number[]>} presets colors by structure name
+   */
   applyLabels(mask, maskInfo, presets) {
     this.mapper.setMaskInput(mask);
     this.mapper.setMaskTypeToLabelMap();
@@ -146,6 +220,7 @@ export class VolumeProp {
   }
 
   // The bounds of the volume along the clip normal, so a slider in [0, 1] sweeps the whole of it.
+  /** @param {number} value */
   setClip(value) {
     const b = this.image.getBounds();
     const n = this.def.clip.normal;
@@ -157,20 +232,25 @@ export class VolumeProp {
   }
 
   // Labelled voxels take their opacity from their label, so a threshold moves those functions too.
+  /** @param {OpacityAdjust} adjust */
   setOpacityAdjust(adjust) {
     Object.assign(this.adjust, adjust);
     fillOpacity(this.opacity, this.info, this.def.property.opacity, this.adjust);
     for (const [fn, points] of this.labelOpacities || []) fillOpacity(fn, this.info, points, this.adjust);
   }
 
+  /** @param {boolean} enabled */
   setSampling(enabled) {
     if (!this.webgpu) return;
     // Adaptive steps and empty-space skipping are the WebGPU mapper's defaults for composite
     // rendering; turning them off samples every ray at the base step.
-    this.mapper.setAdaptiveSampling(enabled);
-    this.mapper.setEmptySpaceSkipping(enabled);
+    // The object factory makes VTK's WebGPU mapper in a WebGPU window.
+    const mapper = /** @type {vtkWebGPUVolumeRayCastMapper} */ (/** @type {unknown} */ (this.mapper));
+    mapper.setAdaptiveSampling(enabled);
+    mapper.setEmptySpaceSkipping(enabled);
   }
 
+  /** @param {boolean} enabled */
   set2D(enabled) {
     this.property.setTransferFunctionMode(enabled ? 1 : 0);
     if (enabled) this.property.setTransferFunction2D(this.tableImage);
@@ -178,6 +258,7 @@ export class VolumeProp {
 
   // Writes the table in place: a view of the array is taken each time because it is invalidated
   // when the WebAssembly memory grows.
+  /** @param {Partial<Transfer2D>} [changes] */
   updateTable(changes = {}) {
     Object.assign(this.table2D, changes);
     fillTable(this.session.typedArrayInterface.toJSTypedArray(this.tableArray), this.table2D);

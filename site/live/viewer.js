@@ -128,6 +128,19 @@ export class Viewer {
     this.scheduleFrame();
   }
 
+  // Turns the camera by a mouse drag in CSS pixels. VTK's trackball style divides horizontal
+  // motion by the window width and vertical motion by its height, so on this full-width canvas a
+  // drag across a tall model barely turned it; this applies the vertical rate to both axes.
+  rotate(dx, dy) {
+    const degreesPerPixel = 200 / Math.max(1, this.canvas.clientHeight);
+    const camera = this.mainCamera;
+    camera.azimuth(-dx * degreesPerPixel);
+    camera.elevation(dy * degreesPerPixel);
+    camera.orthogonalizeViewUp();
+    for (const renderer of this.renderers) renderer.resetCameraClippingRange();
+    this.requestRender();
+  }
+
   scheduleFrame() {
     if (this.frameRequested) return;
     this.frameRequested = true;
@@ -272,6 +285,8 @@ export class Viewer {
     this.clearScene();
     this.scene = scene;
     this.state = { environment, backdrop: !!scene.backdrop, deepFramebuffer: !!scene.deepFramebuffer, shading: 'default', overrides: {} };
+    // The debug view is a renderer setting, so it would otherwise outlive the scene that set it.
+    this.setDebugView(0);
     for (let i = 0; i < actors.length; i += 1) {
       const actor = this.buildActor(actors[i], meshBytes[i], textures[i]);
       this.actors.set(actors[i].id, { actor, def: actors[i], textures: textures[i] });

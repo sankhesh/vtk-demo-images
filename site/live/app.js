@@ -399,6 +399,31 @@ function installInteraction() {
   }, { capture: true });
   window.addEventListener('pointerup', () => state.viewer?.setInteracting(false));
   window.addEventListener('pointercancel', () => state.viewer?.setInteracting(false));
+  // Plain left-button drags rotate here rather than in VTK's trackball style, which scales
+  // horizontal motion by the full canvas width and only hears mousemove over the canvas itself,
+  // so drags crossing the captions or the panel stalled. Cancelling pointerdown suppresses the
+  // mouse events VTK listens for; pans, spins, zooms and touch still go to VTK.
+  let drag = null;
+  ui.canvas.addEventListener('pointerdown', (event) => {
+    if (!state.viewer || event.pointerType === 'touch' || event.button !== 0) return;
+    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    ui.canvas.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  ui.canvas.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (dx || dy) state.viewer.rotate(dx, dy);
+  });
+  const endDrag = (event) => {
+    if (drag?.id === event.pointerId) drag = null;
+  };
+  ui.canvas.addEventListener('pointerup', endDrag);
+  ui.canvas.addEventListener('pointercancel', endDrag);
   ui.hero.addEventListener('pointerleave', () => {
     state.focused = false;
     ui.hero.classList.remove('focused');

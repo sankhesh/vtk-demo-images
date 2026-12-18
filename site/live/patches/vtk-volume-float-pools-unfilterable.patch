@@ -1,0 +1,89 @@
+diff --git a/Rendering/VolumeWebGPU/Private/vtkWebGPUVolumeRayCastCoordinatorInternals.cxx b/Rendering/VolumeWebGPU/Private/vtkWebGPUVolumeRayCastCoordinatorInternals.cxx
+index 28b6b3efff..f2b7d956f1 100644
+--- a/Rendering/VolumeWebGPU/Private/vtkWebGPUVolumeRayCastCoordinatorInternals.cxx
++++ b/Rendering/VolumeWebGPU/Private/vtkWebGPUVolumeRayCastCoordinatorInternals.cxx
+@@ -2462,6 +2462,13 @@ void vtkWebGPUVolumeRayCastCoordinator::vtkInternals::UpdateBindGroup(vtkWebGPUR
+       entries[i].texture.sampleType = WGPUTextureSampleType_Float;
+       entries[i].texture.viewDimension = WGPUTextureViewDimension_3D;
+     }
++    // A device without float32-filterable can only bind the float pools unfiltered, and the
++    // shader interpolates between their texels itself.
++    if (!window->GetWGPUConfiguration()->HasFeature(WGPUFeatureName_Float32Filterable))
++    {
++      entries[9].texture.sampleType = WGPUTextureSampleType_UnfilterableFloat;
++      entries[12].texture.sampleType = WGPUTextureSampleType_UnfilterableFloat;
++    }
+ 
+     // What is hidden is read a voxel at a time, never filtered.
+     entries[13].binding = 13;
+@@ -2610,6 +2617,12 @@ void vtkWebGPUVolumeRayCastCoordinator::vtkInternals::EnsurePipeline(vtkWebGPURe
+       "    select(seen_coord, id_coord, id_found), id_found || seen_any);";
+   vtkWebGPUVolumeReplace(source, "//VTK::FragmentOutput::SecondDef", secondDef);
+   vtkWebGPUVolumeReplace(source, "//VTK::FragmentOutput::SecondWrite", secondWrite);
++  // The two ways of reading a float pool cannot share a shader: a filtering sampler may not be
++  // used with a texture that is bound unfiltered, even in a branch that is never taken.
++  vtkWebGPUVolumeReplace(source, "//VTK::Pool::FloatFetch",
++    window->GetWGPUConfiguration()->HasFeature(WGPUFeatureName_Float32Filterable)
++      ? "  return textureSampleLevel(pool, transfer_function_sampler, uv, 0.0);"
++      : "  return loadFiltered(pool, uv);");
+   source = window->PreprocessShaderSource(source);
+ 
+   WGPUShaderSourceWGSL wgsl = WGPU_SHADER_SOURCE_WGSL_INIT;
+diff --git a/Rendering/VolumeWebGPU/wgsl/VolumeRayCast.wgsl b/Rendering/VolumeWebGPU/wgsl/VolumeRayCast.wgsl
+index 9e7aeba5bc..e860236f12 100644
+--- a/Rendering/VolumeWebGPU/wgsl/VolumeRayCast.wgsl
++++ b/Rendering/VolumeWebGPU/wgsl/VolumeRayCast.wgsl
+@@ -331,15 +331,41 @@ fn slotOrigin(slot: u32) -> vec3<i32> {
+   return vec3<i32>(cell) * i32(globals.pool_slot_size);
+ }
+ 
+-// One filtered fetch from whichever pool the volume's bricks live in. VTK requires
+-// Float32Filterable, so every pool format filters in hardware.
++// What a clamping linear filter returns, put together from the eight texels around the sample.
++// A device without float32-filterable can only read a float pool a texel at a time.
++fn loadFiltered(pool: texture_3d<f32>, uv: vec3<f32>) -> vec4<f32> {
++  let last = vec3<i32>(textureDimensions(pool)) - vec3<i32>(1);
++  let texel = uv * vec3<f32>(textureDimensions(pool)) - vec3<f32>(0.5);
++  let weight = fract(texel);
++  let low = clamp(vec3<i32>(floor(texel)), vec3<i32>(0), last);
++  let high = clamp(vec3<i32>(floor(texel)) + vec3<i32>(1), vec3<i32>(0), last);
++  let front = mix(
++    mix(textureLoad(pool, vec3<i32>(low.x, low.y, low.z), 0),
++        textureLoad(pool, vec3<i32>(high.x, low.y, low.z), 0), weight.x),
++    mix(textureLoad(pool, vec3<i32>(low.x, high.y, low.z), 0),
++        textureLoad(pool, vec3<i32>(high.x, high.y, low.z), 0), weight.x), weight.y);
++  let back = mix(
++    mix(textureLoad(pool, vec3<i32>(low.x, low.y, high.z), 0),
++        textureLoad(pool, vec3<i32>(high.x, low.y, high.z), 0), weight.x),
++    mix(textureLoad(pool, vec3<i32>(low.x, high.y, high.z), 0),
++        textureLoad(pool, vec3<i32>(high.x, high.y, high.z), 0), weight.x), weight.y);
++  return mix(front, back, weight.z);
++}
++
++// One filtered fetch from a float pool: in hardware where the device has float32-filterable,
++// and with loadFiltered() where it does not.
++fn sampleFloatPool(pool: texture_3d<f32>, uv: vec3<f32>) -> vec4<f32> {
++//VTK::Pool::FloatFetch
++}
++
++// One filtered fetch from whichever pool the volume's bricks live in.
+ fn samplePool(kind: u32, uv: vec3<f32>) -> vec4<f32> {
+   switch select(kind, POOL_KIND, POOL_KIND != POOL_PER_VOLUME) {
+     case 0u: {
+       return vec4<f32>(textureSampleLevel(pool_byte, transfer_function_sampler, uv, 0.0).r, 0.0, 0.0, 0.0);
+     }
+     case 2u: { return textureSampleLevel(pool_byte_rgba, transfer_function_sampler, uv, 0.0); }
+-    case 3u: { return textureSampleLevel(pool_float_rgba, transfer_function_sampler, uv, 0.0); }
++    case 3u: { return sampleFloatPool(pool_float_rgba, uv); }
+     case 5u: {
+       // Each byte is filtered on its own and the two are put together after, which gives what
+       // filtering the whole integers would have: the filter is a weighted sum.
+@@ -347,7 +373,7 @@ fn samplePool(kind: u32, uv: vec3<f32>) -> vec4<f32> {
+       return vec4<f32>(dot(bytes, vec2<f32>(255.0, 65280.0)), 0.0, 0.0, 0.0);
+     }
+     default: {
+-      return vec4<f32>(textureSampleLevel(pool_float, transfer_function_sampler, uv, 0.0).r, 0.0, 0.0, 0.0);
++      return vec4<f32>(sampleFloatPool(pool_float, uv).r, 0.0, 0.0, 0.0);
+     }
+   }
+ }

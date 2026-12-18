@@ -1,7 +1,7 @@
 """Vendor the pinned VTK.wasm runtime into docs/vendor and verify its checksums.
 
 No published VTK.wasm bundle has the WebGPU volume mapper yet, so the pinned bundle is a local
-build: VTK master at BUNDLE["build"]["base"] with the changes of the topics listed there, built
+build: VTK master at BUNDLE["build"]["base"] with the topics and patches listed there, built
 with `cmake --workflow --preset wasm32` and packaged by this script's --pack option. Packing the
 same build reproduces the checksum, but a rebuild may not, so update the checksum deliberately
 and test the viewer. Once a published bundle has the mapper, pin it with a "url" again: published
@@ -20,8 +20,8 @@ DOCS = HERE.parents[1] / "docs"
 
 BUNDLE = {
     "version": "9.7.20261215",
-    "sha256": "91552296e23e1bfb998edc35808623c9f6e8b866f0c62785e0e5edde0539c0fe",
-    "target": "vendor/vtk-wasm/9.7.20261215-volume/vtk-wasm32-emscripten.tar.gz",
+    "sha256": "c04989d2b0d655f176eea586908161d46c0d4887da177dbdebdc70939854484a",
+    "target": "vendor/vtk-wasm/9.7.20261215-volume-3/vtk-wasm32-emscripten.tar.gz",
     # The topics are under review for VTK; their commits are on https://gitlab.kitware.com/sankhesh/vtk.
     "build": {
         "base": "920db1c975",
@@ -29,7 +29,14 @@ BUNDLE = {
             "wasm-webgpu-volume-mapper": "1b56c4d7d0",
             "volume-shaders-glsl-es": "486b52ef7c",
             "volume-property-color-serialization": "caf919c535",
+            # Volumetric scattering, on top of the Slang shader topics it is stacked on. The
+            # build has VTK_USE_SLANG off, so it runs the WGSL ray caster.
+            "webgpu-volume-scattering": "746a31c0ab",
         },
+        # Not a topic yet: the WebGPU volume mapper binds its float brick pools unfiltered and
+        # interpolates them in the shader on GPUs without float32-filterable. Without it no
+        # volume draws on those GPUs, which include most phones.
+        "patches": ["site/live/patches/vtk-volume-float-pools-unfilterable.patch"],
     },
 }
 LOADER = {

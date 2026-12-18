@@ -15,6 +15,7 @@ import json
 import math
 import os
 import time
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +42,7 @@ from vtkmodules.vtkIOXML import vtkXMLPolyDataWriter
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SCENES = ("environments", "helmet", "reconnection", "tooth", "teapot", "bonsai", "engine", "torso",
-          "anatomy-volumes", "reconnection-volume")
+          "anatomy-volumes", "reconnection-volume", "head-volume")
 
 
 def sha256(path):
@@ -558,18 +559,30 @@ def torso(out, data):
 
 
 def block_mean(array, factor):
-    """Average factor³ blocks of a ZYX array, dropping the remainder at the far edges."""
-    z, y, x = (s // factor * factor for s in array.shape[:3])
+    """Average blocks of a ZYX array, dropping the remainder at the far edges.
+
+    The factor is one number for cubes or one per axis in ZYX order.
+    """
+    fz, fy, fx = (factor,) * 3 if isinstance(factor, int) else factor
+    z, y, x = (s // f * f for s, f in zip(array.shape[:3], (fz, fy, fx)))
     a = np.asarray(array[:z, :y, :x], dtype=np.float32)
-    return a.reshape(z // factor, factor, y // factor, factor, x // factor, factor).mean(axis=(1, 3, 5))
+    return a.reshape(z // fz, fz, y // fy, fy, x // fx, fx).mean(axis=(1, 3, 5))
 
 
-def block_majority(labels, factor, count):
-    """The most common label in each factor³ block of a ZYX label array."""
-    z, y, x = (s // factor * factor for s in labels.shape)
-    blocks = labels[:z, :y, :x].reshape(z // factor, factor, y // factor, factor, x // factor, factor)
-    votes = np.stack([(blocks == k).sum(axis=(1, 3, 5)) for k in range(count + 1)])
-    return votes.argmax(axis=0).astype(np.uint8)
+def shrink(array):
+    """Resample a ZYX array to three voxels for every four along each axis.
+
+    Each new voxel is the mean of the 4/3 voxels it covers, so a point at index i of the result
+    sits at index 4/3 * i + 1/6 of the array. The remainder at the far edges is dropped.
+    """
+    weights = np.array([[3, 1, 0, 0], [0, 2, 2, 0], [0, 0, 1, 3]], dtype=np.float32) / 4
+    out = np.asarray(array, dtype=np.float32)
+    for axis in range(3):
+        groups = out.shape[axis] // 4
+        blocks = np.moveaxis(out, axis, -1)[..., :groups * 4]
+        blocks = blocks.reshape(*blocks.shape[:-1], groups, 4) @ weights.T
+        out = np.moveaxis(blocks.reshape(*blocks.shape[:-2], groups * 3), -1, axis)
+    return np.ascontiguousarray(out)
 
 
 def bounding_box(mask, margin):
@@ -601,18 +614,20 @@ def anatomy_volumes(out, data):
     for index, name in enumerate(structures, start=1):
         masks[name] = np.load(data / f"pbr-vtk10/prepared/{name}.npy") > 0
         labels[masks[name]] = index
-    # 3 mm voxels keep the whole body under 3 MB; each value is the mean of a 2³ block, whose
-    # centre sits half an original voxel in from the block's first voxel.
-    factor = 2
-    hu = block_mean(ct, factor)
-    grid = block_majority(labels, factor, len(structures))
+    # 2 mm voxels: three for every four of the scan's, which keeps the bones from stair-stepping
+    # at a third of the scan's size. A voxel's label is the one that fills most of it.
+    hu = shrink(ct)
+    votes = [shrink((labels == index).astype(np.float32)) for index in range(len(structures) + 1)]
+    grid = np.argmax(votes, axis=0).astype(np.uint8)
+    del votes
     box = bounding_box(hu > -500, 2)
     hu, grid = hu[box], grid[box]
-    coarse = spacing * factor
-    first = origin + spacing * (factor - 1) / 2 + np.array([s.start for s in box[::-1]]) * coarse
-    low, high = -1000.0, 2000.0
-    stored = np.rint(np.clip((hu - low) * 255 / (high - low), 0, 255)).astype(np.uint8)
-    out.volume("anatomy/ct", stored, coarse, first, rescale={"slope": (high - low) / 255, "intercept": low, "unit": "HU"})
+    coarse = spacing * 4 / 3
+    first = origin + spacing / 6 + np.array([s.start for s in box[::-1]]) * coarse
+    # Air and fat are flattened to the lower bound, as for the head: nothing below it is drawn.
+    low, high = -200, 3000
+    stored = np.rint(np.clip(hu, low, high)).astype(np.int16)
+    out.volume("anatomy/ct", stored, coarse, first, rescale={"slope": 1, "intercept": 0, "unit": "HU"})
     out.volume("anatomy/labels", grid, coarse, first, labels={str(i): n for i, n in enumerate(structures, start=1)})
     # The heart and aorta stay on the original 1.5 mm grid as separate volumes, each cropped to
     # itself, for the scene that overlaps three volumes in one ray.
@@ -622,7 +637,7 @@ def anatomy_volumes(out, data):
         start = origin + np.array([s.start for s in crop[::-1]]) * spacing
         out.volume(f"anatomy/{name}", np.rint(occupancy * 255).astype(np.uint8), spacing, start,
                    rescale={"slope": 1 / 255, "intercept": 0, "unit": "occupancy"})
-    return {"orientation": orientation, "factor": factor, "window_hu": [low, high], "labels": structures}
+    return {"orientation": orientation, "spacing": coarse.tolist(), "window_hu": [low, high], "labels": structures}
 
 
 def reconnection_volume(out, data):
@@ -636,6 +651,53 @@ def reconnection_volume(out, data):
     out.volume("reconnection/field", stored, (factor,) * 3, ((factor - 1) / 2,) * 3,
                rescale={"log": True, "low": low, "high": high})
     return {"factor": factor, "log_range": [low, high], "isosurface_stored": 255 * math.log(1 / low) / math.log(high / low)}
+
+
+def read_metaimage(path):
+    """A MetaImage as a ZYX array with its spacing and origin, flipped so every axis runs forward.
+
+    VTK's reader ignores the file's direction matrix, so it is applied here. The coordinates stay
+    the file's own, which for a medical image are LPS: x to the patient's left, y to the back.
+    """
+    raw = path.read_bytes()
+    header, offset = {}, 0
+    while "ElementDataFile" not in header:
+        end = raw.index(b"\n", offset)
+        key, _, value = raw[offset:end].decode("ascii").partition("=")
+        header[key.strip()] = value.strip()
+        offset = end + 1
+    if header["ElementDataFile"] != "LOCAL" or header["ElementType"] != "MET_SHORT":
+        raise RuntimeError(f"unexpected MetaImage layout in {path}")
+    voxels = raw[offset:]
+    if header.get("CompressedData") == "True":
+        voxels = zlib.decompress(voxels)
+    dims = [int(v) for v in header["DimSize"].split()]
+    spacing = np.array([float(v) for v in header["ElementSpacing"].split()])
+    origin = np.array([float(v) for v in header["Offset"].split()])
+    direction = np.array([float(v) for v in header["TransformMatrix"].split()]).reshape(3, 3)
+    if not np.array_equal(np.abs(direction), np.eye(3)):
+        raise RuntimeError(f"{path} is not axis aligned")
+    array = np.frombuffer(voxels, "<i2").reshape(dims[::-1])
+    for axis in range(3):
+        if direction[axis, axis] < 0:
+            array = np.flip(array, axis=2 - axis)
+            origin[axis] -= (dims[axis] - 1) * spacing[axis]
+    return array, spacing, origin
+
+
+def head_volume(out, data):
+    """Kitware's CTA head and neck sample, the scan VolView opens, at half its in-plane resolution."""
+    ct, spacing, origin = read_metaimage(data / "live/volview/Kitware-CTA-Head_and_Neck.mha")
+    # Slices are 1 mm apart and pixels 0.54 mm, so averaging 2 x 2 in the plane gives nearly cubic
+    # voxels. Air and fat are flattened to the lower bound: nothing below it is drawn, and the
+    # noise there would otherwise be half of the download.
+    factor = (1, 2, 2)
+    low, high = -200, 3071
+    hu = np.rint(np.clip(block_mean(ct, factor), low, high)).astype(np.int16)
+    step = np.array(factor[::-1])
+    out.volume("head/cta", hu, spacing * step, origin + spacing * (step - 1) / 2,
+               rescale={"slope": 1, "intercept": 0, "unit": "HU"})
+    return {"factor": list(factor), "window_hu": [low, high], "frame": "LPS"}
 
 
 def main():
@@ -667,6 +729,7 @@ def main():
         "torso": lambda: torso(out, data),
         "anatomy-volumes": lambda: anatomy_volumes(out, data),
         "reconnection-volume": lambda: reconnection_volume(out, data),
+        "head-volume": lambda: head_volume(out, data),
     }
     for name in args.scenes:
         start = time.time()

@@ -1,8 +1,8 @@
 {
   "runtime": {
     "loader": "vendor/vtk-wasm-js/3.0.6/index.mjs",
-    "bundle": "vendor/vtk-wasm/9.7.20261215-volume/vtk-wasm32-emscripten.tar.gz",
-    "bundleBytes": 13141832,
+    "bundle": "vendor/vtk-wasm/9.7.20261215-volume-3/vtk-wasm32-emscripten.tar.gz",
+    "bundleBytes": 13200653,
     "vtk": "9.7.20261215 (a pre-release build with the WebGPU volume mapper)",
     "package": "@kitware/vtk-wasm 3.0.6"
   },
@@ -216,31 +216,64 @@
       ]
     },
     {
+      "id": "head-cta",
+      "title": "Head and neck CTA",
+      "kicker": "CT angiography",
+      "summary": "The scan VolView opens as its first sample, ray cast by VTK's WebGPU volume mapper with VolView's default transfer function. Contrast in the blood brings the arteries up to the density of bone, so the carotids and the vessels at the base of the skull show beside the skeleton. Switch between VolView's CT presets, slide the cutaway through the face, or turn the head to look into the skull, where the scan stops partway up. Volumetric scattering lets the bone shadow itself: raise it, then swing the key light and watch the shadows cross the face.",
+      "credit": "CTA Head and Neck, Kitware's sample scan from VolView, shown at half its in-plane resolution. The transfer functions are VolView's CT presets.",
+      "poster": "site/live/posters/head-cta.jpg",
+      "backdrop": false,
+      "lights": "volume",
+      "camera": { "direction": [600, -1800, 250], "up": [0, 0, 1], "zoom": 1.25, "viewAngle": 24 },
+      "volumes": [
+        { "id": "cta", "volume": "head/cta", "scattering": 0.5, "preset": "aaa",
+          "clip": { "normal": [0, 1, 0], "value": 0 },
+          "property": { "ambient": 0.2, "diffuse": 0.7, "specular": 0.3, "specularPower": 8 },
+          "presets": {
+            "aaa": { "color": [[-3024, 0, 0, 0], [143.556, 0.6157, 0.3569, 0.1843], [166.222, 0.8824, 0.6039, 0.2902], [214.389, 1, 1, 1], [419.736, 1, 0.937, 0.9545], [3071, 0.8275, 0.6588, 1]],
+              "opacity": [[-3024, 0], [143.556, 0], [166.222, 0.6863], [214.389, 0.6961], [419.736, 0.8333], [3071, 0.8039]] },
+            "bone": { "color": [[-3024, 0, 0, 0], [-16.4458, 0.7294, 0.2549, 0.302], [641.385, 0.9059, 0.8157, 0.5529], [3071, 1, 1, 1]],
+              "opacity": [[-3024, 0], [-16.4458, 0], [641.385, 0.7157], [3071, 0.7059]] },
+            "coronary": { "color": [[-2048, 0, 0, 0], [142.677, 0, 0, 0], [145.016, 0.6157, 0, 0.0157], [192.174, 0.9098, 0.4549, 0], [217.24, 0.9725, 0.8078, 0.6118], [384.347, 0.9098, 0.9098, 1], [3661, 1, 1, 1]],
+              "opacity": [[-2048, 0], [142.677, 0], [145.016, 0.1161], [192.174, 0.5625], [217.24, 0.7768], [384.347, 0.8304], [3661, 0.8304]] },
+            "chest": { "color": [[-3024, 0, 0, 0], [67.0106, 0.549, 0.251, 0.149], [251.105, 0.8824, 0.6039, 0.2902], [439.291, 1, 0.937, 0.9545], [3071, 0.8275, 0.6588, 1]],
+              "opacity": [[-3024, 0], [67.0106, 0], [251.105, 0.4464], [439.291, 0.625], [3071, 0.6161]] }
+          } }
+      ],
+      "controls": [
+        { "type": "select", "label": "Transfer function", "bind": "preset", "volumes": ["cta"], "value": "aaa",
+          "options": [["AAA", "aaa"], ["Bone", "bone"], ["Coronary", "coronary"], ["Chest", "chest"]] },
+        { "type": "slider", "label": "Cutaway", "bind": "clip", "volumes": ["cta"], "min": 0, "max": 0.8, "step": 0.01, "value": 0 },
+        { "type": "slider", "label": "Volumetric scattering", "bind": "scattering", "min": 0, "max": 1, "step": 0.05, "value": 0.5, "webgpuOnly": true },
+        { "type": "slider", "label": "Key light", "bind": "keyLight", "min": -120, "max": 120, "step": 5, "value": 0 }
+      ]
+    },
+    {
       "id": "ct-volume",
       "title": "Inside the CT",
       "kicker": "Volume rendering with organ labels",
-      "summary": "The CT behind the anatomy scene, ray cast in the browser by VTK's WebGPU volume mapper. TotalSegmentator's organ masks color the voxels they cover. Slide the cutaway through the body, raise the density threshold to strip away soft tissue, or bring back the skeleton as an opaque PBR surface that the rays stop at.",
-      "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. CT shown at 3 mm. Colors are display choices.",
+      "summary": "The CT behind the anatomy scene, ray cast in the browser by VTK's WebGPU volume mapper. TotalSegmentator's organ masks color the voxels they cover. Slide the cutaway through the body, raise the density threshold to strip away soft tissue, or bring back the skeleton as an opaque PBR surface that the rays stop at. With volumetric scattering every sample is lit by what reaches it through the volume, so the ribs shadow the organs behind them; at zero the same voxels are shaded from their gradients alone.",
+      "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. CT shown at 2 mm. Colors are display choices.",
       "poster": "site/live/posters/ct-volume.jpg",
       "environment": "white-studio-01",
       "environmentUp": [0, 0, 1],
       "environmentRight": [-0.99619, 0.08716, 0],
       "backdrop": false,
-      "lights": "scan",
+      "lights": "volume",
       "camera": { "direction": [420, 1800, 380], "up": [0, 0, 1], "zoom": 1.15, "viewAngle": 24 },
       "actors": [
         { "id": "skeleton", "mesh": "torso/skeleton", "preset": "torso:skeleton", "visible": false }
       ],
       "volumes": [
-        { "id": "ct", "volume": "anatomy/ct", "mask": "anatomy/labels", "maskBlend": 0.85,
+        { "id": "ct", "volume": "anatomy/ct", "scattering": 1, "mask": "anatomy/labels", "maskBlend": 0.85,
           "clip": { "normal": [0, -1, 0], "value": 0.3 },
           "property": { "ambient": 0.25, "diffuse": 0.7, "specular": 0.3, "specularPower": 30, "unitDistance": 3,
             "color": [[-1000, 0.12, 0.08, 0.08], [100, 0.7, 0.35, 0.18], [600, 0.95, 0.84, 0.65], [2500, 1, 1, 0.95]],
             "opacity": [[-1000, 0], [150, 0], [300, 0.06], [600, 0.3], [1200, 0.55], [3000, 0.6]] },
           "labels": {
             "skeleton": { "opacity": [[-1000, 0], [120, 0], [300, 0.35], [900, 0.85]] },
-            "lung_left": { "opacity": [[-1000, 0], [-850, 0.006], [-600, 0.03], [-100, 0.07], [2000, 0.1]] },
-            "lung_right": { "opacity": [[-1000, 0], [-850, 0.006], [-600, 0.03], [-100, 0.07], [2000, 0.1]] },
+            "lung_left": { "opacity": [[-1000, 0], [-200, 0.006], [-50, 0.05], [2000, 0.1]] },
+            "lung_right": { "opacity": [[-1000, 0], [-200, 0.006], [-50, 0.05], [2000, 0.1]] },
             "*": { "opacity": [[-1000, 0], [-100, 0], [20, 0.06], [120, 0.2], [2000, 0.4]] }
           } }
       ],
@@ -249,52 +282,55 @@
         { "type": "slider", "label": "Density threshold (HU)", "bind": "opacityShift", "volumes": ["ct"], "min": -300, "max": 900, "step": 10, "value": 0 },
         { "type": "slider", "label": "Organ colors", "bind": "maskBlend", "volumes": ["ct"], "min": 0, "max": 1, "step": 0.01, "value": 0.85 },
         { "type": "toggle", "label": "Skeleton as a PBR surface", "bind": "visible", "actors": ["skeleton"], "value": false },
-        { "type": "toggle", "label": "Adaptive sampling", "bind": "sampling", "volumes": ["ct"], "webgpuOnly": true, "value": true }
+        { "type": "slider", "label": "Volumetric scattering", "bind": "scattering", "min": 0, "max": 1, "step": 0.05, "value": 1, "webgpuOnly": true },
+        { "type": "slider", "label": "Key light", "bind": "keyLight", "min": -120, "max": 120, "step": 5, "value": 0 }
       ]
     },
     {
       "id": "chest-volumes",
       "title": "Three volumes, one ray",
       "kicker": "Overlapping volumes",
-      "summary": "The same CT with the heart and the aorta as two more volumes, each on its own grid with its own transfer function. VTK's WebGPU mapper samples all three together along every ray, so reversing the order the props are added changes nothing. Separate OpenGL props are composited one after another, and the last one drawn ends up in front.",
+      "summary": "The same CT with the heart and the aorta as two more volumes, each on its own grid with its own transfer function. VTK's WebGPU mapper samples all three together along every ray, so reversing the order the props are added changes nothing. Separate OpenGL props are composited one after another, and the last one drawn ends up in front. The three also shadow each other when volumetric scattering is on.",
       "credit": "TotalSegmentator 2.0.1, Wasserthal et al., CC BY 4.0. Heart and aorta masks smoothed for display.",
       "poster": "site/live/posters/chest-volumes.jpg",
       "backdrop": false,
-      "lights": "scan",
+      "lights": "volume",
       "camera": { "direction": [700, 1500, 450], "up": [0, 0, 1], "zoom": 1.2, "viewAngle": 24 },
       "volumes": [
-        { "id": "ct", "volume": "anatomy/ct",
+        { "id": "ct", "volume": "anatomy/ct", "scattering": 1,
           "property": { "ambient": 0.4, "diffuse": 0.7, "specular": 0.15, "specularPower": 20, "unitDistance": 3,
             "color": [[-1000, 0.25, 0.21, 0.18], [150, 0.54, 0.48, 0.41], [400, 0.83, 0.78, 0.69], [1000, 1, 0.96, 0.87]],
             "opacity": [[-1000, 0], [130, 0], [220, 0.04], [320, 0.25], [520, 0.7], [1200, 0.9]] } },
-        { "id": "heart", "volume": "anatomy/heart",
+        { "id": "heart", "volume": "anatomy/heart", "scattering": 1,
           "property": { "ambient": 0.3, "diffuse": 0.75, "specular": 0.35, "specularPower": 40, "unitDistance": 1.5,
             "color": [[0, 0.75, 0.08, 0.06], [1, 0.98, 0.3, 0.22]],
             "opacity": [[0, 0], [0.3, 0], [0.5, 0.35], [1, 0.8]] } },
-        { "id": "aorta", "volume": "anatomy/aorta",
+        { "id": "aorta", "volume": "anatomy/aorta", "scattering": 1,
           "property": { "ambient": 0.3, "diffuse": 0.75, "specular": 0.4, "specularPower": 40, "unitDistance": 1.5,
             "color": [[0, 0.85, 0.55, 0.12], [1, 1, 0.82, 0.35]],
             "opacity": [[0, 0], [0.3, 0], [0.5, 0.45], [1, 0.9]] } }
       ],
       "controls": [
         { "type": "toggle", "label": "Reverse prop order", "bind": "order", "value": false },
-        { "type": "slider", "label": "Bone opacity", "bind": "opacityScale", "volumes": ["ct"], "min": 0, "max": 2, "step": 0.01, "value": 1 },
-        { "type": "slider", "label": "Heart opacity", "bind": "opacityScale", "volumes": ["heart"], "min": 0, "max": 1.5, "step": 0.01, "value": 1 },
-        { "type": "slider", "label": "Aorta opacity", "bind": "opacityScale", "volumes": ["aorta"], "min": 0, "max": 1.5, "step": 0.01, "value": 1 }
+        { "type": "slider", "label": "Bone opacity", "bind": "peakOpacity", "volumes": ["ct"], "min": 0, "max": 1, "step": 0.01, "value": 0.9 },
+        { "type": "slider", "label": "Heart opacity", "bind": "peakOpacity", "volumes": ["heart"], "min": 0, "max": 1, "step": 0.01, "value": 0.8 },
+        { "type": "slider", "label": "Aorta opacity", "bind": "peakOpacity", "volumes": ["aorta"], "min": 0, "max": 1, "step": 0.01, "value": 0.9 },
+        { "type": "slider", "label": "Volumetric scattering", "bind": "scattering", "min": 0, "max": 1, "step": 0.05, "value": 1, "webgpuOnly": true },
+        { "type": "slider", "label": "Key light", "bind": "keyLight", "min": -120, "max": 120, "step": 5, "value": 0 }
       ]
     },
     {
       "id": "reconnection-volume",
       "title": "Reconnection, ray cast",
       "kicker": "Two-dimensional transfer function",
-      "summary": "The magnetic reconnection simulation as a volume instead of an isosurface, at a third of its 512³ resolution. Its transfer function is a table over the scalar and its gradient magnitude. Move the window to sweep a glowing shell through the field, then lower the gradient cutoff. The steep skin where the field meets empty space crosses every value on the way, so only its gradient tells it apart, and removing it shows the twisted flux ropes inside.",
+      "summary": "The magnetic reconnection simulation as a volume instead of an isosurface, at a third of its 512³ resolution. Its transfer function is a table over the scalar and its gradient magnitude. Move the window to sweep a glowing shell through the field, then lower the gradient cutoff. The steep skin where the field meets empty space crosses every value on the way, so only its gradient tells it apart, and removing it shows the twisted flux ropes inside. Volumetric scattering shadows the ropes onto each other, which sorts out which one is in front.",
       "credit": "Magnetic Reconnection Simulation, Open SciVis Datasets. Scalar shown on a log scale; colors are display choices.",
       "poster": "site/live/posters/reconnection-volume.jpg",
       "backdrop": false,
-      "lights": "scan",
+      "lights": "volume",
       "camera": { "direction": [900, -1200, 950], "up": [0, 0, 1], "zoom": 1.35, "viewAngle": 28 },
       "volumes": [
-        { "id": "field", "volume": "reconnection/field",
+        { "id": "field", "volume": "reconnection/field", "scattering": 1,
           "property": { "ambient": 0.3, "diffuse": 0.7, "specular": 0.2, "specularPower": 25, "unitDistance": 3,
             "color": [[0, 0.03, 0.05, 0.2], [100, 0.08, 0.25, 0.6], [150, 0.95, 0.45, 0.08], [255, 1, 0.95, 0.75]],
             "opacity": [[0, 0], [110, 0], [150, 0.25], [255, 0.6]] },
@@ -305,7 +341,8 @@
       "controls": [
         { "type": "slider", "label": "Scalar window", "bind": "tableCenter", "volumes": ["field"], "min": 0.3, "max": 0.85, "step": 0.005, "value": 0.65 },
         { "type": "slider", "label": "Gradient cutoff", "bind": "tableCutoff", "volumes": ["field"], "min": 0.05, "max": 1, "step": 0.01, "value": 0.3 },
-        { "type": "toggle", "label": "Adaptive sampling", "bind": "sampling", "volumes": ["field"], "webgpuOnly": true, "value": true }
+        { "type": "slider", "label": "Volumetric scattering", "bind": "scattering", "min": 0, "max": 1, "step": 0.05, "value": 1, "webgpuOnly": true },
+        { "type": "slider", "label": "Key light", "bind": "keyLight", "min": -120, "max": 120, "step": 5, "value": 0 }
       ]
     }
   ]

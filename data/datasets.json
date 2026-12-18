@@ -1450,6 +1450,23 @@
           "url": "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
         }
       ]
+    },
+    {
+      "id": "volview-cta-head-neck",
+      "demo": "live",
+      "title": "CTA Head and Neck, Kitware's sample scan for VolView (512x512x295, int16)",
+      "landing": "https://volview.kitware.app/",
+      "license": "No explicit license is stated; Kitware publishes the scan as a VolView sample",
+      "credit": "Kitware, Inc., from the VolView sample data on data.kitware.com",
+      "checksums": "SHA-512 published by data.kitware.com",
+      "files": [
+        {
+          "path": "live/volview/Kitware-CTA-Head_and_Neck.mha",
+          "url": "https://data.kitware.com/api/v1/item/63558e9711dab8142820a493/download",
+          "size": 89491993,
+          "sha512": "6aed4f8dad67328d85c24ab86cd76975af03b62f99701713858e4bfd35f282adbe362d70cb1014497c2068f2cd6bccd509cb3adfe8201f5a4771da71e86c5ae6"
+        }
+      ]
     }
   ]
 }

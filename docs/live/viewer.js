@@ -1,5 +1,5 @@
 import { decodeImage, decodeRGBE, Downloads, environmentToSRGB8, halveRGBA, polyDataFromVTP, textureFromPixels } from './assets.js';
-import { imageFromVolume, VolumeProp } from './volumes.js';
+import { imageFromVolume, PACES, VolumeProp } from './volumes.js';
 
 /** @typedef {import('./config').Vec3} Vec3 */
 /** @typedef {import('./config').Scene} Scene */
@@ -47,10 +47,15 @@ const SCALAR_SETTERS = [
   ['ambient', 'setAmbient'], ['diffuse', 'setDiffuse'], ['specular', 'setSpecular'],
   ['specularPower', 'setSpecularPower'], ['normalScale', 'setNormalScale'],
 ];
-/** @type {Record<string, { type: 'camera' | 'scene', lights: [position: Vec3, color: Vec3, intensity: number][] }>} */
+// A `fixed` rig is placed in the frame of the opening view (x right, y up, z towards the viewer)
+// and then stays where it is as the camera moves, so the shadows of volumetric scattering hold
+// still on the model and VTK does not have to follow the lights through the volumes again. It
+// has two lights because every sample of a scattering volume looks towards each of them.
+/** @type {Record<string, { type: 'camera' | 'scene' | 'fixed', lights: [position: Vec3, color: Vec3, intensity: number][] }>} */
 const LIGHT_RIGS = {
   pbr: { type: 'scene', lights: [[[1, 2, 3], [1, 0.95, 0.88], 0.9], [[-2, 0.7, 1], [0.65, 0.78, 1], 0.4]] },
   scan: { type: 'camera', lights: [[[-0.6, 0.8, 1], [1, 1, 1], 0.85], [[0.8, 0.1, 0.6], [1, 1, 1], 0.45], [[0.2, -0.6, -1], [1, 1, 1], 0.3]] },
+  volume: { type: 'fixed', lights: [[[-0.8, 0.9, 1], [1, 1, 1], 1], [[1, 0.1, 0.5], [1, 1, 1], 0.4]] },
   none: { type: 'scene', lights: [] },
 };
 /** @type {Record<'bottom' | 'top', Vec3>} */
@@ -98,6 +103,13 @@ export class Viewer {
     this.dirty = false;
     this.frameRequested = false;
     this.rendering = null;
+    // The sample distances of the volumes as an index into PACES, and how the frames have paced.
+    this.pace = { level: 0, finest: 0, chained: false, last: 0, frames: 0, time: 0 };
+    // Whether the volumes are sampled for a view that is changing, and the wait to settle it.
+    this.moving = false;
+    this.settleTimer = 0;
+    // The key light of a fixed rig, in degrees about the opening view's up axis.
+    this.keyLight = 0;
     this.orbit = { enabled: true, degreesPerSecond: 9, last: 0 };
     this.split = { enabled: false, position: 0.5 };
     this.framing = { offset: [0, 0], fit: 1 };
@@ -227,7 +239,13 @@ export class Viewer {
       this.scheduleFrame();
       return;
     }
+    // Only a frame that the one before it asked for says how long a frame takes.
+    const chained = this.pace.chained;
+    if (chained && this.pace.last) this.paceVolumes(time - this.pace.last);
+    this.pace.chained = false;
+    this.pace.last = time;
     const orbiting = this.orbit.enabled && !this.interacting && !document.hidden;
+    if (orbiting || this.interacting || chained) this.setMoving(true);
     if (orbiting) {
       const dt = this.orbit.last ? Math.min(0.1, (time - this.orbit.last) / 1000) : 0;
       if (dt > 0) {
@@ -248,7 +266,59 @@ export class Viewer {
         this.rendering = null;
       }
     }
-    if (orbiting || this.dirty) this.scheduleFrame();
+    if (orbiting || this.dirty) {
+      this.pace.chained = true;
+      this.scheduleFrame();
+    } else if (this.moving) {
+      this.settle();
+    }
+  }
+
+  // Volumes are sampled coarsely while the view changes and finely once it rests.
+  /** @param {boolean} moving */
+  setMoving(moving) {
+    clearTimeout(this.settleTimer);
+    if (this.moving === moving) return;
+    this.moving = moving;
+    for (const prop of this.volumes.values()) prop.setSampling(PACES[this.pace.level], moving);
+  }
+
+  // Draws the resting frame once nothing has asked for another for a moment. A held pointer
+  // waits for its release, which schedules a frame and so comes back here.
+  settle() {
+    clearTimeout(this.settleTimer);
+    this.settleTimer = setTimeout(() => {
+      if (this.interacting || !this.scene) return;
+      this.setMoving(false);
+      this.requestRender();
+    }, 160);
+  }
+
+  // Volumes are the scenes whose frame time follows a setting: the sample distance. Coarsen it
+  // when frames come slower than 20 a second, so a phone stays interactive, and refine it again
+  // when there is room. A step that proved too slow for the scene is not tried twice. VTK's
+  // OpenGL mapper does the same from its own draw times; the WebGPU mapper has no such feedback.
+  /** @param {number} interval milliseconds between two frames drawn back to back */
+  paceVolumes(interval) {
+    const pace = this.pace;
+    if (!this.volumes.size) return;
+    pace.frames += 1;
+    pace.time += interval;
+    if (pace.time < 1500 || pace.frames < 3) return;
+    const fps = (1000 * pace.frames) / pace.time;
+    pace.frames = 0;
+    pace.time = 0;
+    let level = pace.level;
+    if (fps < 20 && level < PACES.length - 1) {
+      level += 1;
+      pace.finest = level;
+    } else if (fps > 50 && level > pace.finest) {
+      level -= 1;
+    }
+    if (level === pace.level) return;
+    pace.level = level;
+    for (const prop of this.volumes.values()) prop.setSampling(PACES[level], this.moving);
+    this.dirty = true;
   }
 
   setOrbit(enabled) {
@@ -366,6 +436,10 @@ export class Viewer {
     this.clearScene();
     this.scene = scene;
     this.state = { environment, backdrop: !!scene.backdrop, deepFramebuffer: !!scene.deepFramebuffer, shading: 'default', overrides: {} };
+    // A new scene starts from the step the last one settled on and may refine from there.
+    Object.assign(this.pace, { finest: 0, frames: 0, time: 0 });
+    this.setMoving(false);
+    this.keyLight = 0;
     // The debug view is a renderer setting, so it would otherwise outlive the scene that set it.
     this.setDebugView(0);
     for (let i = 0; i < actors.length; i += 1) {
@@ -384,7 +458,7 @@ export class Viewer {
         vtk: this.vtk, session: this.session, webgpu: this.webgpu, def,
         info: this.manifest.volumes[def.volume], image: images.get(def.volume),
         mask: def.mask ? images.get(def.mask) : null, maskInfo: def.mask ? this.manifest.volumes[def.mask] : null,
-        labelPresets: presets,
+        labelPresets: presets, pace: PACES[this.pace.level],
       });
       this.volumes.set(def.id, prop);
       this.main.addVolume(prop.volume);
@@ -481,6 +555,43 @@ export class Viewer {
     });
     this.lightRig = name;
     for (const renderer of this.renderers) for (const light of this.lights) renderer.addLight(light);
+  }
+
+  // Points a fixed rig from the frame of the camera, which is at the opening view when this is
+  // called. The key light, the first of the rig, is turned about the up axis by `keyLight`.
+  placeLights() {
+    const rig = LIGHT_RIGS[this.lightRig];
+    if (rig?.type !== 'fixed') return;
+    const camera = this.main.getActiveCamera();
+    const focal = camera.getFocalPoint();
+    const back = camera.getPosition().map((x, i) => x - focal[i]);
+    const distance = Math.hypot(...back);
+    for (let i = 0; i < 3; i += 1) back[i] /= distance;
+    const up = camera.getViewUp();
+    const right = [up[1] * back[2] - up[2] * back[1], up[2] * back[0] - up[0] * back[2], up[0] * back[1] - up[1] * back[0]];
+    this.lightFrame = { focal, right, up, back, distance };
+    this.aimLights();
+  }
+
+  aimLights() {
+    const frame = this.lightFrame;
+    const rig = LIGHT_RIGS[this.lightRig];
+    if (!frame || rig?.type !== 'fixed') return;
+    const turn = (this.keyLight * Math.PI) / 180;
+    rig.lights.forEach(([[x, y, z]], index) => {
+      const a = index === 0 ? turn : 0;
+      const local = [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)];
+      const position = frame.focal.map((f, i) => f + frame.distance * (local[0] * frame.right[i] + local[1] * frame.up[i] + local[2] * frame.back[i]));
+      this.lights[index].setFocalPoint(.../** @type {Vec3} */ (frame.focal));
+      this.lights[index].setPosition(.../** @type {Vec3} */ (position));
+    });
+  }
+
+  /** @param {number} degrees */
+  setKeyLight(degrees) {
+    this.keyLight = degrees;
+    this.aimLights();
+    this.requestRender();
   }
 
   applyEnvironment() {
@@ -616,6 +727,7 @@ export class Viewer {
     camera.zoom((settings.zoom || 1) * this.framing.fit);
     this.main.resetCameraClippingRange();
     if (this.skybox) this.main.addActor(this.skybox);
+    this.placeLights();
     this.layoutSplit();
     if (split) this.copyCamera(camera, this.compareCamera);
     this.requestRender();
@@ -681,20 +793,21 @@ export class Viewer {
 
   /**
    * @param {Control} control
-   * @param {number | boolean} value
+   * @param {number | boolean | string} value
    */
   setVolumeControl(control, value) {
     const props = (control.volumes || [...this.volumes.keys()]).map((id) => this.volumes.get(id)).filter(Boolean);
-    // Sliders pass numbers and toggles booleans.
+    // Sliders pass numbers, toggles booleans and selects the value of an option.
     const number = Number(value);
     const on = Boolean(value);
     for (const prop of props) {
       switch (control.bind) {
-        case 'opacityScale': prop.setOpacityAdjust({ scale: number }); break;
+        case 'peakOpacity': prop.setPeakOpacity(number); break;
+        case 'scattering': prop.setScattering(number); break;
+        case 'preset': prop.setPreset(String(value)); break;
         case 'opacityShift': prop.setOpacityAdjust({ shift: number }); break;
         case 'maskBlend': prop.mapper.setMaskBlendFactor(number); break;
         case 'clip': prop.setClip(number); break;
-        case 'sampling': prop.setSampling(on); break;
         case 'shade': prop.property.setShade(on ? 1 : 0); break;
         case 'transfer2D': prop.set2D(on); break;
         case 'tableCenter': prop.updateTable({ center: number }); break;
@@ -703,6 +816,7 @@ export class Viewer {
       }
     }
     if (control.bind === 'order') this.setVolumeOrder(on);
+    if (control.bind === 'keyLight') this.setKeyLight(number);
     this.requestRender();
   }
 

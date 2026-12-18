@@ -502,27 +502,27 @@
   },
   "anatomy/ct": {
    "file": "anatomy/ct.raw.gz",
-   "bytes": 1868723,
+   "bytes": 7733554,
    "dimensions": [
-    154,
-    124,
-    215
+    230,
+    184,
+    321
    ],
    "components": 1,
-   "type": "uint8",
+   "type": "int16",
    "spacing": [
-    3.0,
-    3.0,
-    3.0
+    2.0,
+    2.0,
+    2.0
    ],
    "origin": [
-    -235.794922,
-    -32.794922,
-    -60.25
+    -236.294922,
+    -31.294922,
+    -60.75
    ],
    "rescale": {
-    "slope": 11.764705882352942,
-    "intercept": -1000.0,
+    "slope": 1,
+    "intercept": 0,
     "unit": "HU"
    }
   },
@@ -554,23 +554,23 @@
   },
   "anatomy/labels": {
    "file": "anatomy/labels.raw.gz",
-   "bytes": 65936,
+   "bytes": 177957,
    "dimensions": [
-    154,
-    124,
-    215
+    230,
+    184,
+    321
    ],
    "components": 1,
    "type": "uint8",
    "spacing": [
-    3.0,
-    3.0,
-    3.0
+    2.0,
+    2.0,
+    2.0
    ],
    "origin": [
-    -235.794922,
-    -32.794922,
-    -60.25
+    -236.294922,
+    -31.294922,
+    -60.75
    ],
    "labels": {
     "1": "skeleton",
@@ -582,6 +582,32 @@
     "7": "aorta",
     "8": "lung_left",
     "9": "lung_right"
+   }
+  },
+  "head/cta": {
+   "file": "head/cta.raw.gz",
+   "bytes": 9251582,
+   "dimensions": [
+    256,
+    256,
+    295
+   ],
+   "components": 1,
+   "type": "int16",
+   "spacing": [
+    1.082031,
+    1.082031,
+    1.0
+   ],
+   "origin": [
+    -136.958984,
+    -315.958984,
+    530.0
+   ],
+   "rescale": {
+    "slope": 1,
+    "intercept": 0,
+    "unit": "HU"
    }
   },
   "reconnection/field": {
@@ -1023,10 +1049,14 @@
      0
     ]
    },
-   "factor": 2,
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
    "window_hu": [
-    -1000.0,
-    2000.0
+    -200,
+    3000
    ],
    "labels": [
     "skeleton",
@@ -1039,7 +1069,7 @@
     "lung_left",
     "lung_right"
    ],
-   "vtk": "9.7.1-1958-gb75f7810bf"
+   "vtk": "9.7.2-3490-g19fa909da4"
   },
   "reconnection-volume": {
    "factor": 3,
@@ -1049,6 +1079,19 @@
    ],
    "isosurface_stored": 145.90009018765045,
    "vtk": "9.7.1-1958-gb75f7810bf"
+  },
+  "head-volume": {
+   "factor": [
+    1,
+    2,
+    2
+   ],
+   "window_hu": [
+    -200,
+    3071
+   ],
+   "frame": "LPS",
+   "vtk": "9.7.2-3490-g19fa909da4"
   }
  }
 }

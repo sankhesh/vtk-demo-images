@@ -221,10 +221,12 @@ function buildControls(scene) {
       const input = $('input', row);
       const output = $('output', row);
       Object.assign(input, { min: control.min, max: control.max, step: control.step, value: control.value });
+      // As many decimals as the step has, so a slider in whole Hounsfield units reads "150".
+      const decimals = (String(control.step).split('.')[1] || '').length;
       const paint = () => {
         const t = (Number(input.value) - control.min) / (control.max - control.min);
         input.style.setProperty('--fill', `${(t * 100).toFixed(1)}%`);
-        output.textContent = Number(input.value).toFixed(2);
+        output.textContent = Number(input.value).toFixed(decimals);
       };
       paint();
       input.addEventListener('input', () => {
@@ -301,7 +303,7 @@ function applySelect(control, value) {
     }
     case 'debugView': viewer.setDebugView(value); break;
     case 'shading': viewer.setShading(value); break;
-    default: break;
+    default: viewer.setVolumeControl(control, value); break;
   }
 }
 

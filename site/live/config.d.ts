@@ -32,7 +32,7 @@ export interface Scene {
   environmentUp?: Vec3;
   environmentRight?: Vec3;
   backdrop?: boolean;
-  lights?: 'pbr' | 'scan' | 'none';
+  lights?: 'pbr' | 'scan' | 'volume' | 'none';
   camera?: { direction?: Vec3; up?: Vec3; zoom?: number; viewAngle?: number };
   deepFramebuffer?: boolean;
   /** Opens in the split view that compares draw order with the deep framebuffer. */
@@ -89,7 +89,6 @@ export interface VolumeDef {
   volume: string;
   mask?: string;
   maskBlend?: number;
-  sampling?: boolean;
   clip?: { normal: Vec3; value?: number };
   property?: VolumeLook & {
     shade?: boolean;
@@ -99,6 +98,14 @@ export interface VolumeDef {
     specularPower?: number;
     unitDistance?: number;
   };
+  /** The mapper's VolumetricScatteringBlending, from 0 (gradient shading) to 2. WebGPU only. */
+  scattering?: number;
+  /** The mapper's GlobalIlluminationReach while scattering is on; 1 by default. */
+  reach?: number;
+  /** Named transfer functions a select control with the `preset` binding switches between. */
+  presets?: Record<string, VolumeLook>;
+  /** The preset the volume opens with, in place of the property's own color and opacity. */
+  preset?: string;
   /** Looks by structure name for a label map mask; `*` applies to the others. */
   labels?: Record<string, { color?: Vec3; opacity: [number, number][] }>;
   transfer2D?: Transfer2D;

@@ -5,15 +5,17 @@ and the dataset's license and credit. `fetch.py` downloads them into the data ro
 verifies them:
 
 ```sh
-python3 data/fetch.py                        # everything, about 6.7 GB
+python3 data/fetch.py                        # everything, about 6.8 GB
 python3 data/fetch.py --demo deep-framebuffer
 python3 data/fetch.py --demo pbr-vtk10         # PBR article inputs, about 660 MB
+python3 data/fetch.py --demo live              # the live viewer's head CT, 89 MB
 python3 data/fetch.py --verify               # check without downloading
 ```
 
 The data root is `--root`, then `$VTK_DEMO_DATA`, then `~/Data/SampleData/vtk-demos`. Each
 demo reads from its own subdirectory: `blood-flow/`, `deep-framebuffer/`, `pbr-vtk10/`
-and shared `vtk-testing/` fixtures.
+and shared `vtk-testing/` fixtures. The live viewer's scenes reuse those inputs and add
+`live/`.
 
 | Dataset | Demo | Size | Terms |
 |---|---|---|---|
@@ -26,12 +28,13 @@ and shared `vtk-testing/` fixtures.
 | [Studio Small 09](https://polyhaven.com/a/studio_small_09) by Sergej Majboroda and [White Studio 01](https://polyhaven.com/a/white_studio_01) by Grzegorz Wronkowski | pbr-vtk10 | 12 MB | CC0 |
 | [Magnetic reconnection](https://klacansky.com/open-scivis-datasets/magnetic_reconnection/) scalar grid; Daughton, Geveci, Guo et al. | pbr-vtk10 | 537 MB | Provider gives attribution; no explicit license listed |
 | [TotalSegmentator 2.0.1](https://zenodo.org/records/10047263), case s0011 CT and 71 supplied masks; Wasserthal et al. | pbr-vtk10 | 58 MB | CC BY 4.0 |
+| CTA Head and Neck, Kitware's sample scan for [VolView](https://volview.kitware.app/) | live | 89 MB | No explicit license listed |
 
 The `pbr-vtk10` selection also includes the shared VTK tooth and outdoor HDR fixtures
 (4.7 MB). Those files are listed in both demo profiles but downloaded only once.
 
-Some sources publish checksums: Zenodo gives MD5, Open SciVis gives SHA-512 and VTK's
-content links give SHA-512. For the others, the manifest records hashes computed from the
+Some sources publish checksums: Zenodo gives MD5, Open SciVis gives SHA-512, and VTK's
+content links and data.kitware.com give SHA-512. For the others, the manifest records hashes computed from the
 files that produced the images. The VMR files are extracted from the repository's archives
 with HTTP range requests, as are the TotalSegmentator CT and masks, so only the needed
 members are downloaded. The VTK files are
